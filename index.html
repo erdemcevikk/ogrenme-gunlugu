@@ -580,7 +580,7 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
 @media(max-width:600px){.akl li{grid-template-columns:auto minmax(0,1fr) auto auto}.akl li input{grid-column:2/-1;grid-row:2}}
 .satir{list-style:none;margin:10px 0 6px;padding:0;counter-reset:sat}.satir li{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;counter-increment:sat}.satir li::before{content:counter(sat);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-weight:600;margin-top:6px}.satir textarea{flex:1;min-height:52px;margin:0}.satir .x{margin-top:6px}
 .satirekle{display:flex;gap:8px;align-items:center}.satirekle .sn{flex:none;width:28px;height:28px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-weight:600}.satirekle input{flex:1;margin:0}
-.akdet{margin-top:12px}
+.akdet{margin-top:12px}.ornban{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.dkban{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .tq3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}.tq3>div{border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:12px;padding:10px 12px;background:var(--sf)}.tq3 p{margin:4px 0 0;font-size:14px;color:var(--mute)}.tq3 .ttm{color:var(--tc);font-size:14px}
 .tlist{list-style:none;margin:16px 0;padding:0}.tk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--sf)}.tk.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.tkh{display:flex;justify-content:space-between;gap:8px}.okc{color:var(--ok);font-weight:600;font-size:14px}.tkx{margin:4px 0 10px;font-size:17px;font-weight:500}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}.tchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:var(--sf);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit;text-align:left;color:var(--ink)}.tchip b{font-size:15px}.tchip span{font-size:13px;color:var(--tc,var(--mute))}.tchip:hover{border-color:var(--tc,var(--blue))}.tchip.on,.tchip.on:hover{border-color:var(--tc,var(--blue));background:var(--tc,var(--blue));color:#fff}.tchip.on span{color:#fff;opacity:.92}.tchip.em{--tc:#6b7280;border-style:dashed}
@@ -592,7 +592,7 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
 .bekc{color:var(--warn)}.tgh{margin:18px 0 6px;font-size:16px}.tkad{font-size:14px;color:var(--mute);font-weight:600}.gders .tbek{margin-left:8px;vertical-align:middle;background:var(--warn);border-color:var(--warn)}
 @media (max-width:640px){.part.bek span{display:block!important;font-size:12px}}
 .dk{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.dkbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dkbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dkyaz{all:unset;cursor:pointer;display:block}.dkyaz span{color:var(--ok)!important}.dkyaz:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .dkseg i{display:block;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}.dkseg i b{display:block;height:100%;background:var(--blue);transition:width .5s ease}
 .dkseg span{display:block;font-size:13px;color:var(--mute);margin-top:4px}.dkseg.on span{color:var(--blue);font-weight:700}
 .dkban{margin-bottom:12px}
@@ -605,7 +605,7 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
 .dkq{margin:0;font-size:16px;color:var(--blue)}
 .dkchips{display:flex;flex-direction:column;gap:8px}.dkchips.sm{flex-direction:row;flex-wrap:wrap}
 .dkch{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--sf);color:var(--ink);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
-.dkch b{font-size:16px}.dkch span{font-size:13px;color:var(--mute)}.dkch:hover{border-color:var(--tc,#8a94ad)}
+.dkch b{font-size:16px}.dkch span{font-size:13px;color:var(--mute)}@media (hover:hover){.dkch:hover{border-color:var(--tc,#8a94ad)}}
 .dkch.on{background:var(--tc,#4b5368);border-color:var(--tc,#4b5368);color:#fff}.dkch.on span{color:#fff}
 .dkchips.sm .dkch{min-height:44px;flex:1 1 140px}.dkdg{align-self:flex-start}
 .dkfb{margin:0;background:#eef1f8;border-radius:12px;padding:10px 12px;font-size:15px;animation:dkrise .4s ease both}
@@ -1092,9 +1092,10 @@ function bugun(){
  <div class="bstack">${r1}${r2}${r3}${r4}</div>${yedekUyari()}${pomoCard()}`}
 function yeni(){
  if(!S.profil.ok)return setupHtml();
- return `<div class="parts">${PARTS.map(([b,s],i)=>`<button class="part ${S.part===i?'on':''} ${partDone(i)&&S.part!==i?'done':''} ${i===2&&bekleyen().length?'bek':''}" data-part="${i}"><b>${i+1}. ${b}</b><span>${i===2&&bekleyen().length?bekleyen().length+' kart bekliyor':s}</span></button>`).join('')}</div>`+
-  [p0,p1,p2][S.part]()+
-  (ornekTaslak()?`<p class="note" style="margin-top:18px">Örnek: Fen Bilimleri için hazır doldurulmuş bir taslak. <button class="btn link" data-reset>Boş kayıtla başla</button></p>`:'');
+ const orn=ornekTaslak()&&S.part<2?`<div class="okbanner ornban"><b>Bu bir örnek:</b> Fen Bilimleri için doldurulmuş bir taslak. Nasıl yazılacağını görmek için bak, sonra kendi gününü yaz. <button class="btn sm" data-reset>Kendi günümü yazacağım</button></div>`:'';
+ if(S.part===2)return p2();
+ return orn+`<div class="parts">${PARTS.map(([b,s],i)=>`<button class="part ${S.part===i?'on':''} ${partDone(i)&&S.part!==i?'done':''} ${i===2&&bekleyen().length?'bek':''}" data-part="${i}"><b>${i+1}. ${b}</b><span>${i===2&&bekleyen().length?bekleyen().length+' kart bekliyor':s}</span></button>`).join('')}</div>`+
+  [p0,p1,p2][S.part]();
 }
 
 const HDAV={sozel:['sayarım','yazarım','eşleştiririm','sıralarım'],kavram:['ayırt ederim','örneklendiririm','kendi cümlelerimle açıklarım','sınıflandırırım'],kural:['uygularım','sonucunu tahmin ederim','nedenini açıklarım','adım adım yaparım'],sorun:['çözerim','çözüm yolu bulurum','çözümümü kontrol ederim'],tutum:['seçerim','davranışa dönüştürürüm','savunurum'],devinsel:['yaparım','gösteririm'],bilissel:['kullanırım','uygularım'],elestirel:['değerlendiririm','sorgularım','karar veririm']};
@@ -1161,7 +1162,7 @@ function p1(){
    ${q?`<div class="okbanner warn" style="margin:8px 0">“${esc(S.secq.v.slice(0,90))}${S.secq.v.length>90?'…':''}” Bu, <b>derste yaptığınız bir şey</b> mi, yoksa <b>öğrendiğin bir bilgi</b> mi? <div class="row" style="margin-top:6px"><button class="btn sm" data-secq="1">Öğrendiğim bir bilgi, ekle</button><button class="btn ghost sm" data-secq="0">Yaptığımız bir şey, vazgeç</button></div></div>`:''}
    <div class="add satirekle"><span class="sn">${L.length+1}</span><input type="text" id="yeni${i}" data-yenienter="${i}" placeholder="${L.length?'Bir bilgi daha (isteğe bağlı)':'ör. Devre elemanları: pil, ampul, anahtar ve kablo'}" aria-label="${esc(x.ders)} için yeni bilgi"><button class="btn sm" data-ekle="${i}">+ Ekle</button></div>${msg}
    ${L.length>5?'<p class="badmsg">Bu derste 5’ten fazla bilgi var. Aynı konudaki bilgileri tek satırda birleştirmeyi dene.</p>':''}
-   <details class="nasil akdet" ${ak?'open':''}><summary>Hatırlamakta zorlanıyorsan: ders nasıl geçti? <span class="note">(isteğe bağlı)</span></summary>${akisHtml(x,i)}</details></div>`}).join('')}
+   <details class="nasil akdet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyorsan: ders nasıl geçti? <span class="note">(isteğe bağlı)</span></summary>${akisHtml(x,i)}</details></div>`}).join('')}
   <div class="row"><button class="btn ghost" data-part="0">Geri</button><button class="btn sun" data-save ${deste().length?'':'disabled'}>Günlüğüme kaydet${deste().length?` (${deste().length} kart)`:''}</button></div><p class="note" style="margin:6px 0 0">Kaydedince yazma işin biter. Sonra türlerini seçmeye geçebilir ya da bunu daha sonra yapabilirsin.</p></div>
   <aside>${kartRehber()}${odakLink()}</aside></div>`;
 }
@@ -1185,6 +1186,7 @@ let dkT=null,swX=null,swEat=false;
 function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih))}
 function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
 function dkAday(L){const P={kavram:0,kural:1,sozel:9};return L.filter(([,b])=>b.tur&&yontemFor(b.tur).length).sort((x,y)=>(P[x[1].tur]??5)-(P[y[1].tur]??5))}
+function urunDolu(u){return Object.values(u||{}).some(v=>typeof v==='string'?v.replace(/^Neden\s*$/,'').trim().length>0:v&&typeof v==='object'?JSON.stringify(v).replace(/"[a-z0-9]+":/gi,'').replace(/[^\p{L}]/gu,'').length>0:false)}
 function dkGit(d){const n=dkList().length,i=(S.tdk||0)+d;if(d>0&&i>=n){S.tfaz='yontem';S.ydk=0;S.ykart=0;S.tanim='in-r';return}if(i<0)return;S.tdk=i;S.tanim=d>0?'in-r':'in-l'}
 function p2(){
  const L=dkList(),ko=S.kayitok,n=L.length;
@@ -1192,8 +1194,8 @@ function p2(){
  let faz=S.tfaz||'kart';const sec=L.filter(([,b])=>!bekler(b)).length,anim=S.tanim||'';S.tanim='';
  if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
  const seg=(ad,f,on)=>`<div class="dkseg ${on?'on':''}"><i><b style="width:${f}%"></b></i><span>${ad}</span></div>`;
- const bar=`<div class="dkbar" aria-label="Adımlar">${seg('Türünü seç',faz==='kart'?Math.max(6,Math.round(sec/n*100)):100,faz==='kart')}${seg(faz==='calis'?'Çalış':'Yöntem',faz==='kart'?0:faz==='yontem'?45:faz==='calis'?75:100,faz==='yontem'||faz==='calis')}${seg('Bitti',faz==='bitti'?100:0,faz==='bitti')}</div>`;
- const ban=ko&&faz==='kart'?`<div class="okbanner dkban">✓ <b>${ko.n} kart günlüğüne kaydedildi.</b> Şimdi türlerini seç (1–2 dakika) ya da <button class="btn link" data-tab="bugun">sonra yap</button>.</div>`:'';
+ const bar=`<div class="dkbar" aria-label="Adımlar"><div class="dkseg dkyaz"><i><b style="width:100%"></b></i><span>✓ Yaz</span></div>${seg('Türünü seç',faz==='kart'?Math.max(6,Math.round(sec/n*100)):100,faz==='kart')}${seg('Kartla çalış',faz==='kart'?0:faz==='yontem'?45:faz==='calis'?75:100,faz==='yontem'||faz==='calis')}${seg('Bitti',faz==='bitti'?100:0,faz==='bitti')}</div>`;
+ const ban=ko&&faz==='kart'?`<div class="okbanner dkban"><span>✓ <b>${ko.n} kart günlüğüne kaydedildi.</b> Şimdi her kartın türünü seç (1–2 dakika).</span><button class="btn ghost sm" data-tab="bugun">Sonra yaparım</button></div>`:'';
  let body='';
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
@@ -1208,11 +1210,11 @@ function p2(){
    <button class="btn link dkdg" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':'Başka bir tür'}</button>
    ${ac?`<div class="dkchips sm">${TDIGER.map(id=>ch(id,TURTAKMA[id])).join('')}</div>`:''}
    ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>
-  <div class="dknav"><button class="dkok" data-dk="-1" aria-label="Önceki kart" ${i===0?'disabled':''}>‹</button><span>Kaydırarak kartlar arasında gez</span><button class="dkok" data-dk="1" aria-label="${i===n-1?'Yöntem adımına geç':'Sonraki kart'}">›</button></div>`;
+  <div class="dknav"><button class="dkok" data-dk="-1" aria-label="Önceki kart" ${i===0?'disabled':''}>‹</button><span>Önceki / sonraki kart</span><button class="dkok" data-dk="1" aria-label="${i===n-1?'Yöntem adımına geç':'Sonraki kart'}">›</button></div>`;
  }else if(faz==='yontem'){
   const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
-  body=`<div><h2 class="dkh">İstersen bir kartla çalış</h2><p class="dkk">“${esc(kisa(b.text))}” · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>${A.length>1?` · <button class="btn link" data-ykart>Başka bir kart</button>`:''}</p></div>
-  <div class="dkswipe" data-swipe="yon"><div class="dkcard dky ${anim}">${t.all?'<span class="dkoner">ÖNERİLEN</span>':''}<h3>${t.k}</h3><small>Kitaptaki adı: ${t.ad}</small><p>${t.d.split(/(?<=\.) /)[0]}</p>${t.a?`<ol>${t.a.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></div>
+  body=`<div><h2 class="dkh">İstersen bir kartla çalış</h2><p class="dkk">Önerilen yöntem önde; diğerlerini görmek için kaydır. Kart hazır, bu adım isteğe bağlı.</p><p class="dkk">“${esc(kisa(b.text))}” · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>${A.length>1?` · <button class="btn link" data-ykart>Başka bir kart</button>`:''}</p></div>
+  <div class="dkswipe" data-swipe="yon"><div class="dkcard dky ${anim}">${t.all?'<span class="dkoner">ÖNERİLEN</span>':''}<h3>${t.k}</h3><small>Kitaptaki adı: ${t.ad}</small>${t.a?`<ol>${t.a.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></div>
   <div class="dknav"><button class="dkok" data-yd="-1" aria-label="Önceki yöntem" ${m===0?'disabled':''}>‹</button><span class="dkdots" aria-label="Yöntem ${m+1} / ${Y.length}">${Y.map((_,j)=>`<i class="${j===m?'on':''}"></i>`).join('')}</span><button class="dkok" data-yd="1" aria-label="Sonraki yöntem" ${m===Y.length-1?'disabled':''}>›</button></div>
   <div class="dkbtns"><button class="btn sun big" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış</button><button class="btn link" data-tfaz="bitti">Şimdi değil, sonra</button></div>`;
  }else if(faz==='calis'&&dkcCard()&&dkcCard().tek&&!dkcCard().bitti){const k=dkcCard();
@@ -1221,7 +1223,7 @@ function p2(){
   <div class="dkbtns"><button class="btn link" data-tfaz="bitti">Şimdilik bırak, sonra devam ederim</button></div>`;
  }else{if(faz==='calis')faz=S.tfaz='bitti';
   const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
-  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:['Yöntemle çalışmak istersen günlükte kartın altındaki “Düzenle”yi kullan.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
+  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla yöntemli çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
   body=`<div class="dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>Bugünkü kaydın tamam</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul><div class="row"><button class="btn" data-tab="gunluk">Öğrenme günlüğüme git</button><button class="btn ghost" data-tab="bugun">Bugün ekranına dön</button>${kal?`<button class="btn ghost" data-tfaz="kart">Kalan kartlara dön</button>`:''}</div></div>`;
  }
  return `${ban}<div class="dk">${bar}${body}</div>`;
@@ -1359,8 +1361,8 @@ function toolView(k){
  }else if(t.tool==='ktablo'){
   const inp=(f,l,big)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}">${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}">`}`;
   body=`<p class="temel">Bugün yalnızca <b>temel alanlar</b> yeterli. Kartı 2–3 dakikada bitirebilirsin.</p><div class="kt"><section><h3>1. Tanım</h3>${inp('tanim','Kendi cümlemle, bu nedir?',1)}</section>
-   <div class="two-col"><section><h3 class="okh">2. Bir örnek ✓</h3>${inp('ornek1','Kendin bul')}</section>
-   <section><h3 class="noh">3. Örnek değil ✗</h3>${inp('olmayan','Benzeyen ama örnek OLMAYAN bir şey')}</section></div>
+   <div class="two-col"><section><h3 class="okh">2. Bir örnek</h3>${inp('ornek1','Kendin bul')}</section>
+   <section><h3 class="noh">3. Örnek olmayan bir şey</h3>${inp('olmayan','Benzeyen ama örnek OLMAYAN bir şey')}</section></div>
    <details class="derin" data-derin ${S.dopen||['neden','ortak','degisken','ornek2','ust','karis'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('neden','Örnek olmayan neden örnek değil? Hangi ortak özellik eksik?',1)}${inp('ortak','Ortak özellikler: HER örneğinde olanlar (her satıra bir tane)',1)}${inp('degisken','Değişken özellikler: yalnızca bazı örneklerinde olanlar',1)}${inp('ornek2','2. örnek (ilkine çok benzemesin)')}${inp('ust','Hangi büyük kavramın parçası? (üst kavram)')}${inp('karis','En çok neyle karıştırırsın? Farkı ne?',1)}</details></div>`;
  }else if(t.tool==='kcumle'){
   const inp=(f,l,big,ph)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}" ${ph?`placeholder="${ph}"`:''}>${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}" ${ph?`placeholder="${ph}"`:''}>`}`;
@@ -1450,7 +1452,7 @@ function toolView(k){
   ${S.msg?`<p class="badmsg" style="margin-top:12px">${esc(S.msg)}</p>`:''}
   <div class="row"><button class="btn ghost" data-geri="1">Başka bir yöntem seç</button><button class="btn" data-bitir>Kartı tamamla</button></div></div>`;
 }
-const YRD=[['hatirlat','Hatırlatma'],['aciklama','Açıklama'],['ornek','Örnek'],['soru','Örnek soru'],['pekistir','Pekiştirme']];
+const YRD=[['hatirlat','Hatırlatma'],['aciklama','Açıklama'],['ornek','Örnek'],['soru','Örnek soru'],['pekistir','Küçük adımla başla']];
 const ORNSORU={sozel:k=>`“${k.ad}” ile ilgili: Ne? Nerede? Ne zaman? Sonraki tekrarlarda: Neden böyle?`,kavram:k=>`Şu bir “${k.ad}” örneği mi? Neden? Bir örnek ve bir örnek olmayan yaz.`,kural:k=>`“${k.ad}” kuralında bir şey değişirse ne olur? Artar mı, azalır mı? Neden?`,sorun:k=>'Konusu farklı ama aynı yolla çözülen bir sorunu nasıl çözerdin?',tutum:k=>`Bu hafta “${k.ad}” konusunda kendi isteğinle ne yaptın?`,devinsel:k=>`“${k.ad}” hareketinin adımları neler? En çok hangisinde zorlanıyorsun?`,elestirel:k=>'Bu iddianın kanıtı ne? Karşı görüş ne olabilir? Sen ne düşünüyorsun, ne kadar eminsin?'};
 const ORNEKYAZ={acimlayici:'Kart: “Ankara 1923’te başkent oldu.” Sorum: Neden Ankara seçildi? Yanıtım: Kurtuluş Savaşı’nı yöneten meclis oradaydı ve güvenli bir yerdeydi.',
  akrostis:'Ana renkler sırasıyla: Kırmızı, Sarı, Mavi → “Kedi Sütü Mutfakta.” Her kelime bir rengin baş harfiyle başlar.',
@@ -2598,7 +2600,7 @@ function render(){
 const top=()=>window.scrollTo(0,0);
 
 /* ================= OLAYLAR ================= */
-document.addEventListener('toggle',ev=>{if(ev.target.matches&&ev.target.matches('details[data-derin]'))S.dopen=ev.target.open;if(ev.target.matches&&ev.target.matches('details[data-hop]'))S.hopen=ev.target.open?+ev.target.dataset.hop:null},true);
+document.addEventListener('toggle',ev=>{if(ev.target.matches&&ev.target.matches('details[data-derin]'))S.dopen=ev.target.open;if(ev.target.matches&&ev.target.matches('details[data-akd]')){S.akac=S.akac||{};S.akac[ev.target.dataset.akd]=ev.target.open}if(ev.target.matches&&ev.target.matches('details[data-hop]'))S.hopen=ev.target.open?+ev.target.dataset.hop:null},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.tac){if(d.open)S.topen[d.dataset.tac]=true;else delete S.topen[d.dataset.tac];save()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.yenienter!=null){e.preventDefault();document.querySelector(`[data-ekle="${e.target.dataset.yenienter}"]`)?.click();return}if(S.wiz==null)return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;const n=WIZ.length+2;if(e.key==='ArrowRight'&&S.wiz<n-1){S.wiz++;render()}else if(e.key==='ArrowLeft'&&S.wiz>0){S.wiz--;render()}else if(e.key==='Escape'){S.wiz=null;S.tanit=1;render()}});
 document.addEventListener('dragstart',e=>{const x=e.target.closest&&e.target.closest('[data-pdrag]');if(!x)return;e.dataTransfer.setData('text/plain',x.dataset.pdrag);e.dataTransfer.effectAllowed='move'});
@@ -2733,8 +2735,8 @@ document.addEventListener('click',e=>{
  else if(ds.dk!=null){dkGit(+ds.dk)}
  else if(ds.yd!=null){S.ydk=(S.ydk||0)+ +ds.yd;S.tanim=+ds.yd>0?'in-r':'in-l'}
  else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.tanim='in-r'}
- else if(ds.tfaz){S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
- else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.tanim='in-r';top()}}
+ else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
+ else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
@@ -2769,7 +2771,7 @@ document.addEventListener('click',e=>{
  else if(ds.geri!=null&&dkCalis()){const k=K();if(k){k.tek='';k.urun={};k.bitti=false;k.yrd=''}S.tfaz='yontem';S.tanim='in-l'}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
  else if('save' in ds){const L=deste();S.entries.push({id:'e'+Date.now(),tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis})=>({ders,konu,kazanim,unite:unite||'',hedef:hTam(hedef)?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun})=>({ders,ad:ad||adOner(text),text,tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
-  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.dkyap='';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
+  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.dkyap='';S.dkyarim='';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
  else if('reset' in ds){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;top()}
  else if(ds.gunSec){S.calSel=ds.gunSec;if(S.tab==='gunluk'){S.gday=ds.gunSec;S.cal=ds.gunSec.slice(0,7)}}
  else if(ds.ay){const [y,m]=S.cal.split('-').map(Number);S.cal=ymd(new Date(y,m-1+(+ds.ay),1)).slice(0,7)}
