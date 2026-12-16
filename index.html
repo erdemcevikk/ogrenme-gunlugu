@@ -587,9 +587,46 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
 .tdg{margin:8px 0 0;display:inline-block}.tk .tchips+.tchips{margin-top:8px}.tkk{margin:10px 0 0;font-size:14px;background:var(--sf2);border-radius:10px;padding:8px 10px}.tkm{margin-top:8px;font-size:14px}
 @media (max-width:640px){.tchip{flex:1 1 calc(50% - 8px)}}
 .part.bek span{color:var(--warn);font-weight:600}.part.bek:not(.on){border-color:var(--warn)}
+.part.on.bek span{color:#fff}
 .cal .d.bek::before{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--warn)}.cal .d{position:relative}
 .bekc{color:var(--warn)}.tgh{margin:18px 0 6px;font-size:16px}.tkad{font-size:14px;color:var(--mute);font-weight:600}.gders .tbek{margin-left:8px;vertical-align:middle;background:var(--warn);border-color:var(--warn)}
 @media (max-width:640px){.part.bek span{display:block!important;font-size:12px}}
+.dk{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.dkbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dkseg i{display:block;height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}.dkseg i b{display:block;height:100%;background:var(--blue);transition:width .5s ease}
+.dkseg span{display:block;font-size:13px;color:var(--mute);margin-top:4px}.dkseg.on span{color:var(--blue);font-weight:700}
+.dkban{margin-bottom:12px}
+.dkhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dkdots{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.dkdots i{width:8px;height:8px;border-radius:4px;background:#c3cadb;transition:all .3s}.dkdots i.ok{background:#9fd3bd}.dkdots i.on{width:22px;background:var(--blue)}
+.dkswipe{touch-action:pan-y;overflow:hidden;border-radius:22px;padding:2px}
+.dkcard{background:var(--sf);border:1px solid var(--line);border-top:6px solid var(--tc,#c3cadb);border-radius:22px;box-shadow:0 6px 20px rgba(28,34,51,.08);padding:20px;display:flex;flex-direction:column;gap:12px;user-select:none}
+.dkmeta{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.03em;text-transform:uppercase}
+.dktx{font-size:21px;font-weight:600;line-height:1.4;margin:0}
+.dkq{margin:0;font-size:16px;color:var(--blue)}
+.dkchips{display:flex;flex-direction:column;gap:8px}.dkchips.sm{flex-direction:row;flex-wrap:wrap}
+.dkch{min-height:52px;text-align:left;border:2px solid var(--line);background:var(--sf);color:var(--ink);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.dkch b{font-size:16px}.dkch span{font-size:13px;color:var(--mute)}.dkch:hover{border-color:var(--tc,#8a94ad)}
+.dkch.on{background:var(--tc,#4b5368);border-color:var(--tc,#4b5368);color:#fff}.dkch.on span{color:#fff}
+.dkchips.sm .dkch{min-height:44px;flex:1 1 140px}.dkdg{align-self:flex-start}
+.dkfb{margin:0;background:#eef1f8;border-radius:12px;padding:10px 12px;font-size:15px;animation:dkrise .4s ease both}
+.dknav{display:flex;justify-content:space-between;align-items:center;gap:10px}.dknav>span{font-size:14px;color:var(--mute);text-align:center}
+.dkok{flex:none;width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--sf);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}.dkok:disabled{opacity:.35;cursor:default}
+.in-r{animation:dkinr .4s cubic-bezier(.2,.8,.2,1) both}.in-l{animation:dkinl .4s cubic-bezier(.2,.8,.2,1) both}.out-l{transition:transform .26s ease,opacity .26s ease;transform:translateX(-110%);opacity:0}
+@keyframes dkinr{from{transform:translateX(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes dkinl{from{transform:translateX(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes dkrise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dkpop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.dky{border-top-color:var(--ok)}.dky h3{margin:0;font-size:22px;color:var(--ok)}.dky small{color:var(--mute)}.dky p{margin:0;line-height:1.5}.dky ol{margin:0;padding-left:22px;line-height:1.5}
+.dkoner{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ok);padding:4px 10px;border-radius:999px}
+.dkh{margin:0 0 4px}.dkk{margin:0;color:var(--mute)}
+.dkbtns{display:flex;flex-direction:column;gap:8px;align-items:center}.dkbtns .btn.big{min-height:54px;font-size:17px;width:100%}
+.dkdone{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}.dkdone h2{margin:0}
+.dkbig{width:88px;height:88px;border-radius:44px;background:var(--ok);color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center;animation:dkpop .5s ease both}
+.dkdone ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
+.dkdone li{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:12px;animation:dkrise .45s ease both}
+.dkdone li i{flex:none;width:28px;height:28px;border-radius:14px;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--ok)}.dkdone li i.wait{background:#8f4700}
+.dkdone .row{justify-content:center}
+@media (prefers-reduced-motion:reduce){.in-r,.in-l,.dkfb,.dkbig,.dkdone li{animation:none}.out-l{transition:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1140,19 +1177,48 @@ function tKart(e,b,bi){const key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.incl
   ${ac?`<div class="tchips">${TDIGER.map(ch).join('')}</div>`:''}
   ${b.tur?`<p class="tkk"><b>Kontrol et:</b> ${esc(KONTROL[b.tur](kisa(b.text)))}</p>`:b.emin?'<p class="tkk">Sorun değil. İlk pekiştirmede türünü yeniden düşünürsün.</p>':''}
   ${b.tur?`<div class="tkm">${b.tek&&T(b.tek)?`Yöntem: <b>${T(b.tek).k}</b> · `:''}<button class="btn link" data-edit="${key}">${b.tek?'Yöntemli çalışmanı aç':'İstersen bir yöntemle çalış'}</button></div>`:''}</li>`}
+const TORN={sozel:'ör. Türkiye’nin başkenti Ankara',kavram:'ör. Memeli nedir, hangileri memeli?',kural:'ör. “Eğer…, o zaman…”'};
+const TFB={sozel:'Başka örneği yok, aynen hatırlanır: sözel bilgi.',kavram:'Yeni örneklerini bulabiliyorsan kavramdır.',kural:'“Eğer…, o zaman…” diye söyleyebiliyorsan kuraldır.',sorun:'Çözüm yolunu kendin bulacaksan sorun çözmedir.',tutum:'Bir tercihini ya da davranışını anlatıyorsa tutumdur.',devinsel:'Elle, bedenle yapılan bir işse devinsel işlemdir.',bilissel:'Nasıl çalışacağını anlatıyorsa bilişsel stratejidir.',elestirel:'Bir iddiayı kanıtla tartıyorsan eleştirel düşünmedir.'};
+let dkT=null,swX=null,swEat=false;
+function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih))}
+function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
+function dkAday(L){const P={kavram:0,kural:1,sozel:9};return L.filter(([,b])=>b.tur&&yontemFor(b.tur).length).sort((x,y)=>(P[x[1].tur]??5)-(P[y[1].tur]??5))}
+function dkGit(d){const n=dkList().length,i=(S.tdk||0)+d;if(d>0&&i>=n){S.tfaz='yontem';S.ydk=0;S.ykart=0;S.tanim='in-r';return}if(i<0)return;S.tdk=i;S.tanim=d>0?'in-r':'in-l'}
 function p2(){
- const ses=new Set(S.tses||[]),L=S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih));
- const ko=S.kayitok,kalan=L.filter(([,b])=>bekler(b)).length,tumB=bekleyen().length;
- const ban=ko?`<div class="okbanner"><b>✓ Günün kaydedildi: ${ko.n} bilgi kartı günlüğünde.</b> Yazma işin bitti.<br>Sıradaki adım <b>türlerini seçmek</b> (1–2 dakika). Şimdi yapabilir ya da sonraya bırakabilirsin: türü bekleyen kartlar <b>Bugün</b> ekranında ve <b>günlüğün takviminde</b> turuncu noktayla seni bekler.<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-tab="bugun">Sonra yaparım</button></div></div>`:'';
- if(!L.length)return `${ban}<div class="card"><h2>Türü bekleyen kartın yok ✓</h2><p class="lead">Bütün kartlarının türü seçilmiş. Yeni bir şey öğrendiğinde önce yaz ve kaydet; türlerini burada seçersin.</p><div class="row"><button class="btn" data-part="0">Yeni bir şey yaz</button><button class="btn ghost" data-tab="gunluk">Öğrenme günlüğüm</button></div></div>`;
- const grp=[];L.forEach(z=>{const k=z[0].tarih+'|'+z[1].ders;let g=grp.find(x=>x.k===k);if(!g)grp.push(g={k,e:z[0],ders:z[1].ders,L:[]});g.L.push(z)});
- return `${ban}<div class="two"><div class="card"><h2>Her bilginin türünü seç</h2><p class="lead">Kendine sor: <b>Bu bilgiyle ne yapacağım?</b> Yalnızca hatırlayacak mıyım, örneklerini mi ayırt edeceğim, yoksa bir kuralı mı uygulayacağım?</p>
-  ${S.tgun?`<p class="note">Yalnızca ${trDate(L[0][0].tarih,{day:'numeric',month:'long'})} günü gösteriliyor.${tumB>kalan?` <button class="btn link" data-tgit="">Bütün bekleyenleri göster (${tumB})</button>`:''}</p>`:''}
-  <div class="tq3">${TANA.map(id=>`<div style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b> <span class="ttm" style="display:inline">“${TURTAKMA[id]}”</span><p>${TURKISA[id]}</p></div>`).join('')}</div>
-  <p class="note" style="margin:8px 0 0">Okulda öğrendiklerinin çoğu bu üç türden biridir. Daha fazlası için <button class="btn link" data-tab="turler">Türleri öğren</button>.</p>
-  ${grp.map(g=>`<h3 class="tgh">${trDate(g.e.tarih,{day:'numeric',month:'long',weekday:'long'})} · ${esc(g.ders)}${(g.e.dersler.find(x=>x.ders===g.ders)||{}).konu?' · '+esc(g.e.dersler.find(x=>x.ders===g.ders).konu):''}</h3><ol class="tlist">${g.L.map(([e,b,bi])=>tKart(e,b,bi)).join('')}</ol>`).join('')}
-  ${kalan?`<p class="note">${kalan} kartın türü bekliyor. Seçtiklerin hemen kaydedilir; yarıda bırakabilirsin.</p>`:`<div class="verdict ok"><h3>✓ Hepsinin türü seçildi</h3><p>Kartların günlüğünde ve pekiştirmeye hazır. İstersen bir kartın altındaki “İstersen bir yöntemle çalış” ile o kartla çalışabilirsin.</p><div class="row"><button class="btn" data-tab="gunluk">Öğrenme günlüğüme git</button><button class="btn ghost" data-tab="bugun">Bugün ekranına dön</button></div></div>`}</div>
-  <aside><div class="card"><h3>Bu adım ne işe yarar?</h3><ol class="kint"><li>Bilginin türünü bilmek, onu <b>nasıl çalışacağını</b> gösterir: sözel bilgi hatırlanır, kavram örneklerle ayırt edilir, kural uygulanır.</li><li>Seçimin hemen kaydedilir. Yarıda bırakırsan kalan kartlar Bugün ekranında ve günlükte seni bekler.</li><li>Bir kartla <b>yöntemle çalışmak isteğe bağlı</b>. Türünü seçince kartın altında bağlantısı çıkar.</li></ol></div></aside></div>`;
+ const L=dkList(),ko=S.kayitok,n=L.length;
+ if(!n)return `<div class="card"><h2>Türü bekleyen kartın yok ✓</h2><p class="lead">Bütün kartlarının türü seçilmiş. Yeni bir şey öğrendiğinde önce yaz ve kaydet; türlerini burada seçersin.</p><div class="row"><button class="btn" data-part="0">Yeni bir şey yaz</button><button class="btn ghost" data-tab="gunluk">Öğrenme günlüğüm</button></div></div>`;
+ let faz=S.tfaz||'kart';const sec=L.filter(([,b])=>!bekler(b)).length,anim=S.tanim||'';S.tanim='';
+ if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
+ const seg=(ad,f,on)=>`<div class="dkseg ${on?'on':''}"><i><b style="width:${f}%"></b></i><span>${ad}</span></div>`;
+ const bar=`<div class="dkbar" aria-label="Adımlar">${seg('Türünü seç',faz==='kart'?Math.max(6,Math.round(sec/n*100)):100,faz==='kart')}${seg('Yöntem',faz==='kart'?0:faz==='yontem'?45:100,faz==='yontem')}${seg('Bitti',faz==='bitti'?100:0,faz==='bitti')}</div>`;
+ const ban=ko&&faz==='kart'?`<div class="okbanner dkban">✓ <b>${ko.n} kart günlüğüne kaydedildi.</b> Şimdi türlerini seç (1–2 dakika) ya da <button class="btn link" data-tab="bugun">sonra yap</button>.</div>`:'';
+ let body='';
+ if(faz==='kart'){
+  const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
+  const ch=(id,alt)=>`<button class="dkch ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${alt}</span></button>`;
+  const fb=b.tur?TFB[b.tur]:b.emin?'Sorun değil. İlk pekiştirmede yeniden soracağız.':'';
+  body=`<div class="dkhead"><b>Kart ${i+1} / ${n}</b><span class="dkdots" aria-hidden="true">${L.map((z,j)=>`<i class="${j===i?'on':''} ${bekler(z[1])?'':'ok'}"></i>`).join('')}</span></div>
+  <div class="dkswipe" data-swipe="kart"><div class="dkcard ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
+   <div class="dkmeta">${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
+   <p class="dktx">${esc(b.text)}</p>
+   <h3 class="dkq">Bu ne tür bir bilgi?</h3>
+   <div class="dkchips">${TANA.map(id=>ch(id,`${TURTAKMA[id]} · ${TORN[id]}`)).join('')}<button class="dkch em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}"><b>Emin değilim</b><span>Sonra yeniden sorulur</span></button></div>
+   <button class="btn link dkdg" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':'Başka bir tür'}</button>
+   ${ac?`<div class="dkchips sm">${TDIGER.map(id=>ch(id,TURTAKMA[id])).join('')}</div>`:''}
+   ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>
+  <div class="dknav"><button class="dkok" data-dk="-1" aria-label="Önceki kart" ${i===0?'disabled':''}>‹</button><span>Kaydırarak kartlar arasında gez</span><button class="dkok" data-dk="1" aria-label="${i===n-1?'Yöntem adımına geç':'Sonraki kart'}">›</button></div>`;
+ }else if(faz==='yontem'){
+  const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
+  body=`<div><h2 class="dkh">İstersen bir kartla çalış</h2><p class="dkk">“${esc(kisa(b.text))}” · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>${A.length>1?` · <button class="btn link" data-ykart>Başka bir kart</button>`:''}</p></div>
+  <div class="dkswipe" data-swipe="yon"><div class="dkcard dky ${anim}">${t.all?'<span class="dkoner">ÖNERİLEN</span>':''}<h3>${t.k}</h3><small>Kitaptaki adı: ${t.ad}</small><p>${t.d.split(/(?<=\.) /)[0]}</p>${t.a?`<ol>${t.a.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></div>
+  <div class="dknav"><button class="dkok" data-yd="-1" aria-label="Önceki yöntem" ${m===0?'disabled':''}>‹</button><span class="dkdots" aria-label="Yöntem ${m+1} / ${Y.length}">${Y.map((_,j)=>`<i class="${j===m?'on':''}"></i>`).join('')}</span><button class="dkok" data-yd="1" aria-label="Sonraki yöntem" ${m===Y.length-1?'disabled':''}>›</button></div>
+  <div class="dkbtns"><button class="btn sun big" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış</button><button class="btn link" data-tfaz="bitti">Şimdi değil, sonra</button></div>`;
+ }else{
+  const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
+  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],['Yöntemle çalışmak istersen günlükte kartın altındaki “Düzenle”yi kullan.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
+  body=`<div class="dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>Bugünkü kaydın tamam</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul><div class="row"><button class="btn" data-tab="gunluk">Öğrenme günlüğüme git</button><button class="btn ghost" data-tab="bugun">Bugün ekranına dön</button>${kal?`<button class="btn ghost" data-tfaz="kart">Kalan kartlara dön</button>`:''}</div></div>`;
+ }
+ return `${ban}<div class="dk">${bar}${body}</div>`;
 }
 
 function kIntro(){return `<div class="kintro"><h2>Kartlarım ekranında ne yapacaksın?</h2><p class="lead">Destendeki her kartı sırayla şu adımlardan geçireceksin. Bir kart bitince sıradakine geçersin.</p><ol class="kint">
@@ -2646,8 +2712,8 @@ document.addEventListener('click',e=>{
  else if(ds.trk){const k=konular(S.trv).find(z=>z.konu===ds.trk);if(k)S.rev={ders:S.trv,konu:k.konu,list:k.list,i:0,show:false,zor:{}};top()}
  else if('rvback' in ds){S.rev=null}
  else if(S.tab==='araclar'&&araClick(ds)){}
- else if(ds.part!=null){let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null}S.part=n;S.kayitok=null;top()}
- else if(ds.tgit!=null){S.tab='yeni';S.part=2;S.tgun=ds.tgit||null;S.tses=[];S.kayitok=null;S.edit=null;S.rev=null;top()}
+ else if(ds.part!=null){let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null;S.tdk=0;S.tfaz='kart'}S.part=n;S.kayitok=null;top()}
+ else if(ds.tgit!=null){S.tab='yeni';S.part=2;S.tgun=ds.tgit||null;S.tses=[];S.tdk=0;S.tfaz='kart';S.kayitok=null;S.edit=null;S.rev=null;top()}
  else if(ds.ders){const i=d.dersler.findIndex(z=>z.ders===ds.ders);if(i>=0)d.dersler.splice(i,1);else d.dersler.push({ders:ds.ders,konu:'',kazanim:'',metin:'',kartlar:[]})}
  else if(ds.secal!=null){const [i,j]=ds.secal.split(':').map(Number),t=$(`#m${i}-${j}`),z=d.dersler[i];if(!t)return;akisOf(z)[j].ogr=t.value;z.metin=akisMetin(z);const v=t.value.slice(t.selectionStart,t.selectionEnd).trim().replace(/\s+/g,' ');S.secq=null;if(!v){S.secmsg=i+':Önce yazdığın metinden kart yapmak istediğin bölümü seç: fareyle sürükle ya da parmağınla basılı tut.';render();return}kartYap(i,v)}
  else if(ds.secq!=null){const q=S.secq;S.secq=null;if(q&&ds.secq==='1')kartYap(q.i,q.v,1);else S.secmsg=''}
@@ -2658,7 +2724,12 @@ document.addEventListener('click',e=>{
  else if(ds.sec){const [i,j]=ds.sec.split(':').map(Number),k=d.dersler[i].kartlar[j];k.sec=!k.sec}
  else if(ds.ekle!=null){const v=$('#yeni'+ds.ekle).value.trim();if(!v)return;S.secq=null;kartYap(+ds.ekle,v);setTimeout(()=>$('#yeni'+ds.ekle)?.focus(),0)}
  else if(ds.ksil){const [i,j]=ds.ksil.split(':').map(Number);d.dersler[i].kartlar.splice(j,1);S.secmsg=''}
- else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null}}
+ else if(ds.dk!=null){dkGit(+ds.dk)}
+ else if(ds.yd!=null){S.ydk=(S.ydk||0)+ +ds.yd;S.tanim=+ds.yd>0?'in-r':'in-l'}
+ else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.tanim='in-r'}
+ else if(ds.tfaz){S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
+ else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){S.editBak=JSON.stringify(e);b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;S.tfaz='bitti';S.edit={eid,bi:+bi};S.editSil=0;S.tab='gunluk';S.rev=null;S.kaydedildi=null;S.gok='';top()}}
+ else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
  else if(ds.pktur&&S.rev){const [eid,bix]=S.rev.list[S.rev.i],e=S.entries.find(z=>z.id===eid);if(e)e.bilgiler[bix].tur=ds.pktur}
@@ -2691,7 +2762,7 @@ document.addEventListener('click',e=>{
   (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';top()}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
  else if('save' in ds){const L=deste();S.entries.push({id:'e'+Date.now(),tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis})=>({ders,konu,kazanim,unite:unite||'',hedef:hTam(hedef)?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun})=>({ders,ad:ad||adOner(text),text,tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
-  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
+  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
  else if('reset' in ds){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;top()}
  else if(ds.gunSec){S.calSel=ds.gunSec;if(S.tab==='gunluk'){S.gday=ds.gunSec;S.cal=ds.gunSec.slice(0,7)}}
  else if(ds.ay){const [y,m]=S.cal.split('-').map(Number);S.cal=ymd(new Date(y,m-1+(+ds.ay),1)).slice(0,7)}
@@ -2739,6 +2810,10 @@ document.addEventListener('click',e=>{
  else return;
  render();
 });
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.dkswipe');swX=w?[e.clientX,e.clientY,w.dataset.swipe]:null});
+document.addEventListener('pointerup',e=>{if(!swX)return;const [x0,y0,w]=swX;swX=null;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const d=dx<0?1:-1;swEat=true;setTimeout(()=>swEat=false,60);clearTimeout(dkT);if(w==='kart')dkGit(d);else{S.ydk=(S.ydk||0)+d;S.tanim=d>0?'in-r':'in-l'}render()});
+document.addEventListener('click',e=>{if(swEat){swEat=false;e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('keydown',e=>{if(S.tab!=='yeni'||S.part!==2||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:-1,f=S.tfaz||'kart';if(f==='kart'){clearTimeout(dkT);dkGit(d)}else if(f==='yontem'){S.ydk=(S.ydk||0)+d;S.tanim=d>0?'in-r':'in-l'}else return;e.preventDefault();render()});
 document.addEventListener('input',e=>{
  if(e.target.dataset&&e.target.dataset.hgf&&S.gform){S.gform[e.target.dataset.hgf]=e.target.value;save();return}
  if(e.target.dataset&&e.target.dataset.tat&&e.target.type==='text'){const [id,f]=e.target.dataset.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=e.target.value;save()}return}
