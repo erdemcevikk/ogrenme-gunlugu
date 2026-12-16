@@ -697,6 +697,15 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .msheet button{display:flex;align-items:center;gap:10px}.msheet .ni{width:20px;height:20px}
 @media (min-width:641px){nav button{justify-content:flex-start;gap:12px}nav button .l{flex:1;min-width:0}nav button .badge{margin-left:auto}}
 @media (max-width:640px){nav button{position:relative;gap:3px}nav button .ni{width:25px;height:25px}nav button .badge{position:absolute;top:2px;left:calc(50% + 6px);margin:0;padding:0 6px;font-size:11.5px;line-height:18px;min-width:18px;text-align:center}nav button .s{font-size:11.5px}}
+
+.dkbilgi{background:#fff8e1;border:2px solid #f0c64a;border-left-width:8px;border-radius:14px;padding:14px 16px;margin:0 0 4px;box-shadow:0 2px 0 rgba(240,198,74,.25)}
+.dkbilgi .dkmeta{color:#7a5a00;margin-bottom:6px}
+.dkbilgi .dktx{font-size:23px;font-weight:700;color:#1b1f2a}
+.dkq2{margin:12px 0 2px;font-weight:700;font-size:16px}
+.dkch.dkdg{align-self:stretch;border-style:dashed;border-color:var(--blue);background:#f2f5ff;color:var(--blue)}
+.dkch.dkdg span{color:#47507a}
+.dkch.dkdg[aria-expanded=true]{border-style:solid;background:#fff}
+@media (max-width:640px){.dkbilgi .dktx{font-size:20px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1278,13 +1287,14 @@ function p2(){
   const ban=ko?`<div class="okbanner dkban"><span>✓ <b>${ko.n} kart günlüğüne kaydedildi.</b></span><button class="btn ghost sm" data-tab="bugun">Sonra yaparım</button></div>`:'';
   const govde=`${ban}<div class="dkhead"><b>Kart ${i+1} / ${n}</b><span class="dkdots" aria-hidden="true">${L.map((z,j)=>`<i class="${j===i?'on':''} ${bekler(z[1])?'':'ok'}"></i>`).join('')}</span></div>
   <div class="dkswipe" data-swipe="kart"><div class="dkcard ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
-   <div class="dkmeta">${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
-   <p class="dktx">${esc(b.text)}</p>
+   <div class="dkbilgi"><div class="dkmeta">Senin yazdığın bilgi · ${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
+   <p class="dktx">${esc(b.text)}</p></div>
+   <p class="dkq2">Bu bilgi hangi türden?</p>
    <div class="dkchips">${TANA.map(id=>ch(id,`${TURTAKMA[id]} · ${TORN[id]}`)).join('')}<button class="dkch em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}"><b>Emin değilim</b><span>Sonra yeniden sorulur</span></button></div>
-   ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="btn link dkdg" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':'Başka bir tür'}</button>`}
+   ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="dkch dkdg" data-tdiger="${key}" aria-expanded="${!!ac}"><b>${ac?'− Diğer türleri gizle':'+ Başka bir tür'}</b><span>${ac?'Yalnızca üç ana türü göster':'Sorun çözme, tutum, devinsel işlem, bilişsel strateji, eleştirel düşünme'}</span></button>`}
    ${ac?`<div class="dkchips sm">${TDIGER.map(id=>ch(id,TURTAKMA[id])).join('')}</div>`:''}
    ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>`;
-  return gorev({bar,baslik:'Bu ne tür bir bilgi?',alt:'Türe dokun; sıradaki kart kendiliğinden gelir.',yp:'tur',govde,
+  return gorev({bar,baslik:'Türünü seç',alt:'Sarı kutudaki bilgiyi oku, türüne dokun. Sıradaki kart kendiliğinden gelir.',yp:'tur',govde,
    geri:`<button class="btn ghost" data-dk="-1" ${i===0?'disabled':''}>‹ Önceki</button>`,ana:`<button class="btn ${i===n-1?'':'ghost'}" data-dk="1">${i===n-1?'Devam ›':'Sonraki ›'}</button>`});
  }
  if(faz==='yontem'){
