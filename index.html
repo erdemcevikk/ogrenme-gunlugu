@@ -1066,20 +1066,16 @@ function hKontrol(h){const o=[];o.push([!!(h.kosul||'').trim(),'Koşul var: hang
 function hedefHtml(x,i){const h=x.hedef||(x.hedef={}),sev=hSev(h),tur=h.tur||'',ch=(f,L)=>`<div class="chips hch">${L.map(v=>`<button class="chip ${h[f]===v?'on':''}" data-dhc="${i}:${f}:${esc(v)}">${esc(v)}</button>`).join('')}</div>`;
  const kos=[...(HKOS[tur]||[]),...HKOS0],ol=HOLC[tur]||HOLC.kavram,dv=HDAV[tur]||[],oner=sev===1?(f,L)=>ch(f,L):sev===2?(f,L)=>`<details class="honer"><summary>Öneriler</summary>${ch(f,L)}</details>`:()=>'';
  const k=hKontrol(h),cm=hCumle(h),dolu=(h.kosul||h.dav||h.olcut||x.kazanim||'').trim();
- return `<details class="hedef" ${dolu||S.hopen===i?'open':''} data-hop="${i}"><summary><span class="hico">◎</span> Bugünkü hedefim <span class="note">(isteğe bağlı)</span>${cm?`<span class="hsum">${esc(cm)}</span>`:''}</summary>
+ return `<details class="hedef" ${S.hopen===i?'open':''} data-hop="${i}"><summary><span class="hico">◎</span> Bugünkü hedefim <span class="note">(isteğe bağlı)</span>${cm?`<span class="hsum">${esc(cm)}</span>`:''}</summary>
   <p class="note" style="margin:6px 0 10px">İyi bir hedef üç şey söyler: <b class="hkz">hangi durumda</b>, <b class="hdz">ne yapacağını</b> ve <b class="hoz">ne kadar iyi yaparsan başardığını</b>. Hedefe not verilmez; onu kendin için yazarsın.</p>
   <label for="kaz${i}">Öğretmenin ya da kitabın hedefi <span class="note">(varsa kopyala ya da yaz)</span></label><textarea id="kaz${i}" data-df="${i}:kazanim" rows="2" placeholder="Örn. Basit bir elektrik devresi kurar.">${esc(x.kazanim||'')}</textarea>
-  <div class="hsev">${[[1,'Seçerek kur'],[2,'Düzenleyerek kur'],[3,'Kendin yaz']].map(([n,l])=>`<button class="${sev===n?'on':''}" data-dhs="${i}:${n}" aria-pressed="${sev===n}">${n}. ${l}</button>`).join('')}</div>
-  <label>Bugün ne tür bir şey öğreniyorsun?</label><div class="chips">${Object.keys(TURAD).map(t=>`<button class="chip ${tur===t?'on':''}" data-dht="${i}:${t}" style="--tc:${TURRENK[t]}" title="${TURTAKMA[t]}">${TURAD[t]}</button>`).join('')}</div>
-  ${tur?`<p class="note" style="margin:4px 0 0">${turIki(tur)} türünde başarı, bilgiyi <b>${dv.slice(0,2).join(' ya da ')}</b> şeklinde görünür.</p>`:'<p class="note" style="margin:4px 0 0">Türü seçince sana uygun davranış ve ölçüt önerileri gelir.</p>'}
   <div class="hgrid">
-   <div class="hkz"><label for="hk${i}">1. Hangi durumda?</label><input id="hk${i}" data-dh="${i}:kosul" value="${esc(h.kosul||'')}" placeholder="ör. Kitaba bakmadan">${oner('kosul',kos)}</div>
+   <div class="hkz"><label for="hk${i}">1. Hangi durumda?</label><input id="hk${i}" data-dh="${i}:kosul" value="${esc(h.kosul||'')}" placeholder="ör. Kitaba bakmadan"></div>
    <div><label for="hn${i}">Neyi? <span class="note">(konu ya da bilgi)</span></label><input id="hn${i}" data-dh="${i}:neyi" value="${esc(h.neyi||'')}" placeholder="ör. iletken ve yalıtkan maddeleri"></div>
-   <div class="hdz"><label for="hdv${i}">2. Ne yapacağım?</label><input id="hdv${i}" data-dh="${i}:dav" value="${esc(h.dav||'')}" placeholder="ör. ayırt ederim">${tur?oner('dav',dv):''}</div>
-   <div class="hoz"><label for="ho${i}">3. Ne kadar iyi?</label><input id="ho${i}" data-dh="${i}:olcut" value="${esc(h.olcut||'')}" placeholder="ör. 5 örnekten en az 4’ünde doğru">${oner('olcut',ol)}</div></div>
+   <div class="hdz"><label for="hdv${i}">2. Ne yapacağım?</label><input id="hdv${i}" data-dh="${i}:dav" value="${esc(h.dav||'')}" placeholder="ör. ayırt ederim"></div>
+   <div class="hoz"><label for="ho${i}">3. Ne kadar iyi?</label><input id="ho${i}" data-dh="${i}:olcut" value="${esc(h.olcut||'')}" placeholder="ör. 5 örnekten en az 4’ünde doğru"></div></div>
   <div class="hprev">${cm?`<span>Hedefim:</span> <b>${esc(cm)}</b>`:'<span>Üç kutuyu doldurunca hedef cümlen burada oluşur.</span>'}</div>
   ${(h.kosul||h.dav||h.olcut)?`<ul class="hkont">${k.map(([ok,a,b])=>`<li class="${ok?'ok':''}">${ok?'✓ '+a:'• '+b}</li>`).join('')}</ul>`:''}
-  ${sev===1?'<p class="note">Kutulara dokunarak seç, istersen sonra düzelt. Birkaç hedef yazdıktan sonra kendin yazmaya geçebilirsin.</p>':''}
   <p class="note">Hedefin, bu dersin kartlarını pekiştirirken karşına gelir; ölçütüne ulaşıp ulaşmadığını kendin değerlendirirsin.</p></details>`}
 function p0(){
  const d=D(),sec=d.dersler.map(x=>x.ders),p=S.program[d.gun]||[],m=new Map();p.forEach(x=>m.set(x,(m.get(x)||0)+1));
@@ -2687,7 +2683,7 @@ document.addEventListener('click',e=>{
   (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';top()}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
  else if('save' in ds){const L=deste();S.entries.push({id:'e'+Date.now(),tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis})=>({ders,konu,kazanim,unite:unite||'',hedef:hTam(hedef)?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,gorev,tek,urun})=>({ders,ad:ad||adOner(text),text,tur,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
-  S.kaydedildi=L.length;S.detay=null;S.tdiger={};const kt=d.tarih||TODAY;S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;S.tab='gunluk';S.gtab='takvim';S.calSel=kt;S.cal=kt.slice(0,7);S.gday=kt;S.cders='';S.gdue=0;S.rev=null;S.edit=null;S.gok='';{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
+  S.kaydedildi=L.length;S.detay=null;S.tdiger={};S.hopen=null;const kt=d.tarih||TODAY;S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;S.tab='gunluk';S.gtab='takvim';S.calSel=kt;S.cal=kt.slice(0,7);S.gday=kt;S.cders='';S.gdue=0;S.rev=null;S.edit=null;S.gok='';{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
  else if('reset' in ds){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;top()}
  else if(ds.gunSec){S.calSel=ds.gunSec;if(S.tab==='gunluk'){S.gday=ds.gunSec;S.cal=ds.gunSec.slice(0,7)}}
  else if(ds.ay){const [y,m]=S.cal.split('-').map(Number);S.cal=ymd(new Date(y,m-1+(+ds.ay),1)).slice(0,7)}
