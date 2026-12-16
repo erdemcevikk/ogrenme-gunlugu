@@ -729,6 +729,17 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yad{margin:0 14px 12px 46px;font-size:15px}
 .yad summary{cursor:pointer;color:var(--blue);font-weight:600}
 .yad ol{margin:6px 0 0;padding-left:20px;line-height:1.5}
+.ynavr{display:flex;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.ynv{font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:var(--sf);border:1.5px solid #c9d2ec;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.ynv span{font-weight:400;color:var(--mute)}
+.ynv:hover{background:#eef2ff}
+.ynv:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dktek{margin:8px 0 0;font-size:14px;color:#6b5a1e}
+.gvbirak{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 2px;padding:12px 14px;border:2px solid #f0c64a;background:#fff8e1;border-radius:14px}
+.gvbirak span{flex:1 1 260px;font-size:14px;color:#5b4b14;line-height:1.45}
+.btn.birak{background:#fff;color:#7a5a00;border:2px solid #e0b43a;font-weight:700}
+.btn.birak:hover{background:#fff3cc}
+@media (max-width:640px){.ynv{font-size:13px;padding:5px 10px}.ynv span{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1245,7 +1256,7 @@ function p0(orn=''){
    <div class="two-col"><div><label for="konu${i}">Konu</label><input type="text" id="konu${i}" data-df="${i}:konu" value="${esc(x.konu)}" placeholder="Bugün işlenen konu"></div><div><label for="uni${i}">Ünite no <span class="note">(isteğe bağlı)</span></label><input type="number" min="1" max="20" id="uni${i}" data-df="${i}:unite" value="${esc(x.unite||'')}" placeholder="ör. 3" style="max-width:140px"></div></div>
    ${S.basit?'':hedefHtml(x,i)}</div>`).join('')}
 `;
- return gorev({ust:orn,bar:gvBar(yazAd(),0,d.dersler.length?100:20),baslik:'Hangi derslerden yazacaksın?',alt:'Dersler programından geldi; istediğin kadar seç.',yp:'gun',govde,
+ return gorev({ust:orn,bar:gvBar(yazAd(),0,d.dersler.length?100:20)+ynav(null,d.dersler.length?['Yaz','data-part="1"']:dkList().length?['Türünü seç','data-part="2"']:null),baslik:'Hangi derslerden yazacaksın?',alt:'Dersler programından geldi; istediğin kadar seç.',yp:'gun',govde,
   ana:`<button class="btn" data-part="1" ${d.dersler.length?'':'disabled'}>Devam: yaz${d.dersler.length?` (${d.dersler.length} ders)`:''} ›</button>`});
 }
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
@@ -1270,7 +1281,7 @@ function p1(orn=''){
    ${L.length>5?'<p class="badmsg">Bu derste 5’ten fazla bilgi var. Aynı konudaki bilgileri tek satırda birleştirmeyi dene.</p>':''}
    <details class="nasil akdet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyorsan: ders nasıl geçti? <span class="note">(isteğe bağlı)</span></summary>${akisHtml(x,i)}</details></div>`}).join('')}
 `;
- return gorev({ust:orn,bar:gvBar(yazAd(),1,deste().length?100:20),baslik:'Bugün neler öğrendin?',alt:'Her satıra öğrendiğin <b>tek bir bilgiyi</b> yaz. Her satır bir kart olur.',yp:'yaz',govde,
+ return gorev({ust:orn,bar:gvBar(yazAd(),1,deste().length?100:20)+ynav(['Dersler','data-part="0"'],deste().length?['Türünü seç','data-save']:['Türünü seç','data-part="2"']),baslik:'Bugün neler öğrendin?',alt:'Her satıra öğrendiğin <b>tek bir bilgiyi</b> yaz. Her satır bir kart olur.',yp:'yaz',govde,
   geri:'<button class="btn ghost" data-part="0">‹ Geri</button>',ana:`<button class="btn" data-save ${deste().length?'':'disabled'}>Kaydet${deste().length?` (${deste().length} kart)`:''}</button>`});
 }
 function candHtml(x,i,k,n,tot){const j=x.kartlar.indexOf(k),h=ipucu(k.text);
@@ -1332,7 +1343,7 @@ function p2(){
  if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
  if(faz==='calis'&&!(dkcCard()&&dkcCard().tek&&!dkcCard().bitti))faz=S.tfaz='bitti';
  if(S.basit&&(faz==='yontem'||faz==='calis'))faz=S.tfaz='bitti';
- const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],bar=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100);
+ const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],NV={kart:[D().dersler.length?['Yaz','data-part="1"']:['Dersler','data-part="0"'],S.basit||!dkAday(L).length?['Bitti','data-tfaz="bitti"']:['Kartla çalış','data-tfaz="yontem"']],yontem:[['Türünü seç','data-tfaz="kart"'],['Bitti','data-tfaz="bitti"']],calis:[['Tekniğini seç','data-tfaz="yontem"'],['Bitti','data-tfaz="bitti"']],bitti:[S.basit||!dkAday(L).length?['Türünü seç','data-tfaz="kart"']:['Kartla çalış','data-tfaz="yontem"'],null]}[faz],bar=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100)+ynav(...NV);
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
   const ch=(id,alt)=>`<button class="dkch ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${alt}</span></button>`;
@@ -1366,9 +1377,10 @@ function p2(){
    geri:'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Seçtiğimle çalış ›</button>`});
  }
  if(faz==='calis'){const k=dkcCard();
-  const govde=`<p class="dkk">“${esc(kisa(k.text))}” · <b style="color:${TURRENK[k.tur]}">${TURAD[k.tur]}</b> · ${esc(T(k.tek)?.k||'')}</p>
+  const ke=S.entries.find(z=>z.bilgiler.includes(k));
+  const govde=`<div class="dkbilgi"><div class="dkmeta">Senin yazdığın bilgi${ke?` · ${trDate(ke.tarih,{day:'numeric',month:'long'})}`:''} · ${esc(k.ders||'')} · <b style="color:${TURRENK[k.tur]}">${TURAD[k.tur]}</b></div><p class="dktx">${esc(k.text)}</p><p class="dktek">Tekniğin: <b>${esc(T(k.tek)?.k||'')}</b></p></div>
   <div class="dkcard dkcal ${anim}" style="--tc:var(--ok)">${asamaView(k)}</div>
-  <p class="gvnote"><button class="btn link" data-tfaz="bitti">Şimdilik bırak, sonra devam ederim</button></p>`;
+  <div class="gvbirak"><button class="btn birak" data-tfaz="bitti">Şimdilik bırak, sonra devam ederim</button><span>Yazdıkların kaybolmaz. Öğrenme günlüğünde bu kartın <b>Aç</b> düğmesine basıp kaldığın yerden devam edersin.</span></div>`;
   return gorev({bar,baslik:'Şimdi çalış',alt:'Alanları kendi cümlelerinle doldur.',yp:'calis',govde,
    geri:'<button class="btn ghost" data-geri="1">‹ Başka yöntem</button>',ana:'<button class="btn" data-bitir>Kartı tamamla</button>'});
  }
@@ -1512,14 +1524,14 @@ function toolView(k){
   body=`<p class="temel">Bugün yalnızca <b>temel alanlar</b> yeterli. Kartı 2–3 dakikada bitirebilirsin.</p><div class="kt"><section><h3>1. Tanım</h3>${inp('tanim','Kendi cümlemle, bu nedir?',1)}</section>
    <div class="two-col"><section><h3 class="okh">2. Bir örnek</h3>${inp('ornek1','Kendin bul')}</section>
    <section><h3 class="noh">3. Örnek olmayan bir şey</h3>${inp('olmayan','Benzeyen ama örnek OLMAYAN bir şey')}</section></div>
-   <details class="derin" data-derin ${S.dopen||['neden','ortak','degisken','ornek2','ust','karis'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('neden','Örnek olmayan neden örnek değil? Hangi ortak özellik eksik?',1)}${inp('ortak','Ortak özellikler: HER örneğinde olanlar (her satıra bir tane)',1)}${inp('degisken','Değişken özellikler: yalnızca bazı örneklerinde olanlar',1)}${inp('ornek2','2. örnek (ilkine çok benzemesin)')}${inp('ust','Hangi büyük kavramın parçası? (üst kavram)')}${inp('karis','En çok neyle karıştırırsın? Farkı ne?',1)}</details></div>`;
+   <details class="derin" data-derin ${S.dopen||['neden','ortak','degisken','ornek2','ust','karis'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('neden','Örnek olmayan neden örnek değil? Hangi ortak özellik eksik?',1)}${inp('ortak','Ortak özellikler: HER örneğinde olanlar (her satıra bir tane)',1)}${inp('degisken','Değişken özellikler: yalnızca bazı örneklerinde olanlar',1)}${inp('ornek2','2. örnek (ilkine çok benzemesin)')}${inp('ust','Hangi büyük kavramın parçası? (üst kavram)')}${inp('karis','En çok neyle karıştırırsın? Farkı ne?',1)}</details></div>`;
  }else if(t.tool==='kcumle'){
   const inp=(f,l,big,ph)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}" ${ph?`placeholder="${ph}"`:''}>${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}" ${ph?`placeholder="${ph}"`:''}>`}`;
   body=`<p class="temel">Bugün yalnızca <b>temel alanlar</b> yeterli. Kartı 2–3 dakikada bitirebilirsin.</p><div class="kt"><section><h3>1. Kuralı kendi cümlenle yaz</h3>
    <div class="two-col"><div>${inp('eger','Eğer… (ne değişirse / ne olursa)',0,'ör. seri devrede ampul sayısı artarsa')}</div><div>${inp('sonra','…o zaman (ne olur?)',0,'ör. her ampul daha sönük yanar')}</div></div>
    <div class="out" id="kc"></div></section>
    <section><h3>2. Neden?</h3>${inp('neden','Bu kural neden böyle işliyor? Bildiklerinle açıkla.',1)}</section>
-   <details class="derin" data-derin ${S.dopen||['yeni','tahmin','kavramlar','gecmez'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('yeni','Yeni bir durum: günlük hayattan, kartındakinden farklı',1)}${inp('tahmin','Bu durumda ne olur? (artar / azalır / değişmez…)')}${inp('kavramlar','Kuraldaki kavramlar (her satıra bir tane)',1)}<div id="kk"></div>${inp('gecmez','Kural nerede işlemez?',1)}</details></div>`;
+   <details class="derin" data-derin ${S.dopen||['yeni','tahmin','kavramlar','gecmez'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('yeni','Yeni bir durum: günlük hayattan, kartındakinden farklı',1)}${inp('tahmin','Bu durumda ne olur? (artar / azalır / değişmez…)')}${inp('kavramlar','Kuraldaki kavramlar (her satıra bir tane)',1)}<div id="kk"></div>${inp('gecmez','Kural nerede işlemez?',1)}</details></div>`;
  }else if(t.tool==='adim'){
   if(!u.ad)u.ad=[{t:'',q:0,s:''},{t:'',q:0,s:''},{t:'',q:0,s:''}];
   const inp=(f,l,big)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}">${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}">`}`;
@@ -1529,21 +1541,21 @@ function toolView(k){
    <p class="note">Karar adımını soru olarak yaz (“… mı?”) ve iki yoldan birine götürsün. Diğer adımlar emir cümlesi olsun.</p>
    <div class="out" id="ac"></div></section>
    <section><h3 class="okh">2. Doğru yaptığımı nasıl anlarım?</h3>${inp('kontrol','Sonucu nasıl kontrol ederim?',1)}</section>
-   <details class="derin" data-derin ${S.dopen||['nezaman','hata'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('nezaman','Bu işlemi hangi durumda kullanırım? Hangi durumda kullanmam?',1)}${inp('hata','Bu işlemde en çok nerede hata yapılır?')}</details></div>`;
+   <details class="derin" data-derin ${S.dopen||['nezaman','hata'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('nezaman','Bu işlemi hangi durumda kullanırım? Hangi durumda kullanmam?',1)}${inp('hata','Bu işlemde en çok nerede hata yapılır?')}</details></div>`;
  }else if(t.tool==='devinsel'){
   const inp=(f,l,big,ph)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}" ${ph?`placeholder="${ph}"`:''}>${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}" ${ph?`placeholder="${ph}"`:''}>`}`;
   body=`<p class="temel">Bugün yalnızca <b>temel alanlar</b> yeterli. Kartı 2–3 dakikada bitirebilirsin.</p><div class="kt"><section><h3>1. Hedefim</h3>${inp('hedef','Ne yapabilmek istiyorum? Ölçülebilir yaz.',0,'ör. 10 denemede 6 basket')}</section>
    <section><h3>2. Adımlar ve anahtar sözler</h3><p class="note" style="margin:0">Her satıra bir adım, yanına kısa bir anahtar söz. Kitaba göre her adıma bir ad vermek hareketi hatırlamayı kolaylaştırır.</p>${inp('adimlar','Adım — anahtar söz',1,'Sağ ayak, sol ayak — “bir-iki”')}
     <div class="out" id="dc"></div></section>
    <section><h3>3. Hangi basamaktayım?</h3><div class="lk">${DBAS.map((x,i)=>`<button class="${u.dbas===i+1?'on':''}" data-lk="dbas:${i+1}" aria-pressed="${u.dbas===i+1}">${i+1}. ${x}</button>`).join('')}</div><p class="note">Puan yok. Her basamak bir ilerleme; aşırı acele ve gerginlik de öğrenmeyi yavaşlatır.</p></section>
-   <details class="derin" data-derin ${S.dopen||['dikkat','model','kac','zor'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('dikkat','Neye bakmalı, ne hissetmeli? Gözüm nereye bakmalı, bedenimde neyi hissetmeliyim?',1)}${inp('model','Kimi izledim?')}<div class="lk" style="margin-top:10px"><button class="${u.prova==='evet'?'on':''}" data-lk="prova:${u.prova==='evet'?'':'evet'}" aria-pressed="${u.prova==='evet'}">Başlamadan önce adımları içimden canlandırdım</button></div>${inp('kac','Bugün kaç kez denedim?',0,'ör. 12')}${inp('zor','Nerede zorlandım?',1)}</details></div>`;
+   <details class="derin" data-derin ${S.dopen||['dikkat','model','kac','zor'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('dikkat','Neye bakmalı, ne hissetmeli? Gözüm nereye bakmalı, bedenimde neyi hissetmeliyim?',1)}${inp('model','Kimi izledim?')}<div class="lk" style="margin-top:10px"><button class="${u.prova==='evet'?'on':''}" data-lk="prova:${u.prova==='evet'?'':'evet'}" aria-pressed="${u.prova==='evet'}">Başlamadan önce adımları içimden canlandırdım</button></div>${inp('kac','Bugün kaç kez denedim?',0,'ör. 12')}${inp('zor','Nerede zorlandım?',1)}</details></div>`;
  }else if(t.tool==='tutum'){
   const inp=(f,l,big,ph)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}" ${ph?`placeholder="${ph}"`:''}>${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}" ${ph?`placeholder="${ph}"`:''}>`}`;
   body=`<p class="gizli">Doğru ya da yanlış cevap yok; yalnızca sen görürsün.</p><div class="kt"><section><h3>1. Ne biliyorum? <span class="note">· düşünce</span></h3>${inp('bilgi','Bu konuda ne biliyorum? Neden önemli?',1)}</section>
    <section><h3>2. Ne kadar önemsiyorum? <span class="note">· duygu</span></h3><div class="lk">${HIS.map((x,i)=>`<button class="${u.his===i+1?'on':''}" data-lk="his:${i+1}" aria-pressed="${u.his===i+1}">${x}</button>`).join('')}</div></section>
    <section><h3>3. Gerçekten yapıyor muyum? <span class="note">· davranış</span></h3><div class="lk">${YAP.map(([id,x])=>`<button class="${u.yap===id?'on':''}" data-lk="yap:${id}" aria-pressed="${u.yap===id}">${x}</button>`).join('')}</div>
     <div class="out" id="tc"></div>${inp('hedef','Bu hafta deneyeceğim küçük bir adım',0,'ör. Odadan çıkarken ışığı kapatacağım.')}</section>
-   <details class="derin" data-derin ${S.dopen||['neden','bas'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('neden','Neden böyle hissediyorum?',1)}<label>Hangi basamaktayım?</label><div class="lk">${BAS.map((x,i)=>`<button class="${u.bas===i+1?'on':''}" data-lk="bas:${i+1}" aria-pressed="${u.bas===i+1}">${i+1}. ${x}</button>`).join('')}</div></details></div>`;
+   <details class="derin" data-derin ${S.dopen||['neden','bas'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('neden','Neden böyle hissediyorum?',1)}<label>Hangi basamaktayım?</label><div class="lk">${BAS.map((x,i)=>`<button class="${u.bas===i+1?'on':''}" data-lk="bas:${i+1}" aria-pressed="${u.bas===i+1}">${i+1}. ${x}</button>`).join('')}</div></details></div>`;
  }else if(t.tool==='iddia'){
   if(u.iddia==null)u.iddia='';
   const inp=(f,l,big,ph)=>`<label for="f-${f}">${l}</label>${big?`<textarea id="f-${f}" data-u="${f}" ${ph?`placeholder="${ph}"`:''}>${esc(u[f]||'')}</textarea>`:`<input type="text" id="f-${f}" data-u="${f}" value="${esc(u[f]||'')}" ${ph?`placeholder="${ph}"`:''}>`}`;
@@ -1552,7 +1564,7 @@ function toolView(k){
   body=`<p class="temel">Bugün yalnızca <b>temel alanlar</b> yeterli. Kartı 2–3 dakikada bitirebilirsin.</p><div class="kt"><section><h3>1. İddia ne?</h3>${inp('iddia','Kendi cümlemle iddia',1)}</section>
    <section><h3>2. Kanıtı ne?</h3>${inp('kanit','İddiayı destekleyen şey ne?',1)}</section>
    <section><h3>3. Kararım</h3>${lk('karar',KARAR)}${inp('yargi',u.karar==='arastir'?'Neyi araştırmalıyım, nereye bakacağım?':'Gerekçem',1)}</section>
-   <details class="derin" data-derin ${S.dopen||['kim','kaynak','zevk','kanitTur','sayilti','karsi','emin','guc','karsikanit'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>
+   <details class="derin" data-derin ${S.dopen||['kim','kaynak','zevk','kanitTur','sayilti','karsi','emin','guc','karsikanit'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>
     <h4>Kaynak</h4>${inp('kim','Kim söylüyor?',0,'ör. bir reklam, bir haber sitesi, bir arkadaşım')}${lk('kaynak',KYN)}
     <h4>Zevk mi, kanıtla tartışılabilir mi?</h4>${lk('zevk',ZVK)}${u.zevk==='zevk'?'<p class="note" style="margin:8px 0 0">Zevkler kişiden kişiye değişir; burada herkes haklı olabilir. Ama bir şeyin “en iyi” ya da “zararlı” olduğu söyleniyorsa artık kanıt gerekir.</p>':''}
     <h4>Kanıtın türü</h4>${lk('kanitTur',KTUR)}
@@ -1574,7 +1586,7 @@ function toolView(k){
     ${u.yol.map((y,i)=>`<div class="yrow"><b>${i+1}</b><select aria-label="${i+1}. yolun stratejisi" data-sy="${i}:s"><option value="">Strateji seç…</option>${ST.map(([id,l])=>`<option value="${id}" ${y.s===id?'selected':''}>${l}</option>`).join('')}</select><input type="text" aria-label="${i+1}. yol" placeholder="${gun?'Fikrim':'Bu yolla nasıl çözerim?'}" data-sy="${i}:t" value="${esc(y.t)}"></div>`).join('')}
     <button class="btn ghost sm" data-syekle style="margin-top:8px">+ Yol ekle</button></section>
    ${u.takil?'':`<section><h3 class="okh">3. ${gun?'Planım':'Sonucum'}</h3>${inp('sonuc',gun?'Planım ya da sonucum':'Sonucum',1)}</section>`}
-   <details class="derin" data-derin ${S.dopen||['verilen','kosul','gosterim','secim','kontrol'].some(f=>String(u[f]||'').trim())?'open':''}><summary>İstersen derinleştir <span class="note">· boş bıraktıkların sonraki pekiştirmelerde birer birer karşına gelir</span></summary>${inp('verilen','Bildiklerim (verilenler)',1)}${inp('kosul','Koşullar ve varsayımlarım (ör. “herkes herkesle tokalaşır”)',1)}
+   <details class="derin" data-derin ${S.dopen||['verilen','kosul','gosterim','secim','kontrol'].some(f=>String(u[f]||'').trim())?'open':''}><summary><b>+ Daha fazla yaz</b> <span class="note">İsteğe bağlı birkaç soru daha. Bugün boş bırakırsan pekiştirmede sana tek tek sorulur.</span></summary>${inp('verilen','Bildiklerim (verilenler)',1)}${inp('kosul','Koşullar ve varsayımlarım (ör. “herkes herkesle tokalaşır”)',1)}
     <h4>Sorunu göster</h4><p class="note" style="margin:0">Önce göster, sonra hesapla. İyi bir gösterim, sorunu anladığının işaretidir.</p>
     <div class="tchips">${TEMSIL.map(([id,l])=>`<button class="${u.tem.includes(id)?'on':''}" data-tem="${id}" aria-pressed="${u.tem.includes(id)}">${l}</button>`).join('')}</div>${inp('gosterim','Gösterimimde ne var?',1)}
     ${inp('secim',gun?'Hangi fikri seçtim? Neye göre (ucuz, kolay, herkes yapabilir…)?':'Hangi yolu seçtim? Neden?',1)}${inp('kontrol',gun?'Sorun gerçekten çözülür mü? Nasıl anlarım?':'Sonucumu nasıl kontrol ettim?',1)}</details>
@@ -2745,6 +2757,7 @@ function wizard(){const n=WIZ.length+2,i=Math.max(0,Math.min(n-1,S.wiz||0));
 const wzEl=document.createElement('div');document.body.appendChild(wzEl);
 const YPX={};
 function gvBar(L,ak,oran){return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
+function ynav(pv,nx){const b=(x,c)=>x?`<button class="ynv ${c}" ${x[1]}>${c==='pv'?'‹ ':''}<span>${c==='pv'?'Önceki':'Sonraki'}:</span> ${x[0]}${c==='nx'?' ›':''}</button>`:'<span></span>';return `<div class="ynavr" role="navigation" aria-label="Adımlar arasında geç">${b(pv,'pv')}${b(nx,'nx')}</div>`}
 function gorev({bar='',baslik='',alt='',yp='',govde='',geri='',ana='',ust=''}){return `${ust}<div class="gv">${bar}${baslik?`<header class="gvh"><div><h2>${baslik}</h2>${alt?`<p class="gvalt">${alt}</p>`:''}</div>${yp?`<button class="qbtn" data-yp="${yp}" aria-label="Yardım: ${String(baslik).replace(/<[^>]*>|"/g,'')}" title="Yardım">?</button>`:''}</header>`:''}<div class="gvb">${govde}</div>${geri||ana?`<div class="gvf"><div>${geri}</div><div>${ana}</div></div>`:''}</div>`}
 function tamamHtml(baslik,it,ek=''){return `<div class="gvtamam dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>${baslik}</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]||''}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul>${ek}</div>`}
 const YP={
@@ -2917,8 +2930,8 @@ document.addEventListener('click',e=>{
  else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.yzor=null}
  else if(ds.yzor!=null){S.yzor=+ds.yzor;S.ydk=Math.max(0,+ds.yzor)}
  else if(ds.ysec!=null){S.ydk=+ds.ysec}
- else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
- else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
+ else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}if(ds.tfaz==='yontem'&&S.tfaz==='kart'){S.ydk=0;S.yzor=null;S.ykart=0}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
+ else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){const ayni=b.tek===tid&&b.urun&&Object.keys(b.urun).length;b.tek=tid;if(!ayni){b.urun={};if(tid==='acimlayici')b.urun.soru='Neden '}if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
