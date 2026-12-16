@@ -812,11 +812,17 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .pdo.ok{opacity:.6}.pdo.ok b{text-decoration:line-through}
 .pdadd{margin-top:auto;font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:none;border:1.5px dashed #c9d2ec;border-radius:8px;padding:6px;cursor:pointer}
 .pdadd:hover,.pdadd.on{background:#eef2ff}.pdadd.on{border-style:solid;border-color:var(--blue)}
-.pdalt{margin-top:10px}.pdalt h3{margin:0 0 8px}.pdalt .pdform{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;border:0;background:none;padding:0}.pdalt .pdform>label{display:none}.pdalt .pdf2{display:contents}.pdalt .pdform .row{margin:0!important}
+.pdalt{margin-top:10px}.pdalt h3{margin:0 0 8px}@media (min-width:761px){.pdalt .pdform{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;border:0;background:none;padding:0}.pdalt .pdform>label{display:none}.pdalt .pdf2{display:contents}.pdalt .pdform .row{margin:0!important}}
+.pdalt .pdform{border:0;background:none;padding:0}
 .pdform{border:1.5px solid var(--blue);border-radius:10px;padding:8px;background:#f6f8ff}.pdform label{font-size:12px;margin:4px 0 2px}.pdform select{width:100%;font-size:13px}
 .pdf2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 @media (max-width:1100px){.pdwk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.pdwk{grid-template-columns:1fr}.pdg{min-height:0}.pdo{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"ok t b d x"}}
+.pkal2 .pkh{min-height:46px}.pkal2 .pkh.okul{display:flex;flex-direction:column;justify-content:center;font-size:12px;min-height:40px}
+.pkadd2{width:100%;height:100%;min-height:38px;border:0;background:none;color:transparent;font:inherit;font-size:18px;font-weight:700;cursor:pointer;border-radius:5px}
+.pkadd2:hover,.pkadd2:focus-visible,.pkadd2.on{color:var(--blue);background:#eef2ff}.pkadd2.on{outline:2px solid var(--blue)}
+@media (hover:none){.pkadd2{color:#b9c3e0}}
+.pkal2 .pks{font-size:12px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -2072,7 +2078,7 @@ const HZ=id=>HAZIR.find(x=>x[0]===id),GRENK=g=>(HZ(g?.tur)||[])[4]||'#4a5568';
 const PGUN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],PGUNU=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],PSAAT=[8,9,10,11,12,13,14,15,16,17,18,19,20,21],OKULBIT=15;
 const plW=()=>addDays(haftaBasi(TODAY),7*(S.plw||0)),gunT=g=>addDays(plW(),g);
 const dkY=n=>n>=60?`${Math.floor(n/60)} sa${n%60?' '+n%60+' dk':''}`:`${n} dk`;
-const pd2=n=>String(n).padStart(2,'0'),saatY=m=>`${pd2(Math.floor(m/60))}:${pd2(m%60)}`;
+const mob0=()=>matchMedia('(max-width:760px)').matches,pd2=n=>String(n).padStart(2,'0'),saatY=m=>`${pd2(Math.floor(m/60))}:${pd2(m%60)}`;
 const gfark=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const dakOf=v=>{const [h,m]=String(v||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
 const tatilOf=t=>(S.tatil||[]).find(x=>x.bas&&x.bit&&x.bas<=t&&t<=x.bit);
@@ -2116,7 +2122,7 @@ function plOlustur(){const r=S.plr,w=plW(),gunler=[0,1,2,3,4,5,6].map(g=>[g,gunT
   let uy=gunler.filter(([,t])=>t>=G.bas&&t<=G.bit&&(G.tur!=='sinav'||t<G.bit));if(!uy.length)uy=gunler.filter(([,t])=>t>=G.bas&&t<=G.bit);if(!uy.length)continue;
   let ilerle=true;while(kalan>0&&ilerle){ilerle=false;for(const [g,t] of uy){if(kalan<=0)break;const dk=Math.min(30,kalan);if(koy(G.id,g,t,dk)){kalan-=dk;ilerle=true}}}
   if(kalan>0)yetmez.push(G.ad)}
- r.acik=0;S.plmsg=`✓ ${S.oturum.length-n0} çalışma saatlere yerleştirildi.`+(yetmez.length?` Şu görevlere bu hafta yeterli zaman kalmadı: ${yetmez.join(', ')}. Günlük süreyi artırabilir ya da kendin yerleştirebilirsin.`:' İstemediğin çalışmayı × ile kaldırıp başka bir güne “+ Ekle” ile koyabilirsin.')}
+ r.acik=0;S.plmsg=`✓ ${S.oturum.length-n0} çalışma saatlere yerleştirildi.`+(yetmez.length?` Şu görevlere bu hafta yeterli zaman kalmadı: ${yetmez.join(', ')}. Günlük süreyi artırabilir ya da kendin yerleştirebilirsin.`:' Saatini değiştirmek için çalışmayı başka bir saate sürükle ya da × ile kaldırıp boş bir saate dokun.')}
 function sPlan(){const w=plW(),r=S.plr||(S.plr={acik:0,bas:'16',gun:'60',hs:'60',rutin:1}),tW=[0,1,2,3,4,5,6].map(g=>[g,gunT(g)]).filter(([g,t])=>g<5&&tatilMi(t)),tHafta=tW.length>0,tAd=[...new Set(tW.map(([,t])=>tatilOf(t)?.ad).filter(Boolean))],oyok=(S.okulyok||[]).includes(w),progVar=S.program.slice(0,5).some(d=>(d||[]).length),tIdx=(NOW.getDay()+6)%7,mob=matchMedia('(max-width:760px)').matches;
  if(S.plg==null)S.plg=S.plw?0:tIdx;const gunler=mob?[+S.plg]:[0,1,2,3,4,5,6];
  const hafta=S.oturum.filter(o=>o.t>=w&&o.t<=addDays(w,6)),top=hafta.reduce((a,o)=>a+o.dk,0),yap=hafta.filter(o=>o.ok).length;
@@ -2138,12 +2144,18 @@ function sPlan(){const w=plW(),r=S.plr||(S.plr={acik:0,bas:'16',gun:'60',hs:'60'
   return `<div class="pdform"><label>Hangi görev?</label><select data-plf="gid" aria-label="Görev">${ac.map(G=>`<option value="${G.id}" ${f.gid===G.id?'selected':''}>${esc(G.ad)}</option>`).join('')}</select>
   <div class="pdf2"><div><label>Saat</label><select data-plf="saat" aria-label="Saat">${Array.from({length:29},(_,i)=>480+i*30).map(m=>`<option value="${m}" ${+f.saat===m?'selected':''}>${saatY(m)}</option>`).join('')}</select></div><div><label>Süre</label><select data-plf="dk" aria-label="Süre">${[15,30,45,60,90,120].map(v=>`<option value="${v}" ${+f.dk===v?'selected':''}>${v} dk</option>`).join('')}</select></div></div>
   <div class="row" style="margin:8px 0 0"><button class="btn sm" data-plekle>Ekle</button><button class="btn ghost sm" data-pladd="">Vazgeç</button></div></div>`};
- const gunKart=g=>{const t=gunT(g),O=S.oturum.filter(o=>o.t===t).sort((a,b)=>a.dak-b.dak),dk=O.reduce((a,o)=>a+o.dk,0),acik=S.pladd&&+S.pladd.g===g;
-  return `<section class="pdg ${t===TODAY?'bugun':''} ${t<TODAY?'gecmis':''}" data-pdrop="${g}:-1" aria-label="${PGUNU[g]} ${trDate(t,{day:'numeric',month:'long'})}">
-   <header><b>${PGUNU[g]}</b><span>${trDate(t,{day:'numeric',month:'short'})}${t===TODAY?' · bugün':''}</span>${dk?`<em>${dkY(dk)}</em>`:''}</header>
-   ${okulGunu(t)?`<p class="pdokul">Okul ${esc(S.okulS.bas)}–${esc(S.okulS.bit)}</p>`:''}
-   ${O.length?`<ul class="pdul">${O.map(oSat).join('')}</ul>`:''}
-   ${acik&&mob?ekForm(g):`<button class="pdadd ${acik?'on':''}" data-pladd="${acik?'':g}" aria-expanded="${acik}">+ Ekle</button>`}</section>`};
+ const SAAT=[15,16,17,18,19,20,21];
+ const pko=o=>{const G=gBul(o.gid);if(!G)return '';return `<div class="pko ${o.ok?'ok':''}" draggable="true" data-pdrag="oturum:${o.id}" style="--pc:${GRENK(G)}"><div class="pkot"><span>${saatY(o.dak)}–${saatY(o.dak+o.dk)}</span><b>${esc(G.ad)}</b></div><div class="pkoc"><select data-hodk="${o.id}" aria-label="Süre">${[15,30,45,60,90,120].map(v=>`<option value="${v}" ${o.dk===v?'selected':''}>${v}</option>`).join('')}</select><span class="plbdk">dk</span><button class="plok" data-hook="${o.id}" aria-pressed="${!!o.ok}" title="Yaptım" aria-label="${o.ok?'Yapıldı':'Yaptım olarak işaretle'}">${o.ok?'✓':''}</button><button class="x" data-hosil="${o.id}" aria-label="Plandan kaldır">×</button></div></div>`};
+ const sec=(g,m)=>S.pladd&&+S.pladd.g===g&&+S.pladd.saat===m;
+ const ekle=(g,m,lab)=>`<button class="pkadd2 ${sec(g,m)?'on':''}" data-pladd="${g}" data-plsaat="${m}" aria-label="${PGUNU[g]} ${saatY(m)} için çalışma ekle">+</button>`;
+ const hucre=(g,h)=>{const t=gunT(g),O=S.oturum.filter(o=>o.t===t&&(h==='s'?o.dak<900:Math.floor(o.dak/60)===h||(h===21&&o.dak>=1320))).sort((a,b)=>a.dak-b.dak),cls=`pkh ${t<TODAY?'gecmis':''} ${t===TODAY?'bugun':''}`;
+  if(h==='s'&&okulGunu(t))return `<div class="${cls} okul" data-pdrop="${g}:-1">Okul ${esc(S.okulS.bas)}–${esc(S.okulS.bit)}${O.map(pko).join('')}</div>`;
+  return `<div class="${cls}" data-pdrop="${g}:${h==='s'?10:h}">${O.map(pko).join('')}${O.length?'':ekle(g,h==='s'?600:h*60)}</div>`};
+ const bas=g=>{const t=gunT(g),dk=S.oturum.filter(o=>o.t===t).reduce((a,o)=>a+o.dk,0);return `<div class="pkg ${t===TODAY?'bugun':''}"><b>${mob?PGUNU[g]:PGUN[g]}</b><span>${trDate(t,{day:'numeric',month:'short'})}</span>${dk?`<em>${dkY(dk)}</em>`:''}</div>`};
+ const kal=`<section class="card hgkal">${mob?`<div class="chips pkgun">${[0,1,2,3,4,5,6].map(g=>`<button class="chip ${+S.plg===g?'on':''}" data-plg="${g}">${PGUN[g]} ${trDate(gunT(g),{day:'numeric'})}</button>`).join('')}</div>`:''}
+   <div class="pkal pkal2" style="grid-template-columns:58px repeat(${gunler.length},minmax(0,1fr))"><div></div>${gunler.map(bas).join('')}
+   <div class="pks">08–15</div>${gunler.map(g=>hucre(g,'s')).join('')}
+   ${SAAT.map(h=>`<div class="pks">${pd2(h)}:00</div>${gunler.map(g=>hucre(g,h)).join('')}`).join('')}</div></section>`;
  const okulLink=progVar&&(oyok||!tAd.length)?`<button class="btn link" data-okulyok>${oyok?'Bu haftayı yeniden okul haftası yap':'Bu hafta okul yok mu? İşaretle'}</button>`:'';
  return `<div class="plust"><div class="whd" style="margin:0"><button class="x" data-plw="-1" aria-label="Önceki hafta">‹</button><div><h2 style="margin:0">${trDate(w,{day:'numeric',month:'long'})} – ${trDate(addDays(w,6),{day:'numeric',month:'long'})}</h2><p class="note" style="margin:2px 0 0">${(S.plw||0)===0?'Bu hafta':(S.plw>0?'Gelecek hafta':'Geçmiş hafta')} · ${hafta.length} çalışma · ${dkY(top)} · ${yap} yapıldı</p></div><button class="x" data-plw="1" aria-label="Sonraki hafta">›</button></div>
   <div class="row" style="margin:0"><button class="btn" data-hgyeni>+ Görev ekle</button><button class="qbtn" data-yp="plan" aria-label="Yardım: Haftalık plan" title="Yardım">?</button></div></div>
@@ -2155,8 +2167,8 @@ function sPlan(){const w=plW(),r=S.plr||(S.plr={acik:0,bas:'16',gun:'60',hs:'60'
    ${ac.length?`<ul class="hgul">${ac.map(gorevSatir).join('')}</ul>`:`<p class="note" style="margin:0">Henüz görev yok. Ödevini, sınavını ya da kendi işini “+ Görev ekle” ile ekle.</p>`}
    ${bt.length?`<details class="pdbitti"><summary>${bt.length} görev tamamlandı</summary><ul class="hgul">${bt.map(gorevSatir).join('')}</ul></details>`:''}</section>
   <h3 class="pdh">Haftam</h3>
-  <div class="pdwk">${[0,1,2,3,4,5,6].map(gunKart).join('')}</div>
-  ${S.pladd&&!mob?`<section class="card pdalt"><h3>${PGUNU[+S.pladd.g]}, ${trDate(gunT(+S.pladd.g),{day:'numeric',month:'long'})} gününe çalışma ekle</h3>${ekForm(+S.pladd.g)}</section>`:''}
+  ${kal}
+  ${S.pladd?`<section class="card pdalt"><h3>${PGUNU[+S.pladd.g]}, ${trDate(gunT(+S.pladd.g),{day:'numeric',month:'long'})} gününe çalışma ekle</h3>${ekForm(+S.pladd.g)}</section>`:''}
   ${okulLink?`<p style="margin:8px 0 0">${okulLink}</p>`:''}`}
 function sIstat(){
  const PE=S.entries.filter(e=>pfOk(ePer(e))),B=PE.flatMap(e=>e.bilgiler),gun=new Set(PE.map(e=>e.tarih)).size,saat=S.program.reduce((a,d)=>a+(d||[]).length,0),dersN=new Set(S.program.flat()).size;
@@ -2977,7 +2989,7 @@ document.addEventListener('click',e=>{
  else if(ds.tatsil){S.tatil=S.tatil.filter(x=>x.id!==ds.tatsil)}
  else if('prolustur' in ds){plOlustur()}
  else if(ds.plg){S.plg=+ds.plg}
- else if(ds.pladd!=null){if(ds.pladd===''){S.pladd=null}else{const g=+ds.pladd,t=gunT(g),O=S.oturum.filter(o=>o.t===t),bas0=okulGunu(t)?Math.max(dakOf(S.okulS.bit)+60,(+((S.plr||{}).bas||16))*60):600,son=O.reduce((m,o)=>Math.max(m,o.dak+o.dk),bas0),gid=ds.plgid||(S.gorev.find(x=>!x.ok&&!x.rutin&&gPlan(x.id)<(+x.sure||0))||S.gorev.find(x=>!x.ok)||{}).id||'',G=gBul(gid),kl=G?(+G.sure||30)-gPlan(gid):30;S.pladd={g,gid,saat:Math.min(1320,Math.ceil(son/30)*30),dk:Math.max(15,Math.min(60,kl>0?kl:30))};S.gform=null}}
+ else if(ds.pladd!=null){if(ds.pladd===''){S.pladd=null}else{const g=+ds.pladd,t=gunT(g),O=S.oturum.filter(o=>o.t===t),bas0=okulGunu(t)?Math.max(dakOf(S.okulS.bit)+60,(+((S.plr||{}).bas||16))*60):600,son=O.reduce((m,o)=>Math.max(m,o.dak+o.dk),bas0),ps=ds.plsaat?+ds.plsaat:0,gid=ds.plgid||(S.gorev.find(x=>!x.ok&&!x.rutin&&gPlan(x.id)<(+x.sure||0))||S.gorev.find(x=>!x.ok)||{}).id||'',G=gBul(gid),kl=G?(+G.sure||30)-gPlan(gid):30;if(mob0())S.plg=g;S.pladd={g,gid,saat:ps||Math.min(1320,Math.ceil(son/30)*30),dk:Math.max(15,Math.min(60,kl>0?kl:30))};S.gform=null}}
  else if('plekle' in ds){const f=S.pladd;if(f&&gBul(f.gid)){oEkle(f.gid,gunT(+f.g),+f.saat,+f.dk);S.plmsg=''}S.pladd=null}
  else if('hgyeni' in ds){S.gform={ad:'',acik:'',ders:'',bas:TODAY,bit:addDays(TODAY,2),sure:'60',tur:'ozel'};S.gmsg='';S.plr.acik=0;S.plmsg=''}
  else if(ds.hghazir){const H=HZ(ds.hghazir),f=S.gform;f.tur=H[0];f.ad=H[1];f.acik=H[2];f.sure=String(H[3]);if(H[0]==='sinav')f.bit=addDays(f.bas,5);if(H[0]==='yaz'||H[0]==='pek')f.bit=f.bas;S.gmsg=''}
