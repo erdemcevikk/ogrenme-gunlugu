@@ -740,6 +740,42 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .btn.birak{background:#fff;color:#7a5a00;border:2px solid #e0b43a;font-weight:700}
 .btn.birak:hover{background:#fff3cc}
 @media (max-width:640px){.ynv{font-size:13px;padding:5px 10px}.ynv span{display:none}}
+.gpk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 14px;border:1.5px solid #f0c64a;background:#fff8e1;border-radius:14px;margin:0 0 14px}
+.gwk{display:flex;align-items:center;gap:6px}
+.gwd{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.gwa{flex:none;width:40px;height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);font:inherit;font-size:20px;color:var(--blue);cursor:pointer}
+.gwg{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);font:inherit;color:var(--ink);cursor:pointer;min-height:56px}
+.gwg small{font-size:12px;color:var(--mute)}
+.gwg b{font-size:17px}
+.gwg i{width:6px;height:6px;border-radius:50%;background:transparent}
+.gwg i.v{background:var(--blue)}
+.gwg.t{border-color:#e0b43a}
+.gwg.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.gwg.on small{color:#dfe5ff}.gwg.on i.v{background:#fff}
+.gwbas{margin:6px 0 12px;font-size:14px;color:var(--mute)}
+.gdc{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px}
+.gdch{flex:none;font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer}
+.gdch.on{background:#eef2ff;border-color:var(--blue);color:var(--blue);font-weight:700}
+.gorn{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.gbox{background:var(--sf);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px 6px;margin:0 0 12px}
+.gbh{margin:0 0 8px;font-size:16px}.gbh span{font-weight:400;color:var(--mute)}
+.g2{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0;background:none}
+.g2:first-of-type{border-top:0}
+.g2>summary{display:flex;align-items:center;gap:10px;padding:10px 0;list-style:none;cursor:pointer}
+.g2>summary::-webkit-details-marker{display:none}
+.gkb{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+.gchev{color:var(--mute);font-size:20px;transition:transform .2s}
+.g2[open] .gchev{transform:rotate(90deg)}
+.g2[open]{padding-bottom:12px}
+.gst{flex:none;font:inherit;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 12px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.gst.due{background:#e7f6ef;color:var(--ok);border-color:#9ed4bb}
+.gst.bek{background:#fff1e8;color:#b83c0f;border-color:#f3b28d}
+.gst.ok{background:none;color:var(--mute);font-weight:600;cursor:default}
+.gst.ac{background:#eef2ff;color:var(--blue);border-color:#c9d2ec}
+.gw2{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.gw2 b{flex:1;min-width:0}
+.gfiltre{margin:16px 0 0;font-size:14px}.gfiltre summary{cursor:pointer;color:var(--blue);font-weight:600}
+@media (max-width:640px){.gwa{width:30px}.gwd{gap:3px}.gwg b{font-size:15px}.g2>summary{gap:8px}.gkb{font-size:15px;white-space:normal}.gst{padding:4px 9px;font-size:13px}.g2 .tpill{font-size:13px;padding:3px 9px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1718,41 +1754,39 @@ function gVeri(gunsuz){const dr=S.cders||'',g=gunsuz?'':(S.gday||'');
  const W=S.gdue?[]:S.ar.works.filter(w=>pfOk(wPer(w))&&(!g||(w.tarih||TODAY)===g)&&(!dr||w.ders===dr)&&isDolu(w));
  return {E,W}}
 function gListe(){
- const BEKG=new Set(bekleyen().map(([e])=>e.tarih));
  const nDue=S.entries.filter(e=>pfOk(ePer(e))).reduce((a,e)=>a+e.bilgiler.filter(b=>cardDue(e,b)).length,0);
  const tum=S.entries.filter(e=>pfOk(ePer(e))),dersler=[...new Set([...tum.flatMap(e=>e.bilgiler.map(b=>b.ders)),...S.ar.works.filter(w=>pfOk(wPer(w))&&w.ders).map(w=>w.ders)])];
  if(S.cders&&!dersler.includes(S.cders))S.cders='';
- const {E,W}=gVeri(),A=gVeri(true),gunler=new Set([...A.E.map(e=>e.tarih),...A.W.map(w=>w.tarih||TODAY)]);
- if(!S.cal)S.cal=(S.gday||TODAY).slice(0,7);if(!S.calSel)S.calSel=S.gday||TODAY;
- const [y,m]=S.cal.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,n=new Date(y,m,0).getDate(),cells=[];
- for(let i=0;i<off;i++)cells.push('<span class="d x"></span>');
- for(let d=1;d<=n;d++){const t=ymd(new Date(y,m-1,d));cells.push(`<button class="d ${gunler.has(t)?'has':''} ${BEKG.has(t)?'bek':''} ${t===TODAY?'t':''} ${t===S.gday?'on':''}" data-gday="${t}" aria-pressed="${t===S.gday}" aria-label="${trDate(t)}${gunler.has(t)?', kayıt var':''}">${d}</button>`)}
+ const A=gVeri(true),gunler=new Set([...A.E.map(e=>e.tarih),...A.W.map(w=>w.tarih||TODAY)]);
+ if(!S.gday){const g=[...gunler].sort();S.gday=gunler.has(TODAY)||!g.length?TODAY:g.filter(t=>t<=TODAY).pop()||g[0]}
+ const dr=S.cders||'',pAk=perKey(aktif()),pCur=S.pf||'aktif';
+ const {E,W}=S.gdue?gVeri(true):gVeri();
  const gunMap=new Map();E.forEach(e=>{const o=gunMap.get(e.tarih)||{E:[],W:[]};o.E.push(e);gunMap.set(e.tarih,o)});W.forEach(w=>{const t=w.tarih||TODAY,o=gunMap.get(t)||{E:[],W:[]};o.W.push(w);gunMap.set(t,o)});
- const gunlerT=[...gunMap.keys()].sort().reverse(),dr=S.cders||'',kis=!S.gday&&!S.gdue&&!S.geski&&gunlerT.length>5,gunlerS=kis?gunlerT.slice(0,5):gunlerT;
- const pAk=perKey(aktif()),pCur=S.pf||'aktif',calAcik=innerWidth>860||S.calAc||S.gday;
- const kartSay=E.reduce((a,e)=>a+e.bilgiler.filter(b=>(!dr||b.ders===dr)&&(!S.gdue||cardDue(e,b))).length,0);
- const ozet=[S.gday?trDate(S.gday,{day:'numeric',month:'long'}):'Bütün günler',dr||'bütün dersler',S.gdue?'yalnızca pekiştirme zamanı gelenler':''].filter(Boolean).join(' · ');
+ const gunlerT=S.gdue?[...gunMap.keys()].sort().reverse():[S.gday];
+ const pzt=addDays(S.gday,-((new Date(S.gday+'T12:00').getDay()+6)%7)),hafta=[0,1,2,3,4,5,6].map(i=>addDays(pzt,i));
+ const GA7=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
+ const serit=`<div class="gwk"><button class="gwa" data-gwk="-7" aria-label="Önceki hafta">‹</button><div class="gwd">${hafta.map((t,i)=>`<button class="gwg ${t===S.gday&&!S.gdue?'on':''} ${t===TODAY?'t':''}" data-gday="${t}" aria-pressed="${t===S.gday&&!S.gdue}" aria-label="${trDate(t)}${gunler.has(t)?', kayıt var':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${gunler.has(t)?'v':''}"></i></button>`).join('')}</div><button class="gwa" data-gwk="7" aria-label="Sonraki hafta">›</button></div>
+ <p class="gwbas"><b>${AYLAR[+pzt.slice(5,7)-1]} ${pzt.slice(0,4)}</b>${!hafta.includes(TODAY)?` · <button class="btn link" data-gday="${TODAY}">Bugüne dön</button>`:''}</p>`;
+ const chips=dersler.length>1?`<div class="gdc" role="group" aria-label="Ders">${['',...dersler].map(x=>`<button class="gdch ${dr===x?'on':''}" data-gders="${esc(x)}" aria-pressed="${dr===x}">${x?esc(x):'Bütün dersler'}</button>`).join('')}</div>`:'';
+ const durum=(e,b,bi)=>bekler(b)?`<button class="gst bek" data-tgit="${e.id}">Türünü seç</button>`:cardDue(e,b)?`<button class="gst due" data-trone="${e.id}|${bi}">Pekiştir</button>`:`<span class="gst ok">✓ Tamam</span>`;
+ const ornekVar=E.some(e=>e.ornek)||W.some(w=>w.ornek);
+ const kutu=(baslik,ic)=>`<section class="gbox"><h4 class="gbh">${baslik}</h4>${ic}</section>`;
+ const gun=t=>{const o=gunMap.get(t)||{E:[],W:[]},kutular=[];const dk=new Map();
+  o.E.forEach(e=>e.dersler.forEach(x=>{if(dr&&x.ders!==dr)return;const L=e.bilgiler.map((b,bi)=>[b,bi]).filter(([b])=>b.ders===x.ders&&(!S.gdue||cardDue(e,b)));if(!L.length)return;const k=x.ders,v=dk.get(k)||{x,rows:[]};L.forEach(([b,bi])=>v.rows.push(gKart(e,b,bi,durum)));dk.set(k,v)}));
+  o.W.forEach(w=>{const k=w.ders||'',v=dk.get(k)||{x:{ders:k},rows:[]};v.rows.push(`<div class="gw2"><span class="tpill" style="--tc:#4a5568">${arAd(w)}</span><b>${esc(w.ad||'Adsız')}</b><button class="gst ac" data-woopen="${w.id}">Aç ›</button></div>`);dk.set(k,v)});
+  for(const [k,v] of dk)kutular.push(kutu(k?`${esc(k)}${v.x.konu?` <span>· ${esc(v.x.konu)}</span>`:''}`:'Derse bağlı olmayan çalışmalar',v.rows.join('')));
+  return `${S.gdue?`<h3 class="day-h">${trDate(t,{day:'numeric',month:'long',weekday:'long'})}</h3>`:''}${kutular.join('')||`<div class="empty">${trDate(t,{day:'numeric',month:'long',weekday:'long'})} için ${dr?esc(dr)+' dersinde ':''}kayıt yok.${t===TODAY?' <button class="btn link" data-tab="yeni">Bugün öğrendiklerini yaz</button>':''}</div>`}`};
  return `<h2 class="page-h">Öğrenme günlüğüm</h2>
- ${S.kaydedildi?`<div class="okbanner">✓ Kaydın günlüğüne eklendi: ${S.kaydedildi} bilgi kartı. Aşağıda görüyorsun; bir karta dokununca cevapların açılır, “Düzenle” ile değiştirebilirsin. İlk pekiştirme ${trDate(addDays(TODAY,1),{day:'numeric',month:'long'})}.</div>`:''}
+ ${S.kaydedildi?`<div class="okbanner">✓ ${S.kaydedildi} bilgi kartı günlüğüne eklendi. Bir karta dokununca ayrıntısı açılır.</div>`:''}
  ${S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:''}
- ${nDue&&!S.gdue?`<div class="pkgoal"><span>Bugün pekiştirme zamanı gelen <b>${nDue} kart</b> var. Önerilen: ${Math.min(5,nDue)} kart · yaklaşık ${Math.min(5,nDue)*2} dakika.</span><button class="btn sun sm" data-trdue>Pekiştirmeye başla</button></div>`:''}
- <div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${p.sinif}. sınıf · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
-  <label>Ders<select data-gsel="ders"><option value="">Bütün dersler</option>${dersler.map(x=>`<option ${dr===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
-  <label>Göster<select data-gsel="due"><option value="0">Bütün kayıtlarım</option><option value="1" ${S.gdue?'selected':''}>Pekiştirme zamanı gelenler${nDue?` (${nDue})`:''}</option></select></label>
-  <button class="btn ghost sm calbtn" data-calac aria-expanded="${!!calAcik}">${calAcik?'Takvimi kapat':'Takvim'}</button></div>
- <div class="glay"><div class="cal ${calAcik?'':'kapali'}"><div class="hd"><button data-ay="-1" aria-label="Önceki ay">‹</button><h3>${AYLAR[m-1]} ${y}</h3><button data-ay="1" aria-label="Sonraki ay">›</button></div>
-  <div class="g">${['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells.join('')}</div>
-  <p class="note" style="margin:10px 0 0">Mavi nokta: kayıt var. Bir güne dokun, yalnızca o gün gelsin; yeniden dokununca bütün günler.</p>
-  ${S.gday?`<button class="btn ghost sm" data-gday="" style="margin-top:8px">Bütün günleri göster</button>`:''}</div>
- <div><div class="row" style="margin:0 0 10px;justify-content:space-between;align-items:center"><p class="note" style="margin:0"><b>${ozet}</b> · ${gunMap.size} gün · ${kartSay} bilgi kartı${W.length?` · ${W.length} araç çalışması`:''}</p>${S.gdue&&kartSay?`<button class="btn sun sm" data-trdue>Pekiştirmeye başla (${Math.min(5,kartSay)} kart)</button>`:''}</div>
-  ${gunlerS.length?gunlerS.map(t=>{const o=gunMap.get(t);return `<section class="gday"><h3 class="day-h">${trDate(t,{day:'numeric',month:'long',weekday:'long'})}${t===TODAY?' <span class="dtag">bugün</span>':''}</h3>
-   ${o.E.map(e=>`${e.ornek?'<p class="note" style="margin:0">Örnek kayıt</p>':''}${e.dersler.filter(x=>(!dr||x.ders===dr)&&e.bilgiler.some(b=>b.ders===x.ders&&(!S.gdue||cardDue(e,b)))).map(x=>`<h4 class="gders">${esc(x.ders)}${x.konu?' · '+esc(x.konu):''}${x.unite?` <span class="dtag">${esc(x.unite)}. ünite</span>`:''}${(n=>n?` <button class="btn sm tbek" data-tgit="${e.id}">Türlerini seç (${n} bekliyor)</button>`:'')(e.bilgiler.filter(b=>b.ders===x.ders&&bekler(b)).length)}</h4>${x.akis&&x.akis.length?`<p class="akisg"><span>Ders nasıl geçti:</span> ${esc(akisSatir(x))}</p>`:''}${e.bilgiler.map((b,bi)=>[b,bi]).filter(([b])=>b.ders===x.ders&&(!S.gdue||cardDue(e,b))).map(([b,bi])=>gKart(e,b,bi)).join('')}`).join('')}`).join('')}
-   ${o.W.length?`<h4 class="gders">Araç çalışmaları</h4>${o.W.map(w=>`<div class="gw"><span class="tpill" style="--tc:#4a5568">${arAd(w)}</span><b>${esc(w.ad||'Adsız')}</b><span class="note">${esc(w.ders||'')}${w.konu?' · '+esc(w.konu):''}</span><button class="btn link" data-woopen="${w.id}">Aç</button></div>`).join('')}`:''}</section>`}).join('')
-  +(kis?`<div class="row" style="justify-content:center;margin:14px 0"><button class="btn ghost" data-geski>Daha eski kayıtlar (${gunlerT.length-5} gün daha)</button></div>`:'')
-  :`<div class="empty">${S.gdue?'Şu an pekiştirme zamanı gelen kartın yok. Harika!':'Bu seçimde kayıt yok.'}${!S.gdue&&(S.gday===TODAY||!S.gday)?' <button class="btn link" data-tab="yeni">Yeni bir şey yaz</button>':''}</div>`}</div></div>
- <details class="card hp"><summary><b>Bu haftanın ders programı</b> <span class="note">· hangi derse kart yazdığını gör</span></summary>${haftaProg()}</details>`}
-function gKart(e,b,bi){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>z.ders===b.ders)||{}).konu||'Konusuz',dueB=isDue(e);
- return `<details class="kk gk"><summary><span class="tpill" style="--tc:${bekler(b)?'#b83c0f':TURRENK[b.tur]||'#4a5568'}"${bekler(b)?'':turTip(b.tur)}>${bekler(b)?'Türü bekliyor':TURAD[b.tur]||'Tür yok'}</span><span class="gkt"><b>${esc(b.ad||adOner(b.text))}</b><span class="note">${esc(t?.k||'yöntem yok')} · ${pkDurum(e,b)}</span></span><span class="gac">Aç</span></summary>
+ ${S.gdue?`<div class="gpk"><span><b>Pekiştirme zamanı gelen kartlar</b></span><button class="btn ghost sm" data-gdue="0">‹ Günlere dön</button></div>`:nDue?`<div class="gpk"><span><b>${nDue} kart</b> pekiştirilecek · <button class="btn link" data-gdue="1">Hangileri?</button></span><button class="btn sun sm" data-trdue>Pekiştirmeye başla</button></div>`:''}
+ ${S.gdue?'':serit}${chips}
+ ${ornekVar?`<p class="gorn">Bunlar uygulamayı tanıman için <b>örnek kayıtlar</b>. <button class="btn link" data-tab="ayarlar" data-ygit>Sil</button></p>`:''}
+ ${gunlerT.length?gunlerT.map(gun).join(''):`<div class="empty">Şu an pekiştirme zamanı gelen kartın yok.</div>`}
+ <details class="gfiltre"><summary>Filtrele</summary><div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${p.sinif}. sınıf · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
+  <label>Tarihe git<input type="date" data-gtarih value="${S.gday}"></label></div></details>`}
+function gKart(e,b,bi,durum){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>z.ders===b.ders)||{}).konu||'Konusuz',dueB=isDue(e);
+ return `<details class="kk gk g2"><summary><span class="tpill" style="--tc:${bekler(b)?'#b83c0f':TURRENK[b.tur]||'#4a5568'}"${bekler(b)?'':turTip(b.tur)}>${bekler(b)?'Türü bekliyor':TURAD[b.tur]||'Tür yok'}</span><b class="gkb">${esc(b.ad||adOner(b.text))}</b>${durum?durum(e,b,bi):''}<span class="gchev" aria-hidden="true">›</span></summary>
  <div class="tx">${esc(b.text)}</div>
  <dl class="kd"><dt>Yöntem</dt><dd>${esc(t?.k||'—')}${famChip(b.tek)}${b.gorev&&GA(b.gorev)?` <span class="note">(${esc(GA(b.gorev))})</span>`:''}</dd><dt>Cevapların</dt><dd>${urunDetay(b)}</dd><dt>Pekiştirme</dt><dd>${pkDurum(e,b)}<div style="margin-top:6px">${pkLog(e,b)}</div></dd></dl>
  <div class="row" style="margin-top:8px">${bekler(b)?`<button class="btn sm" data-tgit="${e.id}">Türünü seç</button>`:''}<button class="btn ${bekler(b)?'ghost ':''}sm" data-edit="${e.id}|${bi}">Düzenle</button><button class="btn ghost sm" data-trone="${e.id}|${bi}">Bu kartı pekiştir</button><button class="btn ghost sm" data-trgo="${esc(b.ders)}|${esc(kn)}">Bu konuyu pekiştir</button></div>${kartAraclar(e,b,bi)}</details>`}
@@ -2829,7 +2863,10 @@ document.addEventListener('click',e=>{
  else if('rozetdl' in ds){ozetIndir();return}
  else if('rxls' in ds){rapIndir('xls');return}
  else if(ds.gtab){S.tab='gunluk';S.rev=null;S.kaydedildi=null}
- else if(ds.gday!=null){S.gday=ds.gday&&S.gday!==ds.gday?ds.gday:'';if(S.gday)S.cal=S.gday.slice(0,7);S.kaydedildi=null;S.gok=''}
+ else if(ds.gday!=null){S.gday=ds.gday||TODAY;S.gdue=0;S.kaydedildi=null;S.gok=''}
+ else if(ds.gwk!=null){S.gday=addDays(S.gday||TODAY,+ds.gwk);S.kaydedildi=null;S.gok=''}
+ else if(ds.gders!=null){S.cders=ds.gders}
+ else if(ds.gdue!=null){S.gdue=+ds.gdue;S.kaydedildi=null;S.gok=''}
  else if(ds.gdue!=null){S.gdue=ds.gdue==='1'?1:0;S.kaydedildi=null;S.gok=''}
  else if('trdue' in ds){if('tumu' in ds)S.cders='';const L=[];S.entries.filter(e=>pfOk(ePer(e))).forEach(e=>e.bilgiler.forEach((b,i)=>{if((!S.cders||b.ders===S.cders)&&cardDue(e,b))L.push([e.id,i,PK(e,b).next])}));L.sort((a,b)=>a[2].localeCompare(b[2]));if(L.length){S.rev={ders:'Pekiştirme',konu:'',list:L.slice(0,5).map(x=>[x[0],x[1]]),i:0,all:1};S.tab='gunluk';top()}}
  else if(ds.trone){const [eid,bi]=ds.trone.split('|'),e=S.entries.find(z=>z.id===eid);if(e){const b=e.bilgiler[+bi];S.tab='gunluk';S.rev={ders:b.ders,konu:b.ad||adOner(b.text),list:[[eid,+bi]],i:0,all:1};S.kaydedildi=null;top()}}
@@ -3051,6 +3088,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  {const t=e.target,d=t.dataset||{};if(d.hodk){const o=oBul(d.hodk);if(o){o.dk=+t.value;o.oto=0;save();render()}return}if('prrutin' in d){S.plr.rutin=t.checked?1:0;save();return}if('prtrutin' in d){S.plr.trutin=t.checked?1:0;save();return}if(d.tat){const [id,f]=d.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=t.value;if(f==='bas'&&T.bit<T.bas)T.bit=T.bas;save();render()}return}if(d.oks){S.okulS[d.oks]=t.value;save();render();return}if(d.hgf&&S.gform){S.gform[d.hgf]=t.value;save();if(t.type==='date')render();return}}
  const x=e.target;
+ if(x.dataset&&'gtarih' in x.dataset){if(x.value){S.gday=x.value;S.gdue=0}render();return}
  if(x.dataset&&x.dataset.gsel){const v=x.value,g=x.dataset.gsel;if(g==='per')S.pf=v;else if(g==='ders')S.cders=v;else{S.gdue=v==='1'?1:0;S.kaydedildi=null;S.gok=''}S.geski=0;render();return}
  if(x.id==='yfile'&&x.files&&x.files[0]){x.files[0].text().then(yedekOku);x.value='';return}
  if(x.dataset.gun!=null){D().gun=+x.value;render()}
