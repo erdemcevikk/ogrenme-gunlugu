@@ -828,6 +828,11 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .arh4{margin:6px 0 8px;font-size:15px;color:var(--mute)}
 .tlist summary{flex-wrap:wrap}.tlor{flex-basis:100%;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
 .arsec .tlist{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
+.tsec .tsum{position:relative;padding-right:96px}
+.tsum .tla{position:absolute;right:clamp(18px,3vw,28px);top:clamp(16px,2.6vw,24px);margin:0}
+.tst .tk{display:block;width:100%;max-width:none;box-sizing:border-box}
+.tpg{margin-top:12px}
+@media (max-width:640px){.tsec .tsum{padding-right:74px;gap:10px}.tdh h2{font-size:22px}.tdh .ttm{display:block;margin:2px 0 0;font-size:14px}.tsum .tno{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -2300,7 +2305,7 @@ function turler(){
  const T8=TURLER.filter(t=>t.on);
  return `<h2 class="page-h">Öğrenme türleri</h2><p class="note" style="margin:0 0 12px">Bir türe dokun; tanımı, teknikleri ve alıştırmaları açılır. En sonda bütün türleri karıştıran bir alıştırma var.</p>
  <div class="tjump">${T8.map(t=>`<button data-tgo="${t.id}" style="--tc:${TURRENK[t.id]}" title="${TURTAKMA[t.id]||''}">${TURAD[t.id]||'Bilişsel strateji'}</button>`).join('')}<button data-tgo="hepsi">Hepsi bir arada</button></div><div class="row" style="margin:-4px 0 14px"><button class="btn link" data-tall="1">Hepsini aç</button><button class="btn link" data-tall="0">Hepsini kapat</button></div>
- ${T8.map((t,ti)=>`<section class="tsec" id="t-${t.id}" style="--tc:${TURRENK[t.id]}"><details class="tacc" data-tac="t-${t.id}" ${S.topen['t-'+t.id]?'open':''}><summary class="tsum"><span class="tno">${ti+1}</span><span class="tst"><span class="tdh"><h2>${t.ad} <em class="ttm">“${TURTAKMA[t.id]}”</em></h2><span>Kitapta ${t.pg}</span></span><span class="tk">${TURKISA[t.id]}</span></span><span class="tla">Aç</span></summary><div class="tdef" style="padding-top:0"><p>${TURDESC[t.id].p}</p><h4>Örnekler</h4><ul>${TURDESC[t.id].ex.map(x=>`<li>${x}</li>`).join('')}</ul><p class="ny">${TURDESC[t.id].y}</p></div>${tekBolum(t.id)}${EX[t.id]?`<div class="tex">${EX[t.id]}</div>`:''}${tekSoru(t.id)}</details></section>`).join('')}
+ ${T8.map((t,ti)=>`<section class="tsec" id="t-${t.id}" style="--tc:${TURRENK[t.id]}"><details class="tacc" data-tac="t-${t.id}" ${S.topen['t-'+t.id]?'open':''}><summary class="tsum"><span class="tno">${ti+1}</span><span class="tst"><span class="tdh"><h2>${TURAD[t.id]} <em class="ttm">“${TURTAKMA[t.id]}”</em></h2></span><span class="tk">${TURKISA[t.id]}</span></span><span class="tla">Aç</span></summary><div class="tdef" style="padding-top:0"><p>${TURDESC[t.id].p}</p><h4>Örnekler</h4><ul>${TURDESC[t.id].ex.map(x=>`<li>${x}</li>`).join('')}</ul><p class="ny">${TURDESC[t.id].y}</p><p class="note tpg">Kaynak kitapta ${t.ad.toLocaleLowerCase('tr-TR')} bölümü: ${t.pg}</p></div>${tekBolum(t.id)}${EX[t.id]?`<div class="tex">${EX[t.id]}</div>`:''}${tekSoru(t.id)}</details></section>`).join('')}
  <section class="tsec" id="t-hepsi" style="--tc:#1b1f2a"><details class="tacc" data-tac="t-hepsi" ${S.topen['t-hepsi']?'open':''}><summary class="tsum"><span class="tno">★</span><span class="tst"><span class="tdh"><h2>Hepsi bir arada</h2></span><span class="tk">Sekiz türü karıştıran alıştırma: bu cümle hangi tür?</span></span><span class="tla">Aç</span></summary><div class="tex"><h3>Hepsi bir arada: Hangi tür?</h3><p class="lead">Alıştırma ${S.quiz.i%QUIZ.length+1} / ${QUIZ.length} · doğru: ${S.quiz.score}</p>
    <div class="bk"><div class="tx" style="font-size:18px">${esc(q.t)}</div></div>
    <div class="yn" style="margin-top:12px">${opt.map(([id,l])=>`<button class="${A===id?'on':''}" data-qa="${id}" ${A?'disabled':''}>${l}<small class="qtm">${TURTAKMA[id]}</small></button>`).join('')}</div>
