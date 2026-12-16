@@ -1106,6 +1106,10 @@ const tabOn=id=>S.tab===id||(id==='strateji'&&S.tab==='araclar');
 const due=()=>S.entries.flatMap(e=>e.bilgiler.filter(b=>cardDue(e,b)));
 function renderTabs(){
  const n=due().length;
+ if(S.basit){const nb=bekleyen().length,ty=S.tab==='yeni'&&S.part===2,B=(at,cur,l,sh,bd,sub)=>`<button ${at} ${cur?'aria-current="page"':''}><span class="l">${l}${sub?`<small class="bsub">${sub}</small>`:''}</span><span class="s">${sh}</span>${bd?`<span class="badge">${bd}</span>`:''}</button>`;
+  $('#tabs').innerHTML=B('data-tab="bugun"',S.tab==='bugun','Bugün','Bugün')+B('data-tab="yeni" data-ypart',S.tab==='yeni'&&!ty,'Yaz','Yaz')+B('data-tgit=""',ty,'Türünü seç','Tür',nb,nb?nb+' kart bekliyor':'')+B('data-tab="gunluk"',S.tab==='gunluk','Pekiştir','Pekiştir',n,'Günlüğün ve pekiştirme')
+   +`<button class="more" data-more aria-expanded="${!!S.more}" ${['turler','ayarlar'].includes(S.tab)&&!S.more?'aria-current="page"':''}><span class="l">${S.more?'Kapat':'Daha fazla'}</span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
+  $('#more').innerHTML=S.more?`<div class="msheet" role="menu"><button role="menuitem" data-tab="turler">Türleri öğren</button><button role="menuitem" data-tab="ayarlar" data-basitgit>Ayarlar</button><button role="menuitem" data-wiz>Nasıl kullanılır?</button></div>`:'';return}
  const ikinci=TABS.some(t=>t[3]&&tabOn(t[0]));
  $('#tabs').innerHTML=TABS.map(([id,l,s,sec])=>`${id==='turler'?'<div class="navsep">Diğer</div>':''}<button data-tab="${id}" class="${sec?'sec':''}" ${tabOn(id)?'aria-current="page"':''}><span class="l">${l}${id==='gunluk'&&n?`<small class="bsub">${n} kart pekiştirilecek</small>`:''}</span><span class="s">${s}</span>${id==='gunluk'&&n?`<span class="badge" title="Pekiştirme zamanı gelen kart" aria-label="${n} kart pekiştirilecek">${n}</span>`:''}</button>`).join('')
   +`<button class="more" data-more aria-expanded="${!!S.more}" ${ikinci&&!S.more?'aria-current="page"':''}><span class="l">${S.more?'Kapat':'Daha fazla'} <small class="bsub">Türler, raporlar, ayarlar</small></span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
@@ -1121,7 +1125,7 @@ const dkCalis=()=>(S.tab==='yeni'&&S.part===2&&S.tfaz==='calis'),dkcCard=()=>{co
 const K=()=>(dkCalis()&&dkcCard())||(S.tab==='gunluk'&&S.edit&&editCard())||deste().find(k=>k.id===S.cur)||deste().find(k=>!k.bitti)||deste()[0];
 const asama=k=>k.bitti?3:!k.tur?0:!k.tek?1:2;
 const durum=k=>['Türü belirlenecek','Yöntem seçilecek','Uygulanacak','Hazır ✓'][asama(k)];
-const YAZAD=['Dersler','Yaz','Türünü seç','Kartla çalış','Bitti'];
+const YAZAD=['Dersler','Yaz','Türünü seç','Kartla çalış','Bitti'],yazAd=()=>S.basit?['Dersler','Yaz','Türünü seç','Bitti']:YAZAD;
 const PARTS=[['Dersler','Bugün hangi dersler?'],['Yaz ve kaydet','3–5 dakika'],['Türünü seç','İstersen sonra']];
 const bekler=b=>!b.tur&&!b.emin,bekleyen=()=>S.entries.filter(e=>!e.ornek).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([,b])=>bekler(b)));
 function partDone(i){const d=D();return i===0?d.dersler.length>0:i===1?deste().length>0:!bekleyen().length&&S.entries.some(e=>!e.ornek)}
@@ -1151,7 +1155,7 @@ function bugun(){
  const r3=satir('hafta',3,'Bu hafta',`<span class="hnok" aria-label="Bu hafta ${hG} gün yazdın">${wd}</span>${hG} gün yazdın · ${hK} bilgi kartı · ${hP} pekiştirme`,`<button class="btn ghost" data-tab="rapor" data-rozet>Bu haftanın raporu</button>`,
    `<div class="rtiles">${[[hG,'gün yazdın'],[hK,'bilgi kartı'],[hP,'pekiştirme'],[dr,'derinleştirilecek alan']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>${dr?`<p class="note" style="margin-top:8px">Derinleştirilecek alanlar, kartlarını pekiştirirken sırayla karşına gelir.</p>`:''}<div class="row"><button class="btn ghost sm" data-tab="gunluk">Öğrenme günlüğümü aç</button></div>`,false);
  return `<h2 class="page-h">Merhaba${P.ad?', '+esc(P.ad.trim().split(/\s+/)[0]):''}</h2><p class="lead">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}. Bugün sırayla iki iş var: <b>yaz</b> ve <b>pekiştir</b>. Toplam 15–20 dakika.</p>
- <div class="bstack">${r1}${r2}${r3}${r4}</div>${yedekUyari()}${pomoCard()}`}
+ <div class="bstack">${r1}${r2}${r3}${S.basit?'':r4}</div>${yedekUyari()}${S.basit?`<p class="note" style="margin-top:16px">Basit moddasın: yalnızca yaz, türünü seç ve pekiştir. Diğer bölümleri <button class="btn link" data-tab="ayarlar" data-basitgit>Ayarlar</button>dan açabilirsin.</p>`:pomoCard()}`}
 function yeni(){
  if(!S.profil.ok)return setupHtml();
  const orn=ornekTaslak()&&S.part<2?`<div class="okbanner ornban"><b>Bu bir örnek:</b> Fen Bilimleri için doldurulmuş bir taslak. Nasıl yazılacağını görmek için bak, sonra kendi gününü yaz. <button class="btn sm" data-reset>Kendi günümü yazacağım</button></div>`:'';
@@ -1197,9 +1201,9 @@ function p0(orn=''){
   <div class="lessons" style="margin-top:12px">${[...m].map(([x,n])=>`<button class="les ${sec.includes(x)?'on':''}" data-ders="${esc(x)}" aria-pressed="${sec.includes(x)}"><b>${esc(x)}</b><span>${n} ders saati${sec.includes(x)?' · seçildi':''}</span></button>`).join('')}</div>
   ${d.dersler.map((x,i)=>`<div class="dblock"><h3>${esc(x.ders)}</h3>
    <div class="two-col"><div><label for="konu${i}">Konu</label><input type="text" id="konu${i}" data-df="${i}:konu" value="${esc(x.konu)}" placeholder="Bugün işlenen konu"></div><div><label for="uni${i}">Ünite no <span class="note">(isteğe bağlı)</span></label><input type="number" min="1" max="20" id="uni${i}" data-df="${i}:unite" value="${esc(x.unite||'')}" placeholder="ör. 3" style="max-width:140px"></div></div>
-   ${hedefHtml(x,i)}</div>`).join('')}
+   ${S.basit?'':hedefHtml(x,i)}</div>`).join('')}
 `;
- return gorev({ust:orn,bar:gvBar(YAZAD,0,d.dersler.length?100:20),baslik:'Hangi derslerden yazacaksın?',alt:'Dersler programından geldi; istediğin kadar seç.',yp:'gun',govde,
+ return gorev({ust:orn,bar:gvBar(yazAd(),0,d.dersler.length?100:20),baslik:'Hangi derslerden yazacaksın?',alt:'Dersler programından geldi; istediğin kadar seç.',yp:'gun',govde,
   ana:`<button class="btn" data-part="1" ${d.dersler.length?'':'disabled'}>Devam: yaz${d.dersler.length?` (${d.dersler.length} ders)`:''} ›</button>`});
 }
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
@@ -1224,7 +1228,7 @@ function p1(orn=''){
    ${L.length>5?'<p class="badmsg">Bu derste 5’ten fazla bilgi var. Aynı konudaki bilgileri tek satırda birleştirmeyi dene.</p>':''}
    <details class="nasil akdet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyorsan: ders nasıl geçti? <span class="note">(isteğe bağlı)</span></summary>${akisHtml(x,i)}</details></div>`}).join('')}
 `;
- return gorev({ust:orn,bar:gvBar(YAZAD,1,deste().length?100:20),baslik:'Bugün neler öğrendin?',alt:'Her satıra öğrendiğin <b>tek bir bilgiyi</b> yaz. Her satır bir kart olur.',yp:'yaz',govde,
+ return gorev({ust:orn,bar:gvBar(yazAd(),1,deste().length?100:20),baslik:'Bugün neler öğrendin?',alt:'Her satıra öğrendiğin <b>tek bir bilgiyi</b> yaz. Her satır bir kart olur.',yp:'yaz',govde,
   geri:'<button class="btn ghost" data-part="0">‹ Geri</button>',ana:`<button class="btn" data-save ${deste().length?'':'disabled'}>Kaydet${deste().length?` (${deste().length} kart)`:''}</button>`});
 }
 function candHtml(x,i,k,n,tot){const j=x.kartlar.indexOf(k),h=ipucu(k.text);
@@ -1251,11 +1255,12 @@ function urunDolu(u){return Object.values(u||{}).some(v=>typeof v==='string'?v.r
 function dkGit(d){const n=dkList().length,i=(S.tdk||0)+d;if(d>0&&i>=n){S.tfaz='yontem';S.ydk=0;S.ykart=0;S.tanim='in-r';return}if(i<0)return;S.tdk=i;S.tanim=d>0?'in-r':'in-l'}
 function p2(){
  const L=dkList(),ko=S.kayitok,n=L.length;
- if(!n)return gorev({bar:gvBar(YAZAD,4,100),govde:tamamHtml('Türü bekleyen kartın yok',[['Bütün kartlarının türü seçilmiş.','✓',''],['Yeni bir şey öğrendiğinde önce yaz ve kaydet; türlerini burada seçersin.','…','wait']]),geri:'<button class="btn ghost" data-tab="gunluk">Öğrenme günlüğüm</button>',ana:'<button class="btn" data-part="0">Yeni bir şey yaz</button>'});
+ if(!n)return gorev({bar:gvBar(yazAd(),yazAd().length-1,100),govde:tamamHtml('Türü bekleyen kartın yok',[['Bütün kartlarının türü seçilmiş.','✓',''],['Yeni bir şey öğrendiğinde önce yaz ve kaydet; türlerini burada seçersin.','…','wait']]),geri:'<button class="btn ghost" data-tab="gunluk">Öğrenme günlüğüm</button>',ana:'<button class="btn" data-part="0">Yeni bir şey yaz</button>'});
  let faz=S.tfaz||'kart';const sec=L.filter(([,b])=>!bekler(b)).length,anim=S.tanim||'';S.tanim='';
  if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
  if(faz==='calis'&&!(dkcCard()&&dkcCard().tek&&!dkcCard().bitti))faz=S.tfaz='bitti';
- const ak={kart:2,yontem:3,calis:3,bitti:4}[faz],bar=gvBar(YAZAD,ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100);
+ if(S.basit&&(faz==='yontem'||faz==='calis'))faz=S.tfaz='bitti';
+ const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],bar=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100);
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
   const ch=(id,alt)=>`<button class="dkch ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${alt}</span></button>`;
@@ -1266,7 +1271,7 @@ function p2(){
    <div class="dkmeta">${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
    <p class="dktx">${esc(b.text)}</p>
    <div class="dkchips">${TANA.map(id=>ch(id,`${TURTAKMA[id]} · ${TORN[id]}`)).join('')}<button class="dkch em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}"><b>Emin değilim</b><span>Sonra yeniden sorulur</span></button></div>
-   <button class="btn link dkdg" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':'Başka bir tür'}</button>
+   ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="btn link dkdg" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':'Başka bir tür'}</button>`}
    ${ac?`<div class="dkchips sm">${TDIGER.map(id=>ch(id,TURTAKMA[id])).join('')}</div>`:''}
    ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>`;
   return gorev({bar,baslik:'Bu ne tür bir bilgi?',alt:'Türe dokun; sıradaki kart kendiliğinden gelir.',yp:'tur',govde,
@@ -1288,7 +1293,7 @@ function p2(){
    geri:'<button class="btn ghost" data-geri="1">‹ Başka yöntem</button>',ana:'<button class="btn" data-bitir>Kartı tamamla</button>'});
  }
  const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
- const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
+ const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']].filter((x,j)=>!(S.basit&&j===2));
  return gorev({bar,govde:tamamHtml('Bugünkü kaydın tamam',it,kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':''),
   geri:'<button class="btn ghost" data-tab="bugun">Bugün</button>',ana:'<button class="btn" data-tab="gunluk">Günlüğüme git</button>'});
 }
@@ -2290,10 +2295,13 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
  <section class="card gzveli"><h3>Öğretmenler ve veliler için</h3><p>Bu bir deneme sürümüdür. Okulda yaygın kullanımdan önce KVKK kapsamında bir aydınlatma metni ve veli izni hazırlanmalıdır. Uygulama öğrencinin verisini kendisi toplamaz ve kimseyle paylaşmaz; öğretmen bir öğrencinin kayıtlarını ancak öğrenci raporunu kendisi indirip verirse görebilir.</p></section>
  <section class="card gzsil"><h3>Bu cihazdaki bütün verilerimi sil</h3><p>Kayıtların, kartların, çalışmaların, planın, öz değerlendirmelerin ve bilgilerin bu tarayıcıdan silinir. Bu işlem geri alınamaz; önce yedek indirmek isteyebilirsin.</p>
   ${S.silq?`<div class="okbanner warn">Emin misin? Bütün verilerin silinecek. <button class="btn sm danger" data-hepsinisil="evet">Evet, hepsini sil</button> <button class="btn ghost sm" data-hepsinisil="hayir">Vazgeç</button></div>`:'<button class="btn ghost" data-hepsinisil>Bütün verilerimi sil</button>'}</section></div>`}
+function basitHtml(){return `<div class="card" id="basit"><h2>Basit mod</h2><p class="lead" style="font-size:15px">Uygulamanın yalnızca asıl işini gösterir: <b>yaz</b>, <b>türünü seç</b> ve <b>pekiştir</b>. Günlük iş 5–10 dakikaya iner.</p>
+ <p class="note">Basit modda gizlenir: haftalık plan, odak zamanlayıcısı, öğrenme araçları, raporlar, öz değerlendirme, bugünkü hedefim, kartla yöntemli çalışma ve sık kullanılmayan beş tür. Kayıtların silinmez; basit modu kapatınca hepsi yerinde.</p>
+ <div class="row"><button class="btn ${S.basit?'ghost':''}" data-basit aria-pressed="${!!S.basit}">${S.basit?'Basit modu kapat':'Basit modu aç'}</button>${S.bmsg==='on'?'<span class="okmsg">✓ Basit mod açık</span>':S.bmsg==='off'?'<span class="okmsg">✓ Bütün bölümler açık</span>':''}</div></div>`}
 function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'bilgi';
  const ust=`<h2 class="page-h">Ayarlar</h2><div class="stabs" role="tablist">${ATAB.map(([id,l])=>`<button role="tab" aria-selected="${at===id}" class="${at===id?'on':''}" data-atab="${id}">${l}</button>`).join('')}</div>`;
  if(at==='hakkinda')return ust+gizlilik();
- if(at==='uyg')return ust+`<p class="note" style="margin:0 0 18px">Uygulamanın görünümü ve kayıtlarının yedeği. Bu ayarlar yalnızca bu cihazda geçerlidir.</p><div class="aset">${gorHtml()}${yedekHtml()}</div>`;
+ if(at==='uyg')return ust+`<p class="note" style="margin:0 0 18px">Uygulamanın görünümü ve kayıtlarının yedeği. Bu ayarlar yalnızca bu cihazda geçerlidir.</p><div class="aset">${basitHtml()}${gorHtml()}${yedekHtml()}</div>`;
  return ust+`<p class="note" style="margin:0 0 18px">Öğrenci bilgilerin ve haftalık ders programın. Hepsi yalnızca bu cihazda saklanır, hiçbir yere gönderilmez. <button class="btn link" data-atab="hakkinda">Uygulama hakkında</button></p>
  <div class="two"><div class="card"><h2>Öğrenci bilgilerim</h2>${profilForm()}
   <p class="note" style="margin-top:10px">Sınıf, dönem ve eğitim yılı <b>şu anki dönemindir</b>. Yeni kayıtlar bu döneme yazılır. Geçmiş bir dönemi yazmak için kayıt ekranında tarihi ya da dönemi değiştirebilirsin. İstatistikler, öz değerlendirmeler ve raporlar dönemlere göre ayrılır.</p>
@@ -2679,6 +2687,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.yp){S.yp=null;ren
 
 function render(){
  gorUygula();document.body.className=document.body.className.replace(/\bt-\S+/g,'').trim()+' t-'+S.tab;renderTabs();
+ if(S.basit&&['strateji','araclar','rapor'].includes(S.tab))S.tab='bugun';
  $('#view').innerHTML=({bugun,yeni,gunluk,strateji,araclar,turler,rapor,ayarlar}[S.tab]||bugun)();
  $('#kim').innerHTML=kimHtml();
  $('#pomoMini').innerHTML=pomoMini();
@@ -2702,8 +2711,9 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if('more' in ds){S.more=!S.more;renderTabs();return}if(S.more){S.more=0;renderTabs()}
- if(ds.tab){S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
+ if(ds.tab){if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if('yedek' in ds){(async()=>{try{await DL.save({filename:`ogrenme-gunlugu-yedek-${TODAY}.json`,data:yedekJson()});S.sonYedek=TODAY;S.ymsg='✓ Yedek indirildi. Dosyayı güvenli bir yere kaydet.'}catch(e){S.ymsg=e?.code==='declined'?'İndirme iptal edildi.':'Yedek şu an indirilemedi.'}render()})();return}
+ else if('basit' in ds){S.basit=!S.basit;S.more=0;S.bmsg=S.basit?'on':'off'}
  else if('ymetin' in ds){S.ymetin=1;S.sonYedek=TODAY}
  else if('yyap' in ds){yedekOku($('#yin').value);return}
  else if('yvaz' in ds){YON=null}
