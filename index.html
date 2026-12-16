@@ -833,6 +833,15 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .tst .tk{display:block;width:100%;max-width:none;box-sizing:border-box}
 .tpg{margin-top:12px}
 @media (max-width:640px){.tsec .tsum{padding-right:74px;gap:10px}.tdh h2{font-size:22px}.tdh .ttm{display:block;margin:2px 0 0;font-size:14px}.tsum .tno{display:none}}
+.rayar{max-width:none}
+.ronz{margin-top:18px;border:2px dashed #c9d2ec}
+.rontag{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.ronz .rtiles{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+.rtur{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--tc);border:1.5px solid var(--tc);border-radius:99px;padding:1px 8px}
+.rkl{display:none;list-style:none;margin:0;padding:0}
+.rkl li{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.rklh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:2px}
+@media (max-width:640px){.ronz .rtw{display:none}.rkl{display:block}.ronz .rtiles{grid-template-columns:repeat(3,1fr)}.ronz .rtiles b{font-size:19px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -2363,7 +2372,7 @@ function rapUst(){return `<h2 class="page-h">Raporlarım</h2><div class="chips" 
 function rapor0(){const r=S.rp,V=rapVeri(),Z=rapSayilar(V),D2=[...new Set([...dersListesi(),...S.entries.flatMap(e=>e.dersler.map(x=>x.ders))])];
  const kon=r.ders?[...new Set(S.entries.flatMap(e=>e.dersler).filter(x=>x.ders===r.ders).map(x=>x.konu).filter(Boolean))]:[];
  return `<p class="note" style="margin:0 0 18px">Bir haftanın, bir dönemin ya da seçtiğin tarihlerin raporunu al. Ders ve konu seçerek daraltabilirsin. Rapor; bilgi kartlarını, uyguladığın yöntemleri, kavram haritası gibi çalışmalarını ve öz değerlendirmelerini içerir.</p>
- <div class="two"><div class="card"><h2>Rapor ayarları</h2>
+ <div class="card rayar"><h2>Rapor ayarları</h2>
   <label style="margin-top:0">Zaman</label><div class="chips">${RARA.map(([id,l])=>`<button class="chip ${r.ara===id?'on':''}" data-rara="${id}" aria-pressed="${r.ara===id}">${l}</button>`).join('')}</div>
   ${r.ara==='donem'?`<label for="rper">Dönem</label><select id="rper" data-rp="per">${perListe().map(p=>`<option value="${perKey(p)}" ${perKey(p)===perKey(rapPer())?'selected':''}>${perAd(p)}</option>`).join('')}</select>`:''}
   ${r.ara==='ozel'?`<div class="two-col"><div><label for="rbas">Başlangıç</label><input type="date" id="rbas" data-rp="bas" value="${rapAralik()[0]}" max="${TODAY}">${dtx(rapAralik()[0])}</div><div><label for="rbit">Bitiş</label><input type="date" id="rbit" data-rp="bit" value="${rapAralik()[1]}" max="${TODAY}">${dtx(rapAralik()[1])}</div></div>`:''}
@@ -2373,9 +2382,9 @@ function rapor0(){const r=S.rp,V=rapVeri(),Z=rapSayilar(V),D2=[...new Set([...de
   <div class="row" style="margin-top:18px">${DL?`<button class="btn" data-rpdf>PDF için indir</button><button class="btn ghost" data-rxls>Excel indir (.xlsx)</button>`:'<p class="note">Dosya indirme bu görünümde kullanılamıyor. Sayfayı claude.ai’de bilgisayardan açarsan raporu indirebilirsin.</p>'}</div>
   ${S.rmsg?`<p class="${S.rmsg.startsWith('✓')?'okmsg':'badmsg'}" style="margin-top:10px">${esc(S.rmsg)}</p>`:''}
   <p class="note" style="margin-top:10px"><b>PDF:</b> İnen dosyayı tarayıcıda aç, “Yazdır / PDF olarak kaydet” düğmesine bas ve hedef olarak “PDF olarak kaydet”i seç. <b>Excel:</b> Excel, Numbers ya da Google E-Tablolar ile açılır; her bölüm ayrı bir sayfadadır.</p></div>
- <aside><div class="card"><h3>Önizleme</h3><p style="margin:6px 0 0"><b>${esc(rapBaslik())}</b></p><p class="note" style="margin:2px 0 0">${esc(rapAlt())}</p>
-  <div class="rtiles">${Z.kut.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></aside></div>
- <div class="card" style="margin-top:18px"><h3>Bilgi kartları <span class="note">· ${V.K.length}</span></h3>${V.K.length?`<div class="rtw"><table class="rtab"><thead><tr><th>Tarih</th><th>Ders · Konu</th><th>Kart</th><th>Tür</th><th>Yöntem</th><th>Pekiştirme</th></tr></thead><tbody>${V.K.slice(0,40).map(x=>`<tr><td>${trDate(x.e.tarih,{day:'numeric',month:'short'})}</td><td>${esc(x.b.ders)}${x.konu?' · '+esc(x.konu):''}${x.unite?` (${esc(x.unite)}. ünite)`:''}</td><td>${esc(x.b.ad||adOner(x.b.text))}</td><td>${turIki(x.b.tur)}</td><td>${esc(T(x.b.tek)?.k||'')}</td><td>${esc(rvMetin(x.b))}</td></tr>`).join('')}</tbody></table></div>${V.K.length>40?`<p class="note">İlk 40 kart gösteriliyor; dosyada hepsi var.</p>`:''}`:'<p class="note">Bu seçimde bilgi kartı yok.</p>'}
+ <div class="card ronz"><p class="rontag">Önizleme · inecek rapor böyle başlar</p><h2 style="margin:4px 0 0">${esc(rapBaslik())}</h2><p class="note" style="margin:2px 0 0">${esc(rapAlt())}</p>
+  <div class="rtiles">${Z.kut.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <h3 style="margin-top:18px">Bilgi kartları <span class="note">· ${V.K.length}</span></h3>${V.K.length?`<div class="rtw"><table class="rtab"><thead><tr><th>Tarih</th><th>Ders · Konu</th><th>Kart</th><th>Tür</th><th>Yöntem</th><th>Pekiştirme</th></tr></thead><tbody>${V.K.slice(0,40).map(x=>`<tr><td>${trDate(x.e.tarih,{day:'numeric',month:'short'})}</td><td>${esc(x.b.ders)}${x.konu?' · '+esc(x.konu):''}${x.unite?` (${esc(x.unite)}. ünite)`:''}</td><td>${esc(x.b.ad||adOner(x.b.text))}</td><td><span class="rtur" style="--tc:${TURRENK[x.b.tur]||'#667'}">${TURAD[x.b.tur]||'Türü seçilmedi'}</span></td><td>${esc(T(x.b.tek)?.k||'')}</td><td>${esc(rvMetin(x.b))}</td></tr>`).join('')}</tbody></table></div><ul class="rkl">${V.K.slice(0,40).map(x=>`<li><div class="rklh"><b>${esc(x.b.ad||adOner(x.b.text))}</b><span class="rtur" style="--tc:${TURRENK[x.b.tur]||'#667'}">${TURAD[x.b.tur]||'Türü seçilmedi'}</span></div><div class="note">${trDate(x.e.tarih,{day:'numeric',month:'short'})} · ${esc(x.b.ders)}${x.konu?' · '+esc(x.konu):''}</div>${T(x.b.tek)?`<div class="note">Yöntem: ${esc(T(x.b.tek).k)}</div>`:''}<div class="note">Pekiştirme: ${esc(rvMetin(x.b))}</div></li>`).join('')}</ul>${V.K.length>40?`<p class="note">İlk 40 kart gösteriliyor; dosyada hepsi var.</p>`:''}`:'<p class="note">Bu seçimde bilgi kartı yok.</p>'}
   <h3 style="margin-top:16px">Araç çalışmaları <span class="note">· ${V.W.length}</span></h3>${V.W.length?V.W.map(w=>`<p style="margin:4px 0"><b>${esc(w.ad||'Adsız')}</b> <span class="note">${arAd(w)} · ${esc(w.ders||'')}${w.konu?' · '+esc(w.konu):''}</span></p>`).join(''):'<p class="note">Bu seçimde araç çalışması yok.</p>'}
   <h3 style="margin-top:16px">Öz değerlendirmeler <span class="note">· ${V.G.length}</span></h3>${V.G.length?V.G.map(g=>`<p style="margin:4px 0"><b>${esc(g.baslik)}</b> <span class="note">${DTUR.find(z=>z[0]===g.tur)?.[1]||''}</span></p>`).join(''):'<p class="note">Bu seçimde öz değerlendirme yok.</p>'}</div>`}
 const RCSS=`body{font-size:13.5px;line-height:1.55}.kapak{border-bottom:3px solid #2f4bb8;padding-bottom:12px;margin-bottom:6px}.kk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2f4bb8;font-weight:bold}.kapak h1{font-size:24px;margin:2px 0 10px}
