@@ -689,6 +689,14 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
  .more .l{display:none}
 }
 @media (prefers-reduced-motion:reduce){.ypw,.yp{animation:none}}
+
+/* menü simgeleri */
+.ni{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ni .f{fill:transparent}
+nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
+.msheet button{display:flex;align-items:center;gap:10px}.msheet .ni{width:20px;height:20px}
+@media (min-width:641px){nav button{justify-content:flex-start;gap:12px}nav button .l{flex:1;min-width:0}nav button .badge{margin-left:auto}}
+@media (max-width:640px){nav button{position:relative;gap:3px}nav button .ni{width:25px;height:25px}nav button .badge{position:absolute;top:2px;left:calc(50% + 6px);margin:0;padding:0 6px;font-size:11.5px;line-height:18px;min-width:18px;text-align:center}nav button .s{font-size:11.5px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1104,16 +1112,18 @@ const KRY=[['artar','Artar'],['azalir','Azalır'],['degismez','Değişmez']];
 const TABS=[['bugun','Bugün','Bugün'],['yeni','Bugün ne öğrendim?','Yaz'],['gunluk','Öğrenme günlüğüm','Günlük'],['strateji','Araçlarım','Araçlar'],['turler','Türleri öğren','Türler',1],['rapor','Raporlarım','Rapor',1],['ayarlar','Ayarlar','Ayarlar',1]];
 const tabOn=id=>S.tab===id||(id==='strateji'&&S.tab==='araclar');
 const due=()=>S.entries.flatMap(e=>e.bilgiler.filter(b=>cardDue(e,b)));
+const ICP={bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const ico=id=>ICP[id]?`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICP[id]}</svg>`:'';
 function renderTabs(){
  const n=due().length;
- if(S.basit){const nb=bekleyen().length,ty=S.tab==='yeni'&&S.part===2,B=(at,cur,l,sh,bd,sub)=>`<button ${at} ${cur?'aria-current="page"':''}><span class="l">${l}${sub?`<small class="bsub">${sub}</small>`:''}</span><span class="s">${sh}</span>${bd?`<span class="badge">${bd}</span>`:''}</button>`;
+ if(S.basit){const nb=bekleyen().length,ty=S.tab==='yeni'&&S.part===2,B=(at,cur,l,sh,bd,sub)=>`<button ${at} ${cur?'aria-current="page"':''}>${ico(at.includes('tgit')?'tur':(at.match(/data-tab="(\w+)"/)||[])[1])}<span class="l">${l}${sub?`<small class="bsub">${sub}</small>`:''}</span><span class="s">${sh}</span>${bd?`<span class="badge">${bd}</span>`:''}</button>`;
   $('#tabs').innerHTML=B('data-tab="bugun"',S.tab==='bugun','Bugün','Bugün')+B('data-tab="yeni" data-ypart',S.tab==='yeni'&&!ty,'Yaz','Yaz')+B('data-tgit=""',ty,'Türünü seç','Tür',nb,nb?nb+' kart bekliyor':'')+B('data-tab="gunluk"',S.tab==='gunluk','Pekiştir','Pekiştir',n,'Günlüğün ve pekiştirme')
-   +`<button class="more" data-more aria-expanded="${!!S.more}" ${['turler','ayarlar'].includes(S.tab)&&!S.more?'aria-current="page"':''}><span class="l">${S.more?'Kapat':'Daha fazla'}</span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
-  $('#more').innerHTML=S.more?`<div class="msheet" role="menu"><button role="menuitem" data-tab="turler">Türleri öğren</button><button role="menuitem" data-tab="ayarlar" data-basitgit>Ayarlar</button><button role="menuitem" data-wiz>Nasıl kullanılır?</button></div>`:'';return}
+   +`<button class="more" data-more aria-expanded="${!!S.more}" ${['turler','ayarlar'].includes(S.tab)&&!S.more?'aria-current="page"':''}>${ico('more')}<span class="l">${S.more?'Kapat':'Daha fazla'}</span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
+  $('#more').innerHTML=S.more?`<div class="msheet" role="menu"><button role="menuitem" data-tab="turler">${ico('turler')}Türleri öğren</button><button role="menuitem" data-tab="ayarlar" data-basitgit>${ico('ayarlar')}Ayarlar</button><button role="menuitem" data-wiz>Nasıl kullanılır?</button></div>`:'';return}
  const ikinci=TABS.some(t=>t[3]&&tabOn(t[0]));
- $('#tabs').innerHTML=TABS.map(([id,l,s,sec])=>`${id==='turler'?'<div class="navsep">Diğer</div>':''}<button data-tab="${id}" class="${sec?'sec':''}" ${tabOn(id)?'aria-current="page"':''}><span class="l">${l}${id==='gunluk'&&n?`<small class="bsub">${n} kart pekiştirilecek</small>`:''}</span><span class="s">${s}</span>${id==='gunluk'&&n?`<span class="badge" title="Pekiştirme zamanı gelen kart" aria-label="${n} kart pekiştirilecek">${n}</span>`:''}</button>`).join('')
-  +`<button class="more" data-more aria-expanded="${!!S.more}" ${ikinci&&!S.more?'aria-current="page"':''}><span class="l">${S.more?'Kapat':'Daha fazla'} <small class="bsub">Türler, raporlar, ayarlar</small></span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
- $('#more').innerHTML=S.more?`<div class="msheet" role="menu">${TABS.filter(t=>t[3]).map(([id,l])=>`<button role="menuitem" data-tab="${id}" ${tabOn(id)?'aria-current="page"':''}>${l}</button>`).join('')}<button role="menuitem" data-wiz>Nasıl kullanılır?</button></div>`:'';
+ $('#tabs').innerHTML=TABS.map(([id,l,s,sec])=>`${id==='turler'?'<div class="navsep">Diğer</div>':''}<button data-tab="${id}" class="${sec?'sec':''}" ${tabOn(id)?'aria-current="page"':''}>${ico(id)}<span class="l">${l}${id==='gunluk'&&n?`<small class="bsub">${n} kart pekiştirilecek</small>`:''}</span><span class="s">${s}</span>${id==='gunluk'&&n?`<span class="badge" title="Pekiştirme zamanı gelen kart" aria-label="${n} kart pekiştirilecek">${n}</span>`:''}</button>`).join('')
+  +`<button class="more" data-more aria-expanded="${!!S.more}" ${ikinci&&!S.more?'aria-current="page"':''}>${ico('more')}<span class="l">${S.more?'Kapat':'Daha fazla'} <small class="bsub">Türler, raporlar, ayarlar</small></span><span class="s">${S.more?'Kapat':'Daha fazla'}</span></button>`;
+ $('#more').innerHTML=S.more?`<div class="msheet" role="menu">${TABS.filter(t=>t[3]).map(([id,l])=>`<button role="menuitem" data-tab="${id}" ${tabOn(id)?'aria-current="page"':''}>${ico(id)}${l}</button>`).join('')}<button role="menuitem" data-wiz>Nasıl kullanılır?</button></div>`:'';
 }
 
 /* ================= YENİ KAYIT ================= */
