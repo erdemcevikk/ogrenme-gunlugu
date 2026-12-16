@@ -796,6 +796,27 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .pkk.zor{background:#fdecea;border-color:#e58b7f;color:#9b2c1d}
 .pkk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:640px){.pkqt{font-size:19px}.pkkar{grid-template-columns:1fr;gap:8px}.pkk{flex-direction:row;justify-content:space-between;min-height:56px;padding:12px 16px}.pkk b{font-size:16px}.pkk span{font-size:13px}}
+.pdgor{margin-top:14px}.pdgor h3{margin:0 0 8px}
+.pdbitti{margin-top:8px}.pdbitti summary{cursor:pointer;color:var(--blue);font-weight:600}
+.plon{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#fff8e1;border:1.5px solid #e0b43a}
+.pdh{margin:20px 0 8px}
+.pdwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:start}
+.pdg{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.pdg.bugun{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 18%,transparent)}
+.pdg.gecmis{background:#fafafa}.pdg.ust{border-style:dashed;border-color:var(--blue);background:#eef2ff}
+.pdg header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}.pdg header span{font-size:13px;color:var(--mute)}.pdg header em{font-style:normal;font-size:12px;color:var(--ok);font-weight:600;margin-left:auto}
+.pdokul{margin:0;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mute);background:repeating-linear-gradient(135deg,#eef0f4,#eef0f4 6px,#e6e9ef 6px,#e6e9ef 12px)}
+.pdul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pdo{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ok t x" "ok b b" "ok d d";align-items:center;gap:2px 6px;border-left:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 9%,#fff);border-radius:8px;padding:6px 6px 6px 8px;font-size:13px;cursor:grab}
+.pdo .plok{grid-area:ok;margin:0}.pdo .pdot{grid-area:t;font-size:12px;color:var(--mute);font-weight:600}.pdo b{grid-area:b;line-height:1.25;overflow-wrap:anywhere}.pdo select{grid-area:d;font-size:12px;padding:2px 4px;min-height:0;width:auto;justify-self:start}.pdo .x{grid-area:x;min-width:0;min-height:0;width:24px;height:24px;padding:0}
+.pdo.ok{opacity:.6}.pdo.ok b{text-decoration:line-through}
+.pdadd{margin-top:auto;font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:none;border:1.5px dashed #c9d2ec;border-radius:8px;padding:6px;cursor:pointer}
+.pdadd:hover,.pdadd.on{background:#eef2ff}.pdadd.on{border-style:solid;border-color:var(--blue)}
+.pdalt{margin-top:10px}.pdalt h3{margin:0 0 8px}.pdalt .pdform{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;border:0;background:none;padding:0}.pdalt .pdform>label{display:none}.pdalt .pdf2{display:contents}.pdalt .pdform .row{margin:0!important}
+.pdform{border:1.5px solid var(--blue);border-radius:10px;padding:8px;background:#f6f8ff}.pdform label{font-size:12px;margin:4px 0 2px}.pdform select{width:100%;font-size:13px}
+.pdf2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:1100px){.pdwk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.pdwk{grid-template-columns:1fr}.pdg{min-height:0}.pdo{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"ok t b d x"}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -2077,9 +2098,9 @@ function gorevSatir(g){const [dt,dc]=gDurum(g),pl=gPlan(g.id),yp=S.oturum.filter
   <div class="hgm"><div class="hgad"><b>${esc(g.ad)}</b>${g.ders?`<span class="hgders">${esc(g.ders)}</span>`:''}</div>
    <div class="hgt">${trDate(g.bas,{day:'numeric',month:'short'})}${g.bit!==g.bas?' – '+trDate(g.bit,{day:'numeric',month:'short'}):''} · <span class="hgd ${dc}">${dt}</span></div>
    ${g.acik?`<div class="hga">${esc(g.acik)}</div>`:''}
-   ${g.ok?'':`<div class="hgp"><span class="hgbar"><i style="width:${Math.min(100,Math.round(pl/(+g.sure||1)*100))}%"></i></span>Takvimde ${dkY(pl)} / ${dkY(+g.sure)}${yp?` · ${dkY(yp)} yapıldı`:''}</div>`}
+   ${g.ok?'':`<div class="hgp"><span class="hgbar"><i style="width:${Math.min(100,Math.round(pl/(+g.sure||1)*100))}%"></i></span>Planda ${dkY(pl)} / ${dkY(+g.sure)}${yp?` · ${dkY(yp)} yapıldı`:''}</div>`}
    ${S.gsilq===g.id?`<div class="okbanner warn">Bu görev ve takvimdeki çalışmaları silinsin mi? <button class="btn sm" data-hgsilok="${g.id}">Evet, sil</button> <button class="btn ghost sm" data-hgsil="">Vazgeç</button></div>`:''}
-   <div class="hgb">${g.ok?'':`<button class="btn link" data-hgyer="${g.id}">${sec?'Yerleştirmeyi bırak':'Takvime yerleştir'}</button>`}<button class="btn link" data-hgduz="${g.id}">Düzenle</button><button class="btn link" data-hgsil="${g.id}">Sil</button></div></div></li>`}
+   <div class="hgb">${g.ok?'':`<button class="btn link" data-pladd="${(()=>{const b=g.bas>plW()?gfark(plW(),g.bas):((NOW.getDay()+6)%7);return Math.max(0,Math.min(6,(S.plw||0)?Math.max(0,gfark(plW(),g.bas)):b))})()}" data-plgid="${g.id}">Bir güne ekle</button>`}<button class="btn link" data-hgduz="${g.id}">Düzenle</button><button class="btn link" data-hgsil="${g.id}">Sil</button></div></div></li>`}
 function plOlustur(){const r=S.plr,w=plW(),gunler=[0,1,2,3,4,5,6].map(g=>[g,gunT(g)]).filter(([,t])=>t>=TODAY);
  S.oturum=S.oturum.filter(o=>!(o.oto&&o.t>=TODAY&&o.t>=w&&o.t<=addDays(w,6)));
  const bas=(g,t)=>g<5&&!tatilMi(t)?(+r.bas)*60:10*60,lim=(g,t)=>g>=5?+r.hs:tatilMi(t)?+(r.tl||60):+r.gun,kul=t=>S.oturum.filter(o=>o.t===t).reduce((a,o)=>a+o.dk,0);
@@ -2095,7 +2116,7 @@ function plOlustur(){const r=S.plr,w=plW(),gunler=[0,1,2,3,4,5,6].map(g=>[g,gunT
   let uy=gunler.filter(([,t])=>t>=G.bas&&t<=G.bit&&(G.tur!=='sinav'||t<G.bit));if(!uy.length)uy=gunler.filter(([,t])=>t>=G.bas&&t<=G.bit);if(!uy.length)continue;
   let ilerle=true;while(kalan>0&&ilerle){ilerle=false;for(const [g,t] of uy){if(kalan<=0)break;const dk=Math.min(30,kalan);if(koy(G.id,g,t,dk)){kalan-=dk;ilerle=true}}}
   if(kalan>0)yetmez.push(G.ad)}
- r.acik=0;S.plmsg=`✓ ${S.oturum.length-n0} çalışma saatlere yerleştirildi.`+(yetmez.length?` Şu görevlere bu hafta yeterli zaman kalmadı: ${yetmez.join(', ')}. Günlük süreyi artırabilir ya da kendin yerleştirebilirsin.`:' Sürükleyerek saatlerini değiştirebilirsin.')}
+ r.acik=0;S.plmsg=`✓ ${S.oturum.length-n0} çalışma saatlere yerleştirildi.`+(yetmez.length?` Şu görevlere bu hafta yeterli zaman kalmadı: ${yetmez.join(', ')}. Günlük süreyi artırabilir ya da kendin yerleştirebilirsin.`:' İstemediğin çalışmayı × ile kaldırıp başka bir güne “+ Ekle” ile koyabilirsin.')}
 function sPlan(){const w=plW(),r=S.plr||(S.plr={acik:0,bas:'16',gun:'60',hs:'60',rutin:1}),tW=[0,1,2,3,4,5,6].map(g=>[g,gunT(g)]).filter(([g,t])=>g<5&&tatilMi(t)),tHafta=tW.length>0,tAd=[...new Set(tW.map(([,t])=>tatilOf(t)?.ad).filter(Boolean))],oyok=(S.okulyok||[]).includes(w),progVar=S.program.slice(0,5).some(d=>(d||[]).length),tIdx=(NOW.getDay()+6)%7,mob=matchMedia('(max-width:760px)').matches;
  if(S.plg==null)S.plg=S.plw?0:tIdx;const gunler=mob?[+S.plg]:[0,1,2,3,4,5,6];
  const hafta=S.oturum.filter(o=>o.t>=w&&o.t<=addDays(w,6)),top=hafta.reduce((a,o)=>a+o.dk,0),yap=hafta.filter(o=>o.ok).length;
@@ -2111,22 +2132,32 @@ function sPlan(){const w=plW(),r=S.plr||(S.plr={acik:0,bas:'16',gun:'60',hs:'60'
   <label class="chk"><input type="checkbox" data-prrutin ${r.rutin?'checked':''}> Okulun olduğu her güne “Bugün öğrendiklerimi yaz” (15 dk) koy</label>
   <div class="row"><button class="btn" data-prolustur>Görevlerimi saatlere yerleştir</button></div>
   <p class="book">Kitaptan: Çalışmayı günlere yaymak, aynı süreyi tek oturumda çalışmaktan daha kalıcıdır.</p></div>`:'';
- const hucre=(g,h)=>{const t=gunT(g);if(okulMu(g,h))return `<div class="pkh okul">${h===okulIlk()?'Okul':''}</div>`;
-  const O=S.oturum.filter(o=>o.t===t&&Math.floor(o.dak/60)===h).sort((a,b)=>a.dak-b.dak);
-  return `<div class="pkh ${t<TODAY?'gecmis':''} ${t===TODAY?'bugun':''}" data-pdrop="${g}:${h}">${O.map(o=>{const G=gBul(o.gid);if(!G)return '';return `<div class="pko ${o.ok?'ok':''}" draggable="true" data-pdrag="oturum:${o.id}" style="--pc:${GRENK(G)}"><div class="pkot"><span>${saatY(o.dak)}–${saatY(o.dak+o.dk)}</span><b>${esc(G.ad)}</b></div><div class="pkoc"><select data-hodk="${o.id}" aria-label="Süre">${[15,30,45,60,90,120].map(v=>`<option value="${v}" ${o.dk===v?'selected':''}>${v}</option>`).join('')}</select><span class="plbdk">dk</span><button class="plok" data-hook="${o.id}" aria-pressed="${!!o.ok}" title="Yaptım">${o.ok?'✓':''}</button><button class="x" data-hosil="${o.id}" aria-label="Takvimden kaldır">×</button></div></div>`}).join('')}${S.plsec&&!O.length?`<button class="pkadd" data-hslot="${g}:${h}" aria-label="${PGUNU[g]} ${pd2(h)}:00 saatine ekle">+</button>`:''}</div>`};
- const bas=g=>{const t=gunT(g),dk=S.oturum.filter(o=>o.t===t).reduce((a,o)=>a+o.dk,0);return `<div class="pkg ${t===TODAY?'bugun':''}"><b>${mob?PGUNU[g]:PGUN[g]}</b><span>${trDate(t,{day:'numeric',month:'short'})}</span>${dk?`<em>${dkY(dk)}</em>`:''}</div>`};
+ const bekle=ac.filter(g=>!g.rutin&&g.bit>=w&&g.bas<=addDays(w,6)&&gPlan(g.id)<(+g.sure||0));
+ const oSat=o=>{const G=gBul(o.gid);if(!G)return '';return `<li class="pdo ${o.ok?'ok':''}" draggable="true" data-pdrag="oturum:${o.id}" style="--pc:${GRENK(G)}"><button class="plok" data-hook="${o.id}" aria-pressed="${!!o.ok}" title="${o.ok?'Yapmadım olarak işaretle':'Yaptım'}" aria-label="${o.ok?'Yapıldı':'Yaptım olarak işaretle'}">${o.ok?'✓':''}</button><span class="pdot">${saatY(o.dak)}</span><b>${esc(G.ad)}</b><select data-hodk="${o.id}" aria-label="Süre">${[15,30,45,60,90,120].map(v=>`<option value="${v}" ${o.dk===v?'selected':''}>${v} dk</option>`).join('')}</select><button class="x" data-hosil="${o.id}" aria-label="Plandan kaldır">×</button></li>`};
+ const ekForm=g=>{const f=S.pladd;if(ac.length&&!ac.some(G=>G.id===f.gid))f.gid=(ac.find(G=>!G.rutin&&gPlan(G.id)<(+G.sure||0))||ac[0]).id;if(!ac.length)return `<div class="pdform"><p class="note" style="margin:0 0 8px">Önce bir görev ekle; sonra onu bu güne koyabilirsin.</p><div class="row" style="margin:0"><button class="btn sm" data-hgyeni>+ Görev ekle</button><button class="btn ghost sm" data-pladd="">Vazgeç</button></div></div>`;
+  return `<div class="pdform"><label>Hangi görev?</label><select data-plf="gid" aria-label="Görev">${ac.map(G=>`<option value="${G.id}" ${f.gid===G.id?'selected':''}>${esc(G.ad)}</option>`).join('')}</select>
+  <div class="pdf2"><div><label>Saat</label><select data-plf="saat" aria-label="Saat">${Array.from({length:29},(_,i)=>480+i*30).map(m=>`<option value="${m}" ${+f.saat===m?'selected':''}>${saatY(m)}</option>`).join('')}</select></div><div><label>Süre</label><select data-plf="dk" aria-label="Süre">${[15,30,45,60,90,120].map(v=>`<option value="${v}" ${+f.dk===v?'selected':''}>${v} dk</option>`).join('')}</select></div></div>
+  <div class="row" style="margin:8px 0 0"><button class="btn sm" data-plekle>Ekle</button><button class="btn ghost sm" data-pladd="">Vazgeç</button></div></div>`};
+ const gunKart=g=>{const t=gunT(g),O=S.oturum.filter(o=>o.t===t).sort((a,b)=>a.dak-b.dak),dk=O.reduce((a,o)=>a+o.dk,0),acik=S.pladd&&+S.pladd.g===g;
+  return `<section class="pdg ${t===TODAY?'bugun':''} ${t<TODAY?'gecmis':''}" data-pdrop="${g}:-1" aria-label="${PGUNU[g]} ${trDate(t,{day:'numeric',month:'long'})}">
+   <header><b>${PGUNU[g]}</b><span>${trDate(t,{day:'numeric',month:'short'})}${t===TODAY?' · bugün':''}</span>${dk?`<em>${dkY(dk)}</em>`:''}</header>
+   ${okulGunu(t)?`<p class="pdokul">Okul ${esc(S.okulS.bas)}–${esc(S.okulS.bit)}</p>`:''}
+   ${O.length?`<ul class="pdul">${O.map(oSat).join('')}</ul>`:''}
+   ${acik&&mob?ekForm(g):`<button class="pdadd ${acik?'on':''}" data-pladd="${acik?'':g}" aria-expanded="${acik}">+ Ekle</button>`}</section>`};
+ const okulLink=progVar&&(oyok||!tAd.length)?`<button class="btn link" data-okulyok>${oyok?'Bu haftayı yeniden okul haftası yap':'Bu hafta okul yok mu? İşaretle'}</button>`:'';
  return `<div class="plust"><div class="whd" style="margin:0"><button class="x" data-plw="-1" aria-label="Önceki hafta">‹</button><div><h2 style="margin:0">${trDate(w,{day:'numeric',month:'long'})} – ${trDate(addDays(w,6),{day:'numeric',month:'long'})}</h2><p class="note" style="margin:2px 0 0">${(S.plw||0)===0?'Bu hafta':(S.plw>0?'Gelecek hafta':'Geçmiş hafta')} · ${hafta.length} çalışma · ${dkY(top)} · ${yap} yapıldı</p></div><button class="x" data-plw="1" aria-label="Sonraki hafta">›</button></div>
-  <div class="row" style="margin:0"><button class="btn" data-hgyeni>+ Yeni görev</button><button class="btn ghost" data-plr="ac">Rehberle yerleştir</button>${progVar&&(oyok||!tAd.length)?`<button class="btn ghost" data-okulyok>${oyok?'Okul haftası olarak geri al':'Bu hafta okul yok'}</button>`:''}</div></div>
-  ${tAd.length||oyok?`<div class="okbanner tatilb">🏖 ${tAd.length?`<b>${esc(tAd.join(', '))}</b> ${tW.length<5?`(bu haftanın ${tW.length} günü)`:'haftası'}.`:'<b>Bu hafta okul yok</b> olarak işaretli.'} Okul saatleri kaldırıldı; günün bütün saatlerini planlayabilirsin.${tAd.length?' <button class="btn link" data-tab="ayarlar">Tatillerimi düzenle</button>':''}</div>`:''}
+  <div class="row" style="margin:0"><button class="btn" data-hgyeni>+ Görev ekle</button><button class="qbtn" data-yp="plan" aria-label="Yardım: Haftalık plan" title="Yardım">?</button></div></div>
+  ${tAd.length||oyok?`<div class="okbanner tatilb">🏖 ${tAd.length?`<b>${esc(tAd.join(', '))}</b> ${tW.length<5?`(bu haftanın ${tW.length} günü)`:'haftası'}.`:'<b>Bu hafta okul yok</b> olarak işaretli.'} Okul saatleri kaldırıldı.${tAd.length?' <button class="btn link" data-tab="ayarlar">Tatillerimi düzenle</button>':''}</div>`:''}
   ${S.plmsg?`<p class="okmsg">${esc(S.plmsg)}</p>`:''}
   ${S.gform?gorevForm():''}${rehber}
-  <div class="hgwrap"><section class="card hglist"><div class="hglh"><h3 style="margin:0">Görevlerim</h3><div class="seg">${[['acik','Yapılacaklar',ac.length],['bitti','Tamamlananlar',bt.length],['hepsi','Hepsi',S.gorev.length]].map(([k,l,n])=>`<button class="${fil===k?'on':''}" data-hgfil="${k}">${l} <small>${n}</small></button>`).join('')}</div></div>
-   ${liste.length?`<ul class="hgul">${liste.map(gorevSatir).join('')}</ul>`:`<p class="note">${fil==='bitti'?'Henüz tamamlanan görev yok.':'Henüz görev yok. “+ Yeni görev” ile ödevini, sınavını ya da kendi işini ekle.'}</p>`}
-   <p class="note" style="margin-bottom:0">${S.plsec?`<b>${esc(gBul(S.plsec)?.ad||'')}</b> seçili: takvimde boş bir saatteki “+” düğmesine dokun.`:'Bir görevi sürükleyip takvimde bir saate bırak ya da “Takvime yerleştir”e dokun. Takvimdeki çalışmaları da başka bir saate sürükleyebilirsin.'}</p></section>
-  <section class="card hgkal">${mob?`<div class="chips pkgun">${[0,1,2,3,4,5,6].map(g=>`<button class="chip ${+S.plg===g?'on':''}" data-plg="${g}">${PGUN[g]} ${trDate(gunT(g),{day:'numeric'})}</button>`).join('')}</div>`:''}
-   <div class="pkal" style="grid-template-columns:48px repeat(${gunler.length},minmax(0,1fr))"><div></div>${gunler.map(bas).join('')}
-   ${PSAAT.map(h=>`<div class="pks">${pd2(h)}:00</div>${gunler.map(g=>hucre(g,h)).join('')}`).join('')}</div>
-   <p class="note" style="margin-bottom:0">Gri saatler okul saatlerin (${esc(S.okulS.bas)}–${esc(S.okulS.bit)}, ders programına göre); tatil günlerinde gri yoktur. Yaptığın çalışmanın yuvarlağına dokunarak ✓ koy. Plan yalnızca bu cihazda saklanır.</p></section></div>`}
+  ${bekle.length&&!r.acik&&!S.gform?`<div class="plon"><span><b>${bekle.length} görevin</b> bu hafta henüz bir güne yerleşmedi.</span><button class="btn sm" data-plr="ac">Haftama dağıt</button></div>`:''}
+  <section class="card pdgor"><h3>Görevlerim</h3>
+   ${ac.length?`<ul class="hgul">${ac.map(gorevSatir).join('')}</ul>`:`<p class="note" style="margin:0">Henüz görev yok. Ödevini, sınavını ya da kendi işini “+ Görev ekle” ile ekle.</p>`}
+   ${bt.length?`<details class="pdbitti"><summary>${bt.length} görev tamamlandı</summary><ul class="hgul">${bt.map(gorevSatir).join('')}</ul></details>`:''}</section>
+  <h3 class="pdh">Haftam</h3>
+  <div class="pdwk">${[0,1,2,3,4,5,6].map(gunKart).join('')}</div>
+  ${S.pladd&&!mob?`<section class="card pdalt"><h3>${PGUNU[+S.pladd.g]}, ${trDate(gunT(+S.pladd.g),{day:'numeric',month:'long'})} gününe çalışma ekle</h3>${ekForm(+S.pladd.g)}</section>`:''}
+  ${okulLink?`<p style="margin:8px 0 0">${okulLink}</p>`:''}`}
 function sIstat(){
  const PE=S.entries.filter(e=>pfOk(ePer(e))),B=PE.flatMap(e=>e.bilgiler),gun=new Set(PE.map(e=>e.tarih)).size,saat=S.program.reduce((a,d)=>a+(d||[]).length,0),dersN=new Set(S.program.flat()).size;
  const ilk=PE.map(e=>e.tarih).sort()[0]||TODAY;let okul=0,dSaat=0;for(let t=ilk;t<=TODAY;t=addDays(t,1)){const g=(parse(t).getDay()+6)%7;if(g<5){okul++;dSaat+=(S.program[g]||[]).length}}
@@ -2819,6 +2850,7 @@ function ynav(pv,nx){const b=(x,c)=>x?`<button class="ynv ${c}" ${x[1]}>${c==='p
 function gorev({bar='',baslik='',alt='',yp='',govde='',geri='',ana='',ust=''}){return `${ust}<div class="gv">${bar}${baslik?`<header class="gvh"><div><h2>${baslik}</h2>${alt?`<p class="gvalt">${alt}</p>`:''}</div>${yp?`<button class="qbtn" data-yp="${yp}" aria-label="Yardım: ${String(baslik).replace(/<[^>]*>|"/g,'')}" title="Yardım">?</button>`:''}</header>`:''}<div class="gvb">${govde}</div>${geri||ana?`<div class="gvf"><div>${geri}</div><div>${ana}</div></div>`:''}</div>`}
 function tamamHtml(baslik,it,ek=''){return `<div class="gvtamam dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>${baslik}</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]||''}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul>${ek}</div>`}
 const YP={
+ plan:()=>['Haftalık plan nasıl kullanılır?','<ol><li><b>Görev ekle:</b> ödevini, sınavını ya da kendi işini adı, bitiş günü ve tahmini süresiyle yaz.</li><li><b>Bir güne koy:</b> görevin altındaki “Bir güne ekle”ye ya da günün altındaki “+ Ekle”ye dokun; saati ve süreyi seç. Bilgisayarda görevi bir güne sürükleyebilirsin.</li><li><b>Yaptıkça işaretle:</b> çalışmanın yuvarlağına dokunarak ✓ koy. Görev bitince görevin yuvarlağına dokun.</li></ol><p>Görevlerin bir güne yerleşmemişse üstte “Haftama dağıt” çıkar: rehber görevleri bitiş gününe kadar 30 dakikalık parçalara bölüp günlere yayar.</p><p class="note">Gri “Okul” satırı ders programından gelir. Plan yalnızca bu cihazda saklanır.</p>'],
  gun:()=>['Dersleri seçerken','<ul><li>Dersler haftalık programından gelir. Programı <b>Ayarlar › Bilgilerim</b>de değiştirebilirsin.</li><li>Her ders için birkaç cümle yeter.</li><li>Vaktin azsa önce en çok şey öğrendiğin derslerle başla; diğerlerine sonra dönebilirsin.</li><li>Geçmiş bir günü yazacaksan tarihin yanındaki <b>Değiştir</b>e dokun.</li><li><b>Bugünkü hedefim</b> isteğe bağlıdır: hangi durumda, ne yapacağını ve ne kadar iyi yaparsan başardığını yazarsın.</li></ul>'+odakLink()],
  yaz:()=>['Bir satıra ne yazarım?','<ul><li><b>Tek bir bilgi:</b> bir kavram, bir kural ya da birlikte hatırlanacak bir liste.</li><li>Derste <b>ne yaptığını</b> değil, <b>ne öğrendiğini</b> yaz.</li><li>Bir ders için 2–3 satır yeter.</li><li>Her satır bir <b>bilgi kartı</b> olur. Türünü kaydettikten sonra seçersin.</li></ul><div class="good">✓ Devre elemanları: pil, ampul, anahtar ve kablo.</div><div class="good">✓ Seri bağlı ampul sayısı arttıkça ampuller sönükleşir.</div><div class="bad">✗ Bugün deney yaptık.</div><p class="note" style="margin-top:12px">Aklına bir şey gelmiyorsa ders başlığının altındaki “Ders nasıl geçti?” bölümünü aç.</p>'+odakLink()],
  tur:()=>['Hangi tür?','<p>Kendine şunu sor: <b>Bu bilgiyle ne yapmam gerekiyor?</b></p>'+Object.keys(TURAD).map(id=>`<div class="yptur" style="--tc:${TURRENK[id]}"><b>${TURAD[id]} · “${TURTAKMA[id]}”</b><span>${TFB[id]||''}</span></div>`).join('')+'<p class="note">Emin değilsen “Emin değilim”i seç; ilk pekiştirmede yeniden sorulur. Türleri ayrıntılı öğrenmek için <b>Daha fazla › Türleri öğren</b>.</p>'],
@@ -2853,10 +2885,10 @@ document.addEventListener('toggle',ev=>{if(ev.target.matches&&ev.target.matches(
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.tac){if(d.open)S.topen[d.dataset.tac]=true;else delete S.topen[d.dataset.tac];save()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.yenienter!=null){e.preventDefault();document.querySelector(`[data-ekle="${e.target.dataset.yenienter}"]`)?.click();return}if(S.wiz==null)return;if(e.target.matches&&e.target.matches('input,textarea,select'))return;const n=WIZ.length+2;if(e.key==='ArrowRight'&&S.wiz<n-1){S.wiz++;render()}else if(e.key==='ArrowLeft'&&S.wiz>0){S.wiz--;render()}else if(e.key==='Escape'){S.wiz=null;S.tanit=1;render()}});
 document.addEventListener('dragstart',e=>{const x=e.target.closest&&e.target.closest('[data-pdrag]');if(!x)return;e.dataTransfer.setData('text/plain',x.dataset.pdrag);e.dataTransfer.effectAllowed='move'});
-document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-pdrop]');if(!z)return;e.preventDefault();document.querySelectorAll('.pkh.ust').forEach(q=>q!==z&&q.classList.remove('ust'));z.classList.add('ust')});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-pdrop]');if(!z)return;e.preventDefault();document.querySelectorAll('.pkh.ust,.pdg.ust').forEach(q=>q!==z&&q.classList.remove('ust'));z.classList.add('ust')});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-pdrop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('ust')});
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-pdrop]');if(!z)return;e.preventDefault();z.classList.remove('ust');const v=e.dataTransfer.getData('text/plain')||'',[g,h]=z.dataset.pdrop.split(':').map(Number),[k,id]=v.split(':'),t=gunT(g);
- if(k==='gorev'){const G=gBul(id);if(!G)return;const kl=(+G.sure||30)-gPlan(id);oEkle(id,t,h*60,Math.max(15,Math.min(60,kl>0?kl:30)))}else if(k==='oturum'){const o=oBul(id);if(!o)return;o.t=t;o.dak=h*60;o.oto=0}else return;S.plmsg='';S.plsec='';save();render()});
+ if(k==='gorev'){const G=gBul(id);if(!G)return;const kl=(+G.sure||30)-gPlan(id),son=S.oturum.filter(o=>o.t===t).reduce((m,o)=>Math.max(m,o.dak+o.dk),okulGunu(t)?Math.max(dakOf(S.okulS.bit)+60,960):600);oEkle(id,t,h<0?Math.min(1320,Math.ceil(son/30)*30):h*60,Math.max(15,Math.min(60,kl>0?kl:30)))}else if(k==='oturum'){const o=oBul(id);if(!o)return;o.t=t;if(h>=0)o.dak=h*60;o.oto=0}else return;S.plmsg='';S.plsec='';save();render()});
 addEventListener('resize',()=>{if(S.tab==='strateji'&&(S.stab||'plan')==='plan'){clearTimeout(window.__rz);window.__rz=setTimeout(render,150)}});
 document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
@@ -2945,6 +2977,8 @@ document.addEventListener('click',e=>{
  else if(ds.tatsil){S.tatil=S.tatil.filter(x=>x.id!==ds.tatsil)}
  else if('prolustur' in ds){plOlustur()}
  else if(ds.plg){S.plg=+ds.plg}
+ else if(ds.pladd!=null){if(ds.pladd===''){S.pladd=null}else{const g=+ds.pladd,t=gunT(g),O=S.oturum.filter(o=>o.t===t),bas0=okulGunu(t)?Math.max(dakOf(S.okulS.bit)+60,(+((S.plr||{}).bas||16))*60):600,son=O.reduce((m,o)=>Math.max(m,o.dak+o.dk),bas0),gid=ds.plgid||(S.gorev.find(x=>!x.ok&&!x.rutin&&gPlan(x.id)<(+x.sure||0))||S.gorev.find(x=>!x.ok)||{}).id||'',G=gBul(gid),kl=G?(+G.sure||30)-gPlan(gid):30;S.pladd={g,gid,saat:Math.min(1320,Math.ceil(son/30)*30),dk:Math.max(15,Math.min(60,kl>0?kl:30))};S.gform=null}}
+ else if('plekle' in ds){const f=S.pladd;if(f&&gBul(f.gid)){oEkle(f.gid,gunT(+f.g),+f.saat,+f.dk);S.plmsg=''}S.pladd=null}
  else if('hgyeni' in ds){S.gform={ad:'',acik:'',ders:'',bas:TODAY,bit:addDays(TODAY,2),sure:'60',tur:'ozel'};S.gmsg='';S.plr.acik=0;S.plmsg=''}
  else if(ds.hghazir){const H=HZ(ds.hghazir),f=S.gform;f.tur=H[0];f.ad=H[1];f.acik=H[2];f.sure=String(H[3]);if(H[0]==='sinav')f.bit=addDays(f.bas,5);if(H[0]==='yaz'||H[0]==='pek')f.bit=f.bas;S.gmsg=''}
  else if('hgkaydet' in ds){const f=S.gform;f.ad=(f.ad||'').trim();if(!f.ad)S.gmsg='Göreve bir ad ver.';else if(!f.bas||!f.bit)S.gmsg='Başlangıç ve bitiş tarihlerini seç.';else if(f.bit<f.bas)S.gmsg='Bitiş tarihi başlangıçtan önce olamaz.';else{const v={ad:f.ad,acik:(f.acik||'').trim(),ders:f.ders||'',bas:f.bas,bit:f.bit,sure:+f.sure,tur:f.tur||'ozel'};if(f.id)Object.assign(gBul(f.id),v);else S.gorev.push({id:yeniId('g'),ok:0,...v});S.plmsg=f.id?'✓ Görev güncellendi.':'✓ Görev eklendi. Şimdi takvime yerleştirebilirsin.';S.gform=null;S.gmsg='';S.gfil='acik'}}
@@ -3110,7 +3144,7 @@ document.addEventListener('input',e=>{
  save();liveTool();
 });
 document.addEventListener('change',e=>{
- {const t=e.target,d=t.dataset||{};if(d.hodk){const o=oBul(d.hodk);if(o){o.dk=+t.value;o.oto=0;save();render()}return}if('prrutin' in d){S.plr.rutin=t.checked?1:0;save();return}if('prtrutin' in d){S.plr.trutin=t.checked?1:0;save();return}if(d.tat){const [id,f]=d.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=t.value;if(f==='bas'&&T.bit<T.bas)T.bit=T.bas;save();render()}return}if(d.oks){S.okulS[d.oks]=t.value;save();render();return}if(d.hgf&&S.gform){S.gform[d.hgf]=t.value;save();if(t.type==='date')render();return}}
+ {const t=e.target,d=t.dataset||{};if(d.plf&&S.pladd){S.pladd[d.plf]=t.value;save();return}if(d.hodk){const o=oBul(d.hodk);if(o){o.dk=+t.value;o.oto=0;save();render()}return}if('prrutin' in d){S.plr.rutin=t.checked?1:0;save();return}if('prtrutin' in d){S.plr.trutin=t.checked?1:0;save();return}if(d.tat){const [id,f]=d.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=t.value;if(f==='bas'&&T.bit<T.bas)T.bit=T.bas;save();render()}return}if(d.oks){S.okulS[d.oks]=t.value;save();render();return}if(d.hgf&&S.gform){S.gform[d.hgf]=t.value;save();if(t.type==='date')render();return}}
  const x=e.target;
  if(x.dataset&&'gtarih' in x.dataset){if(x.value){S.gday=x.value;S.gdue=0}render();return}
  if(x.dataset&&x.dataset.gsel){const v=x.value,g=x.dataset.gsel;if(g==='per')S.pf=v;else if(g==='ders')S.cders=v;else{S.gdue=v==='1'?1:0;S.kaydedildi=null;S.gok=''}S.geski=0;render();return}
