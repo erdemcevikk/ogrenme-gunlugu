@@ -880,7 +880,9 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .klsy{font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
 .yhat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff6e5;border:1.5px solid #f0c36d;border-radius:14px;padding:12px 16px;margin:0 0 18px}.yhat p{margin:0;flex:1 1 260px}.yhat .row{margin:0}.yhi{font-size:22px;font-weight:700;color:#b26a00}
 .kopl{list-style:none;padding:0;margin:0}.kopl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.kopl li:first-child{border-top:0}
+.edoz p{margin:4px 0}.edoz .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--ink);border:1px solid var(--tc);font-weight:600}
 </style>
+<script>window.SURUM='v26';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1526,8 +1528,8 @@ function p2(){
  }
  const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']].filter((x,j)=>!(S.basit&&j===2));
- return gorev({bar,govde:tamamHtml('Bugünkü kaydın tamam',it,kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':''),
-  geri:'<button class="btn ghost" data-tab="bugun">Bugün</button>',ana:'<button class="btn" data-tab="gunluk">Günlüğüme git</button>'});
+ return gorev({bar,govde:tamamHtml(S.dkdon?'Kartın güncellendi':'Bugünkü kaydın tamam',S.dkdon?it.slice(1):it,kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':''),
+  geri:'<button class="btn ghost" data-tab="bugun">Bugün</button>',ana:`<button class="btn" data-tab="gunluk">${S.dkdon?'Günlüğüme dön':'Günlüğüme git'}</button>`});
 }
 
 function kIntro(){return `<div class="kintro"><h2>Kartlarım ekranında ne yapacaksın?</h2><p class="lead">Destendeki her kartı sırayla şu adımlardan geçireceksin. Bir kart bitince sıradakine geçersin.</p><ol class="kint">
@@ -1903,8 +1905,13 @@ function editView(){const e=editEntry(),k=editCard(),x=e.dersler.find(z=>z.ders=
    <label for="eb-ad">Kart adı</label><input type="text" id="eb-ad" data-eb="ad" value="${esc(k.ad||'')}" maxlength="60">
    <label for="eb-text">Öğrendiğim bilgi</label><textarea id="eb-text" data-eb="text" rows="3">${esc(k.text)}</textarea>
    <div class="two-col"><div><label for="ee-konu">Konu</label><input type="text" id="ee-konu" data-ee="konu" value="${esc(x.konu||'')}"></div><div><label for="ee-uni">Ünite no</label><input type="number" min="1" max="20" id="ee-uni" data-ee="unite" value="${esc(x.unite||'')}" style="max-width:140px"></div></div></div>
-  <div style="margin-top:16px">${k.bitti?`${kartBuyuk(k)}<div class="card" style="margin-top:12px"><h3>Cevapların</h3>${urunDetay(k)}<div class="row"><button class="btn ghost sm" data-geri="2">Cevaplarımı düzenle</button><button class="btn ghost sm" data-geri="1">Yöntemi değiştir</button><button class="btn ghost sm" data-geri="0">Türü değiştir</button></div></div>`:`${kartBuyuk(k)}${asamaView(k)}`}</div>
-  ${S.msg&&k.bitti?`<p class="badmsg" style="margin-top:12px">${esc(S.msg)}</p>`:''}
+  <div class="card" style="margin-top:16px"><h2>Türü, tekniği ve cevapların</h2>
+   <div class="edoz"><p><b>Tür:</b> ${k.tur?`<span class="tag" style="--tc:${TURRENK[k.tur]}">${TURAD[k.tur]}</span>`:k.emin?'Emin değilim (pekiştirmede yeniden sorulur)':'Henüz seçilmedi'}</p>
+   ${k.tur&&yontemFor(k.tur).length?`<p><b>Teknik:</b> ${k.tek&&T(k.tek)?esc(T(k.tek).k):'Henüz seçilmedi'}${k.tek&&!k.bitti?' · <i>yarım kaldı</i>':''}</p>`:''}</div>
+   ${k.tek&&k.urun&&Object.values(k.urun).some(v=>String(v||'').trim())?`<h3>Cevapların</h3>${urunDetay(k)}`:''}
+   <p class="note">Değiştirmek için ilgili adıma git. Yeni kayıttaki ekranların aynısı açılır; bitince günlüğüne dönersin.</p>
+   <div class="row"><button class="btn ghost" data-edgit="tur">Türünü değiştir</button>${k.tur&&yontemFor(k.tur).length?`<button class="btn ghost" data-edgit="yon">${k.tek?'Tekniğini değiştir':'Teknik seç'}</button>`:''}${k.tek&&T(k.tek)?`<button class="btn" data-edgit="cal">${k.bitti?'Cevaplarımı düzenle':'Kaldığım yerden devam et'}</button>`:''}</div></div>
+  ${S.msg?`<p class="badmsg" style="margin-top:12px">${esc(S.msg)}</p>`:''}
   <div class="row" style="margin-top:18px"><button class="btn sun" data-editend>Kaydet ve günlüğe dön</button><button class="btn ghost" data-editcancel>Değişikliklerden vazgeç</button><button class="btn ghost" data-editdel>${S.editSil?'Emin misin? Kartı sil':'Kartı sil'}</button></div></div>
  <p class="gvnote">${ypLink('duz','Düzenlerken bilmen gerekenler')}</p></div>`}
 function workText(w){const d=w.d||{};
@@ -2527,7 +2534,7 @@ const ATAB=[['uyg','Uygulama ayarları','Uygulama'],['bilgi','Bilgilerim','Bilgi
 function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0),bos=(S.profil.ad||S.profil.okul)?'':' · ad ve okul boş';
  const say=[['Öğrenci bilgilerin','sınıf, şube, dönem'+(S.profil.ad||S.profil.okul?', ad ve okul':'')+bos],['Haftalık ders programın',`${new Set(S.program.flat()).size} ders`],['Günlük kayıtların ve bilgi kartların',`${S.entries.length} kayıt · ${nK} kart`],['Öğrenme araçlarındaki çalışmaların',`${S.ar.works.length} çalışma`],['Pekiştirme sonuçların','her kartın içinde'],['Öz değerlendirmelerin',`${(S.degs||[]).length||0} değerlendirme`],['Haftalık planın ve görevlerin',`${S.gorev.length} görev`],['Görünüm ayarların','renk teması, yazı boyutu, yazı tipi, satır aralığı'+(S.basit?', basit mod':'')]];
  return `<div class="gz">
- <section class="card gzk"><div class="gzi">🔒</div><div><h2>Kişisel verilerin yalnızca bu cihazda</h2>
+ <section class="card gzk"><div class="gzi">🔒</div><div><h2>Kişisel verilerin yalnızca bu cihazda</h2>${window.SURUM?`<p class="note">Uygulama sürümü: <b>${esc(window.SURUM)}</b></p>`:''}
   <p>Bu uygulamanın kendi sunucusu ya da veri tabanı yok. Yazdığın her şey, şu an kullandığın tarayıcının belleğinde durur. Kayıtların internete yüklenmez; öğretmenin, okulun ya da başka biri onları göremez.</p>
   <ul class="gzl"><li><b>Kaybolabilir:</b> Tarayıcı verisini silersen ya da başka bir bilgisayara geçersen kayıtların görünmez. Bu yüzden ara sıra <button class="btn link" data-tab="ayarlar" data-ygit>yedek indir</button>.</li>
   <li><b>Dosyalar senin elinde:</b> Yedek ve raporlar yalnızca sen “indir” dediğinde, dosya olarak senin cihazına iner. Kime vereceğine sen karar verirsin.</li>
@@ -3011,7 +3018,7 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if('more' in ds){S.more=!S.more;renderTabs();return}if(S.more){S.more=0;renderTabs()}
- if(ds.tab){if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
+ if(ds.tab){if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if(ds.kopya){kopyaAc(ds.kopya);return}
  else if('yhat' in ds){S.yhat=TODAY}
  else if('yedek' in ds){(async()=>{try{await DL.save({filename:`ogrenme-gunlugu-yedek-${TODAY}.json`,data:yedekJson()});S.sonYedek=TODAY;S.ymsg='✓ Yedek indirildi. Dosyayı güvenli bir yere kaydet.'}catch(e){S.ymsg=e?.code==='declined'?'İndirme iptal edildi.':'Yedek şu an indirilemedi.'}render()})();return}
@@ -3047,7 +3054,13 @@ document.addEventListener('click',e=>{
  else if('trdue' in ds){if('tumu' in ds)S.cders='';const L=[];S.entries.filter(e=>pfOk(ePer(e))).forEach(e=>e.bilgiler.forEach((b,i)=>{if((!S.cders||b.ders===S.cders)&&cardDue(e,b))L.push([e.id,i,PK(e,b).next])}));L.sort((a,b)=>a[2].localeCompare(b[2]));if(L.length){S.rev={ders:'Pekiştirme',konu:'',list:L.slice(0,5).map(x=>[x[0],x[1]]),i:0,all:1};S.tab='gunluk';top()}}
  else if(ds.trone){const [eid,bi]=ds.trone.split('|'),e=S.entries.find(z=>z.id===eid);if(e){const b=e.bilgiler[+bi];S.tab='gunluk';S.rev={ders:b.ders,konu:b.ad||adOner(b.text),list:[[eid,+bi]],i:0,all:1};S.kaydedildi=null;top()}}
  else if(ds.edit){const [eid,bi]=ds.edit.split('|'),e=S.entries.find(z=>z.id===eid);if(e){S.edit={eid,bi:+bi};S.editBak=JSON.stringify(e);{const b=e.bilgiler[+bi];if(b&&b.bitti==null)b.bitti=!!b.tek}S.editSil=0;S.tab='gunluk';S.rev=null;S.kaydedildi=null;S.gok='';top()}}
- else if('editend' in ds){const k=editCard();if(k&&!k.bitti){S.msg='Bu kartın yöntemi yarım kaldı. Önce “Kartı tamamla” de ya da “Değişikliklerden vazgeç”.'}else{const e=editEntry();if(k&&!k.ad?.trim())k.ad=adOner(k.text);S.edit=null;S.editBak=null;S.gok='✓ Kaydın güncellendi.';if(e){S.gday=e.tarih;S.cal=e.tarih.slice(0,7)}top()}}
+ else if(ds.edgit){const e=editEntry(),k=editCard();if(e&&k){const bi=S.edit.bi,key=e.id+'|'+bi;if(!k.ad?.trim())k.ad=adOner(k.text);S.edit=null;S.editBak=null;S.msg='';S.tab='yeni';S.part=2;S.tgun=e.id;S.tses=[key];S.kayitok=null;S.rev=null;S.dkdon=1;
+  const L=dkList(),ix=L.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi);
+  if(ds.edgit==='tur'){S.tfaz='kart';S.tdk=Math.max(0,ix)}
+  else if(ds.edgit==='yon'){S.tfaz='yontem';S.yzor=null;const A=dkAday(L);S.ykart=Math.max(0,A.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi));S.ydk=0}
+  else{k.bitti=false;S.tfaz='calis';S.dkc={eid:e.id,bi};S.dkyap='';S.dkyarim=''}
+  top()}}
+ else if('editend' in ds){const k=editCard();{const e=editEntry();if(k&&!k.ad?.trim())k.ad=adOner(k.text);S.edit=null;S.editBak=null;S.gok='✓ Kaydın güncellendi.';if(e){S.gday=e.tarih;S.cal=e.tarih.slice(0,7)}top()}}
  else if('editcancel' in ds){const e=editEntry();if(e&&S.editBak){const i=S.entries.indexOf(e);S.entries[i]=JSON.parse(S.editBak)}S.edit=null;S.editBak=null;S.gok='Değişiklikler geri alındı.';top()}
  else if('editdel' in ds){if(!S.editSil){S.editSil=1}else{const e=editEntry();if(e){e.bilgiler.splice(S.edit.bi,1);if(!e.bilgiler.length)S.entries.splice(S.entries.indexOf(e),1)}S.edit=null;S.editBak=null;S.editSil=0;S.gok='Kart silindi.';top()}}
  else if(ds.trgo){const [dr,kn]=ds.trgo.split('|');S.tab='gunluk';S.gtab='tekrar';S.trv=dr;const kk=konular(dr).find(z=>z.konu===kn);S.rev=kk?{ders:dr,konu:kk.konu,list:kk.list,i:0,show:false,zor:{}}:null;S.kaydedildi=null;top()}
@@ -3132,8 +3145,8 @@ document.addEventListener('click',e=>{
  else if(ds.trk){const k=konular(S.trv).find(z=>z.konu===ds.trk);if(k)S.rev={ders:S.trv,konu:k.konu,list:k.list,i:0,show:false,zor:{}};top()}
  else if('rvback' in ds){S.rev=null}
  else if(S.tab==='araclar'&&araClick(ds)){}
- else if(ds.part!=null){let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null;S.tdk=0;S.tfaz='kart'}S.part=n;S.kayitok=null;top()}
- else if(ds.tgit!=null){S.tab='yeni';S.part=2;S.tgun=ds.tgit||null;S.tses=[];S.tdk=0;S.tfaz='kart';S.kayitok=null;S.edit=null;S.rev=null;top()}
+ else if(ds.part!=null){let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null;S.tdk=0;S.tfaz='kart';S.dkdon=0}S.part=n;S.kayitok=null;top()}
+ else if(ds.tgit!=null){S.dkdon=0;S.tab='yeni';S.part=2;S.tgun=ds.tgit||null;S.tses=[];S.tdk=0;S.tfaz='kart';S.kayitok=null;S.edit=null;S.rev=null;top()}
  else if(ds.ders){const i=d.dersler.findIndex(z=>z.ders===ds.ders);if(i>=0)d.dersler.splice(i,1);else d.dersler.push({ders:ds.ders,konu:'',kazanim:'',metin:'',kartlar:[]})}
  else if(ds.secal!=null){const [i,j]=ds.secal.split(':').map(Number),t=$(`#m${i}-${j}`),z=d.dersler[i];if(!t)return;akisOf(z)[j].ogr=t.value;z.metin=akisMetin(z);const v=t.value.slice(t.selectionStart,t.selectionEnd).trim().replace(/\s+/g,' ');S.secq=null;if(!v){S.secmsg=i+':Önce yazdığın metinden kart yapmak istediğin bölümü seç: fareyle sürükle ya da parmağınla basılı tut.';render();return}kartYap(i,v)}
  else if(ds.secq!=null){const q=S.secq;S.secq=null;if(q&&ds.secq==='1')kartYap(q.i,q.v,1);else S.secmsg=''}
@@ -3290,6 +3303,16 @@ render();
 (function(){
  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
  navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // Yeni sürüm denetimi: uygulama her açıldığında ya da öne geldiğinde
+ let uyarildi=false;
+ const denetle=()=>{if(uyarildi||!navigator.onLine)return;fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+  const m=t.match(/ogrenme-gunlugu-(v\d+)/);if(!m||m[1]===window.SURUM)return;uyarildi=true;
+  const b=document.createElement('div');b.setAttribute('role','status');
+  b.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#eef2ff;border:2px solid #3552c9;color:#1b1f2a;border-radius:14px;padding:12px 14px;font:15px/1.5 Lexend,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+  b.innerHTML='<span><b>Uygulamanın yeni sürümü var.</b> Kayıtların yerinde kalır.</span><button style="font:inherit;font-weight:600;background:#3552c9;color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer">Şimdi güncelle</button>';
+  b.querySelector('button').onclick=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}).then(()=>location.reload());
+  document.body.appendChild(b)}).catch(()=>{})};
+ denetle();document.addEventListener('visibilitychange',()=>{if(!document.hidden)denetle()});
  if(!navigator.onLine)return;
  fetch('durum.json',{cache:'no-store'}).then(r=>{
   if(r.status===404)return {durum:'kapali'};return r.ok?r.json():null}).catch(()=>null).then(d=>{
