@@ -706,6 +706,29 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .dkch.dkdg span{color:#47507a}
 .dkch.dkdg[aria-expanded=true]{border-style:solid;background:#fff}
 @media (max-width:640px){.dkbilgi .dktx{font-size:20px}}
+.ynum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-right:8px;vertical-align:1px}
+.yzor{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.yzb{font:inherit;font-size:15px;text-align:left;cursor:pointer;border:2px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;padding:9px 13px;flex:1 1 220px;min-height:44px}
+.yzb.em{flex:0 1 auto;border-style:dashed;color:var(--mute)}
+.yzb.on{border-color:var(--blue);background:#eef2ff;color:var(--ink);font-weight:600}
+.ylist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.yit{border:2px solid var(--line);border-radius:14px;background:var(--sf);transition:border-color .2s,background .2s}
+.yit.on{border-color:var(--ok);background:#effaf5}
+.ysel{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:12px 14px;cursor:pointer}
+.ysel:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:12px}
+.yrad{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #9aa3b5;margin-top:2px;background:#fff}
+.yit.on .yrad{border-color:var(--ok);box-shadow:inset 0 0 0 4px #fff;background:var(--ok)}
+.ymb{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ymb b{font-size:17px;color:var(--ink)}
+.yit.on .ymb b{color:var(--ok)}
+.ytag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--ok);color:#fff}
+.ytag.uy{background:var(--blue)}
+.ymr{font-size:15px;line-height:1.45}
+.ymr i{font-style:normal;font-weight:600;color:var(--mute)}
+.ymb small{color:var(--mute);font-size:13px}
+.yad{margin:0 14px 12px 46px;font-size:15px}
+.yad summary{cursor:pointer;color:var(--blue);font-weight:600}
+.yad ol{margin:6px 0 0;padding-left:20px;line-height:1.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1271,7 +1294,37 @@ function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.or
 function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
 function dkAday(L){const P={kavram:0,kural:1,sozel:9};return L.filter(([,b])=>b.tur&&yontemFor(b.tur).length).sort((x,y)=>(P[x[1].tur]??5)-(P[y[1].tur]??5))}
 function urunDolu(u){return Object.values(u||{}).some(v=>typeof v==='string'?v.replace(/^Neden\s*$/,'').trim().length>0:v&&typeof v==='object'?JSON.stringify(v).replace(/"[a-z0-9]+":/gi,'').replace(/[^\p{L}]/gu,'').length>0:false)}
-function dkGit(d){const n=dkList().length,i=(S.tdk||0)+d;if(d>0&&i>=n){S.tfaz='yontem';S.ydk=0;S.ykart=0;S.tanim='in-r';return}if(i<0)return;S.tdk=i;S.tanim=d>0?'in-r':'in-l'}
+const YZSOR={
+ sozel:['Bu bilgiyi nasıl hatırlaman gerekiyor?',['Tek bir bilgi; ezberlemek yerine anlamak istiyorum','Bir listeyi belli bir sırayla hatırlamalıyım','Birkaç şeyi birlikte hatırlamalıyım, sıra önemsiz']],
+ kavram:['Bu kavramda seni en çok ne zorluyor?',['Ne olduğunu kendi cümlemle söyleyemiyorum','Başka kavramlarla nasıl bağlandığını bilmiyorum','Benzer bir kavramla karıştırıyorum']],
+ kural:['Bu kuralda seni en çok ne zorluyor?',['Kuralı kendi cümlemle söyleyemiyorum','Bir işin adımlarını sırayla hatırlayamıyorum','Yeni bir durumda kullanabilir miyim, emin değilim']],
+ sorun:['Bu sorunda nerede takılıyorsun?',['Sorunun ne istediğini tam anlamadım','Sorun çok büyük ya da karışık görünüyor','Sonucu biliyorum, oraya nasıl varılacağını bulamıyorum']],
+ tutum:['Bu konuda ne yapmak istiyorsun?',['Bildiğimle yaptığımı karşılaştırmak istiyorum','Bugünkü derste nasıl hissettiğimi düşünmek istiyorum','Bu davranış bana zor geliyor']],
+ devinsel:['Bu beceride neredesin?',['Adımları henüz bilmiyorum','Adımları biliyorum, kafamda tekrar etmek istiyorum','İyi yapan birini izleyebilirim']],
+ elestirel:['Bu iddia ya da kararla ne yapmak istiyorsun?',['Doğru mu, kanıtı var mı bakmak istiyorum','Karar vermeden önce iyi ve kötü yanlarına bakmak istiyorum','Uygulanırsa ne olacağını düşünmek istiyorum']]};
+const YNE={
+ acimlayici:['Tek bir bilgiyi ezberlemek yerine anlamak istiyorsan.','Bilginin nedenini anlatan kendi cümlen.',3],
+ akrostis:['Bir listeyi belli bir sırayla hatırlaman gerekiyorsa.','Baş harflerden kurulmuş akılda kalıcı bir cümle.',4],
+ akronim:['Birkaç şeyi, sırası önemsiz, birlikte hatırlaman gerekiyorsa.','Hepsini hatırlatan kısa bir kelime.',3],
+ ktablo:['Kavramın ne olduğunu kendi cümlenle söyleyemiyorsan.','Tanım, örnek ve örnek olmayan bir şeyden oluşan kart.',4],
+ harita:['Kavramın başka kavramlarla bağını görmek istiyorsan.','Kavramını ve bağlantılarını gösteren küçük bir harita.',5],
+ artieksi:['Benzer iki kavramı birbirine karıştırıyorsan.','Hangi kavramın hangi özelliği taşıdığını gösteren tablo.',4],
+ kcumle:['Kuralı kendi cümlenle söyleyemiyorsan.','“Eğer … o zaman …” biçiminde yazılmış kural.',4],
+ adimlar:['Bir işin adımlarını sırasıyla hatırlaman gerekiyorsa.','Sıralı adımlardan oluşan bir kart.',4],
+ tahmin:['Kuralı yeni bir durumda kullanıp kullanamayacağını denemek istiyorsan.','Bir değişikliğe dair tahminin ve nedeni.',3],
+ skart:['Sorunun ne istediğini tam anlamadıysan.','Bilinenler, istenen ve bir çözüm planı.',5],
+ kucult:['Sorun çok büyük ya da karışık görünüyorsa.','Küçük örneklerden bulduğun bir örüntü.',5],
+ sondan:['Sonucu biliyor ama oraya nasıl varılacağını bulamıyorsan.','Sonuçtan başa doğru yazılmış adımlar.',4],
+ tkart:['Bildiğinle yaptığını karşılaştırmak istiyorsan.','Bu konudaki bilgin, duygun ve küçük bir adımın.',4],
+ arcs:['Bugünkü derste nasıl hissettiğini düşünmek istiyorsan.','Dört kısa puan ve iki cümle.',2],
+ ikitaraf:['Bu davranış sana zor geliyorsa.','Davranışın iki tarafını gösteren kısa bir liste.',3],
+ bkart:['Becerinin adımlarını henüz bilmiyorsan.','Hedefin, adımların ve dikkat edeceğin nokta.',4],
+ zprova:['Adımları biliyor, kafanda tekrar etmek istiyorsan.','Hareketi içinden canlandırdığın kısa bir not.',2],
+ izle:['İyi yapan birini izleyebileceksen.','Onunla kendini karşılaştıran kısa bir not.',3],
+ ekart:['Bir iddianın doğru olup olmadığına bakmak istiyorsan.','İddia, kanıtı ve senin kararın.',4],
+ aei:['Karar vermeden önce her yanına bakmak istiyorsan.','Artılar, eksiler ve ilginç noktalar listesi.',3],
+ sonuclar:['Bir karar uygulanınca ne olacağını düşünmek istiyorsan.','Kısa ve uzun vadeli sonuçlar listesi.',3]};
+function dkGit(d){const n=dkList().length,i=(S.tdk||0)+d;if(d>0&&i>=n){S.tfaz='yontem';S.ydk=0;S.ykart=0;S.yzor=null;S.tanim='in-r';return}if(i<0)return;S.tdk=i;S.tanim=d>0?'in-r':'in-l'}
 function p2(){
  const L=dkList(),ko=S.kayitok,n=L.length;
  if(!n)return gorev({bar:gvBar(yazAd(),yazAd().length-1,100),govde:tamamHtml('Türü bekleyen kartın yok',[['Bütün kartlarının türü seçilmiş.','✓',''],['Yeni bir şey öğrendiğinde önce yaz ve kaydet; türlerini burada seçersin.','…','wait']]),geri:'<button class="btn ghost" data-tab="gunluk">Öğrenme günlüğüm</button>',ana:'<button class="btn" data-part="0">Yeni bir şey yaz</button>'});
@@ -1299,11 +1352,16 @@ function p2(){
  }
  if(faz==='yontem'){
   const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
-  const govde=`<p class="dkk">“${esc(kisa(b.text))}” · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>${A.length>1?` · <button class="btn link" data-ykart>Başka bir kart</button>`:''}</p>
-  <div class="dkswipe" data-swipe="yon"><div class="dkcard dky ${anim}">${t.all?'<span class="dkoner">ÖNERİLEN</span>':''}<h3>${t.k}</h3><small>Kitaptaki adı: ${t.ad}</small>${t.a?`<ol>${t.a.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></div>
-  <div class="dknav"><button class="dkok" data-yd="-1" aria-label="Önceki yöntem" ${m===0?'disabled':''}>‹</button><span class="dkdots" aria-label="Yöntem ${m+1} / ${Y.length}">${Y.map((_,j)=>`<i class="${j===m?'on':''}"></i>`).join('')}</span><button class="dkok" data-yd="1" aria-label="Sonraki yöntem" ${m===Y.length-1?'disabled':''}>›</button></div>`;
-  return gorev({bar,baslik:'İstersen bir kartla çalış',alt:'İsteğe bağlı, 3–5 dakika. Önerilen yöntem önde.',yp:'yontem',govde,
-   geri:'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış</button>`});
+  const SQ=YZSOR[b.tur],zr=S.yzor,ne=x=>YNE[x.id]||['','',''];
+  const govde=`<p class="dkk">Kart: “${esc(kisa(b.text))}” · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>${A.length>1?` · <button class="btn link" data-ykart>Başka bir kart</button>`:''}</p>
+  ${SQ?`<p class="dkq2"><span class="ynum">1</span>${SQ[0]}</p>
+  <div class="yzor">${SQ[1].slice(0,Y.length).map((o,j)=>`<button class="yzb ${zr===j?'on':''}" data-yzor="${j}" aria-pressed="${zr===j}">${o}</button>`).join('')}<button class="yzb em ${zr===-1?'on':''}" data-yzor="-1" aria-pressed="${zr===-1}">Bilmiyorum, önerileni seç</button></div>`:''}
+  <p class="dkq2"><span class="ynum">${SQ?2:1}</span>Yöntemini seç</p>
+  <div class="ylist" role="radiogroup" aria-label="Yöntemler">${Y.map((x,j)=>{const [z,u,d]=ne(x);return `<div class="yit ${j===m?'on':''}"><button class="ysel" data-ysec="${j}" role="radio" aria-checked="${j===m}"><span class="yrad" aria-hidden="true"></span><span class="ymb"><b>${x.k}</b>${j===0?'<span class="ytag">Önerilen</span>':''}${zr===j?'<span class="ytag uy">Zorluğuna uygun</span>':''}
+   ${z?`<span class="ymr"><i>Ne zaman seç?</i> ${z}</span><span class="ymr"><i>Sonunda elinde:</i> ${u}</span>`:''}<small>${d?`Yaklaşık ${d} dakika · `:''}Kitaptaki adı: ${x.ad}</small></span></button>
+   ${x.a?`<details class="yad"><summary>Adımları gör</summary><ol>${x.a.slice(0,4).map(a=>`<li>${a}</li>`).join('')}</ol></details>`:''}</div>`}).join('')}</div>`;
+  return gorev({bar,baslik:'İstersen bir kartla çalış',alt:'İsteğe bağlı, 3–5 dakika. Soruyu yanıtla, sana uygun yöntem işaretlenir.',yp:'yontem',govde,
+   geri:'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Seçtiğimle çalış ›</button>`});
  }
  if(faz==='calis'){const k=dkcCard();
   const govde=`<p class="dkk">“${esc(kisa(k.text))}” · <b style="color:${TURRENK[k.tur]}">${TURAD[k.tur]}</b> · ${esc(T(k.tek)?.k||'')}</p>
@@ -2691,7 +2749,7 @@ const YP={
  gun:()=>['Dersleri seçerken','<ul><li>Dersler haftalık programından gelir. Programı <b>Ayarlar › Bilgilerim</b>de değiştirebilirsin.</li><li>Her ders için birkaç cümle yeter.</li><li>Vaktin azsa önce en çok şey öğrendiğin derslerle başla; diğerlerine sonra dönebilirsin.</li><li>Geçmiş bir günü yazacaksan tarihin yanındaki <b>Değiştir</b>e dokun.</li><li><b>Bugünkü hedefim</b> isteğe bağlıdır: hangi durumda, ne yapacağını ve ne kadar iyi yaparsan başardığını yazarsın.</li></ul>'+odakLink()],
  yaz:()=>['Bir satıra ne yazarım?','<ul><li><b>Tek bir bilgi:</b> bir kavram, bir kural ya da birlikte hatırlanacak bir liste.</li><li>Derste <b>ne yaptığını</b> değil, <b>ne öğrendiğini</b> yaz.</li><li>Bir ders için 2–3 satır yeter.</li><li>Her satır bir <b>bilgi kartı</b> olur. Türünü kaydettikten sonra seçersin.</li></ul><div class="good">✓ Devre elemanları: pil, ampul, anahtar ve kablo.</div><div class="good">✓ Seri bağlı ampul sayısı arttıkça ampuller sönükleşir.</div><div class="bad">✗ Bugün deney yaptık.</div><p class="note" style="margin-top:12px">Aklına bir şey gelmiyorsa ders başlığının altındaki “Ders nasıl geçti?” bölümünü aç.</p>'+odakLink()],
  tur:()=>['Hangi tür?','<p>Kendine şunu sor: <b>Bu bilgiyle ne yapmam gerekiyor?</b></p>'+Object.keys(TURAD).map(id=>`<div class="yptur" style="--tc:${TURRENK[id]}"><b>${TURAD[id]} · “${TURTAKMA[id]}”</b><span>${TFB[id]||''}</span></div>`).join('')+'<p class="note">Emin değilsen “Emin değilim”i seç; ilk pekiştirmede yeniden sorulur. Türleri ayrıntılı öğrenmek için <b>Daha fazla › Türleri öğren</b>.</p>'],
- yontem:()=>['Yöntem nedir?','<p>Yöntem, bilgiyi kalıcı yapmak için onunla yaptığın kısa bir çalışmadır: tablo doldurmak, kendi örneğini bulmak, bir kuralı uygulamak gibi.</p><ul><li><b>Önerilen</b> yöntem, kartın türüne en uygun olandır. Diğerlerini görmek için kaydır ya da oklara dokun.</li><li>Bu adım isteğe bağlı. <b>Şimdi değil</b> dersen kartın yine günlüğünde durur; sonra kartı açıp çalışabilirsin.</li><li>Bir kartla çalışman yaklaşık 3–5 dakika sürer.</li></ul>'],
+ yontem:()=>['Yöntem nedir?','<p>Yöntem, bilgiyi kalıcı yapmak için onunla yaptığın kısa bir çalışmadır: tablo doldurmak, kendi örneğini bulmak, bir kuralı uygulamak gibi.</p><ul><li>Önce <b>soruyu</b> yanıtla: seni neyin zorladığını seçince ona uygun yöntem işaretlenir.</li><li>Her yöntemde <b>ne zaman seçileceği</b>, sonunda elinde ne olacağı ve yaklaşık süresi yazıyor. Adımlarını görmek için “Adımları gör”e dokun.</li><li>Emin değilsen <b>Önerilen</b> yöntemle başla; türüne en uygun olandır.</li><li>Bu adım isteğe bağlı. <b>Şimdi değil</b> dersen kartın yine günlüğünde durur; sonra kartı açıp çalışabilirsin.</li><li>Bir kartla çalışman yaklaşık 3–5 dakika sürer.</li></ul>'],
  calis:()=>['Kartla çalışırken','<ul><li>Alanları <b>kendi cümlelerinle</b> doldur.</li><li>Takılırsan alttaki düğmeler hatırlatma, açıklama, örnek ve örnek soru verir.</li><li><b>Kartı tamamla</b> dersen çalışman kaydedilir; boş alan kalırsa sana söyler.</li><li>Yarıda bırakırsan yazdıkların kaybolmaz; günlükte kartı açıp devam edersin.</li></ul>'],
  pek:()=>['Pekiştirme nasıl işler?','<ol><li><b>Gözden geçir:</b> o gün yazdıklarından istediğine bak.</li><li><b>Pekiştir:</b> kendi yazdıklarından hazırlanan kısa bir etkinlik yap.</li><li><b>Değerlendir:</b> ne kadar oturduğunu söyle. Oturdukça kart daha seyrek gelir.</li></ol><p class="note">Kartın üstündeki çubuk ne kadar oturduğunu gösterir: beş basamak dolunca kart iki ayda bir gelir. Zorlanıyorsan sorun sende değil, yöntemde olabilir; kartı günlükte açıp başka bir yöntemle çalışabilirsin.</p>'],
  deg:()=>['Öz değerlendirme','<ul><li>Puan yok; yalnızca sen görürsün.</li><li>Kendini genel olarak, bir haftayı, bir dersi, bir sınavı ya da bir projeyi değerlendirebilirsin.</li><li>Soruların hepsini yanıtlamak zorunda değilsin; en az birini yanıtla.</li><li>Kaydettiklerin bu sayfanın altındaki “Değerlendirmelerim” listesinde durur.</li></ul><p class="book">Sorular kitabın Eleştirel düşünme bölümündeki akıl yürütme öğelerinden (amaç, kanıt, sayıltı, bakış açısı, sonuç) ve düşünme ölçütlerinden uyarlandı (s. 216, 225–227).</p>'],
@@ -2854,7 +2912,9 @@ document.addEventListener('click',e=>{
  else if(ds.ksil){const [i,j]=ds.ksil.split(':').map(Number);d.dersler[i].kartlar.splice(j,1);S.secmsg=''}
  else if(ds.dk!=null){dkGit(+ds.dk)}
  else if(ds.yd!=null){S.ydk=(S.ydk||0)+ +ds.yd;S.tanim=+ds.yd>0?'in-r':'in-l'}
- else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.tanim='in-r'}
+ else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.yzor=null}
+ else if(ds.yzor!=null){S.yzor=+ds.yzor;S.ydk=Math.max(0,+ds.yzor)}
+ else if(ds.ysec!=null){S.ydk=+ds.ysec}
  else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
  else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
@@ -2940,9 +3000,9 @@ document.addEventListener('click',e=>{
  render();
 });
 document.addEventListener('pointerdown',e=>{const w=e.target.closest('.dkswipe');swX=w?[e.clientX,e.clientY,w.dataset.swipe]:null});
-document.addEventListener('pointerup',e=>{if(!swX)return;const [x0,y0,w]=swX;swX=null;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const d=dx<0?1:-1;swEat=true;setTimeout(()=>swEat=false,60);clearTimeout(dkT);if(w==='kart')dkGit(d);else{S.ydk=(S.ydk||0)+d;S.tanim=d>0?'in-r':'in-l'}render()});
+document.addEventListener('pointerup',e=>{if(!swX)return;const [x0,y0,w]=swX;swX=null;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const d=dx<0?1:-1;swEat=true;setTimeout(()=>swEat=false,60);clearTimeout(dkT);if(w==='kart')dkGit(d);else return;render()});
 document.addEventListener('click',e=>{if(swEat){swEat=false;e.stopPropagation();e.preventDefault()}},true);
-document.addEventListener('keydown',e=>{if(S.tab!=='yeni'||S.part!==2||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:-1,f=S.tfaz||'kart';if(f==='kart'){clearTimeout(dkT);dkGit(d)}else if(f==='yontem'){S.ydk=(S.ydk||0)+d;S.tanim=d>0?'in-r':'in-l'}else return;e.preventDefault();render()});
+document.addEventListener('keydown',e=>{if(S.tab!=='yeni'||S.part!==2||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:-1,f=S.tfaz||'kart';if(f==='kart'){clearTimeout(dkT);dkGit(d)}else return;e.preventDefault();render()});
 document.addEventListener('input',e=>{
  if(e.target.dataset&&e.target.dataset.hgf&&S.gform){S.gform[e.target.dataset.hgf]=e.target.value;save();return}
  if(e.target.dataset&&e.target.dataset.tat&&e.target.type==='text'){const [id,f]=e.target.dataset.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=e.target.value;save()}return}
