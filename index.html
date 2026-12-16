@@ -627,6 +627,7 @@ details.derin>summary{cursor:pointer;font-weight:600;color:var(--blue)}details.d
 .dkdone li i{flex:none;width:28px;height:28px;border-radius:14px;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--ok)}.dkdone li i.wait{background:#8f4700}
 .dkdone .row{justify-content:center}
 @media (prefers-reduced-motion:reduce){.in-r,.in-l,.dkfb,.dkbig,.dkdone li{animation:none}.out-l{transition:none}}
+.dkcal{user-select:text;gap:10px}.dkcal .stage{background:none;border:0;padding:0;margin:0;box-shadow:none}.dkcal .stage>.row{flex-direction:column-reverse;align-items:stretch}.dkcal .stage>.row .btn{width:100%}@media (max-width:640px){.dkcal{padding:16px 14px}}.dkcal .ks{display:none}.dkcal .stage h2{margin-top:0;font-size:20px;color:var(--ok)}.dkcal .stage>.row{margin-top:14px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -1055,7 +1056,8 @@ const D=()=>S.draft;
 const deste=()=>D().dersler.flatMap(d=>d.kartlar.filter(k=>k.sec).map(k=>Object.assign(k,{ders:d.ders})));
 const editEntry=()=>S.edit?S.entries.find(z=>z.id===S.edit.eid):null;
 const editCard=()=>{const e=editEntry();return e?e.bilgiler[S.edit.bi]:null};
-const K=()=>(S.tab==='gunluk'&&S.edit&&editCard())||deste().find(k=>k.id===S.cur)||deste().find(k=>!k.bitti)||deste()[0];
+const dkCalis=()=>(S.tab==='yeni'&&S.part===2&&S.tfaz==='calis'),dkcCard=()=>{const c=S.dkc,e=c&&S.entries.find(z=>z.id===c.eid);return e?e.bilgiler[c.bi]:null};
+const K=()=>(dkCalis()&&dkcCard())||(S.tab==='gunluk'&&S.edit&&editCard())||deste().find(k=>k.id===S.cur)||deste().find(k=>!k.bitti)||deste()[0];
 const asama=k=>k.bitti?3:!k.tur?0:!k.tek?1:2;
 const durum=k=>['Türü belirlenecek','Yöntem seçilecek','Uygulanacak','Hazır ✓'][asama(k)];
 const PARTS=[['Dersler','Bugün hangi dersler?'],['Yaz ve kaydet','3–5 dakika'],['Türünü seç','İstersen sonra']];
@@ -1190,7 +1192,7 @@ function p2(){
  let faz=S.tfaz||'kart';const sec=L.filter(([,b])=>!bekler(b)).length,anim=S.tanim||'';S.tanim='';
  if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
  const seg=(ad,f,on)=>`<div class="dkseg ${on?'on':''}"><i><b style="width:${f}%"></b></i><span>${ad}</span></div>`;
- const bar=`<div class="dkbar" aria-label="Adımlar">${seg('Türünü seç',faz==='kart'?Math.max(6,Math.round(sec/n*100)):100,faz==='kart')}${seg('Yöntem',faz==='kart'?0:faz==='yontem'?45:100,faz==='yontem')}${seg('Bitti',faz==='bitti'?100:0,faz==='bitti')}</div>`;
+ const bar=`<div class="dkbar" aria-label="Adımlar">${seg('Türünü seç',faz==='kart'?Math.max(6,Math.round(sec/n*100)):100,faz==='kart')}${seg(faz==='calis'?'Çalış':'Yöntem',faz==='kart'?0:faz==='yontem'?45:faz==='calis'?75:100,faz==='yontem'||faz==='calis')}${seg('Bitti',faz==='bitti'?100:0,faz==='bitti')}</div>`;
  const ban=ko&&faz==='kart'?`<div class="okbanner dkban">✓ <b>${ko.n} kart günlüğüne kaydedildi.</b> Şimdi türlerini seç (1–2 dakika) ya da <button class="btn link" data-tab="bugun">sonra yap</button>.</div>`:'';
  let body='';
  if(faz==='kart'){
@@ -1213,9 +1215,13 @@ function p2(){
   <div class="dkswipe" data-swipe="yon"><div class="dkcard dky ${anim}">${t.all?'<span class="dkoner">ÖNERİLEN</span>':''}<h3>${t.k}</h3><small>Kitaptaki adı: ${t.ad}</small><p>${t.d.split(/(?<=\.) /)[0]}</p>${t.a?`<ol>${t.a.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</div></div>
   <div class="dknav"><button class="dkok" data-yd="-1" aria-label="Önceki yöntem" ${m===0?'disabled':''}>‹</button><span class="dkdots" aria-label="Yöntem ${m+1} / ${Y.length}">${Y.map((_,j)=>`<i class="${j===m?'on':''}"></i>`).join('')}</span><button class="dkok" data-yd="1" aria-label="Sonraki yöntem" ${m===Y.length-1?'disabled':''}>›</button></div>
   <div class="dkbtns"><button class="btn sun big" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış</button><button class="btn link" data-tfaz="bitti">Şimdi değil, sonra</button></div>`;
- }else{
+ }else if(faz==='calis'&&dkcCard()&&dkcCard().tek&&!dkcCard().bitti){const k=dkcCard();
+  body=`<div><h2 class="dkh">Şimdi çalış</h2><p class="dkk">“${esc(kisa(k.text))}” · <b style="color:${TURRENK[k.tur]}">${TURAD[k.tur]}</b></p></div>
+  <div class="dkcard dkcal ${anim}" style="--tc:var(--ok)">${asamaView(k)}</div>
+  <div class="dkbtns"><button class="btn link" data-tfaz="bitti">Şimdilik bırak, sonra devam ederim</button></div>`;
+ }else{if(faz==='calis')faz=S.tfaz='bitti';
   const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
-  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],['Yöntemle çalışmak istersen günlükte kartın altındaki “Düzenle”yi kullan.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
+  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:['Yöntemle çalışmak istersen günlükte kartın altındaki “Düzenle”yi kullan.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']];
   body=`<div class="dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>Bugünkü kaydın tamam</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul><div class="row"><button class="btn" data-tab="gunluk">Öğrenme günlüğüme git</button><button class="btn ghost" data-tab="bugun">Bugün ekranına dön</button>${kal?`<button class="btn ghost" data-tfaz="kart">Kalan kartlara dön</button>`:''}</div></div>`;
  }
  return `${ban}<div class="dk">${bar}${body}</div>`;
@@ -2728,7 +2734,7 @@ document.addEventListener('click',e=>{
  else if(ds.yd!=null){S.ydk=(S.ydk||0)+ +ds.yd;S.tanim=+ds.yd>0?'in-r':'in-l'}
  else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.tanim='in-r'}
  else if(ds.tfaz){S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
- else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){S.editBak=JSON.stringify(e);b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;S.tfaz='bitti';S.edit={eid,bi:+bi};S.editSil=0;S.tab='gunluk';S.rev=null;S.kaydedildi=null;S.gok='';top()}}
+ else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){b.tek=tid;b.urun={};if(tid==='acimlayici')b.urun.soru='Neden ';if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
@@ -2759,10 +2765,11 @@ document.addEventListener('click',e=>{
   if(k.tek==='harita'&&!(u.bag||[]).some(b=>b.r.trim()&&b.c.trim()))eks=['ilişki sözcüğüyle en az bir bağlantı'];
   if(k.tek==='artieksi'&&(lines(u.kav).length<2||lines(u.oz).length<2))eks=['en az iki kavram ve iki özellik'];
   if(eks.length){S.msg='Kartı tamamlamak için eksik: '+eks.join(', ')+'.'+(k.tek==='ktablo'&&eks.includes('örnek olmayan bir şey')?' Örnek olmayan bir durum, kavramı öğrenmenin parçası.':'')+(k.tek==='skart'&&eks.includes('en az iki çözüm yolu')?' Birden fazla yol düşünmek, iyi sorun çözücülerin en belirgin özelliği.':'');render();return}
-  (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';top()}
+  (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';if(dkCalis()){S.dkyap=T(k.tek)?.k||'';S.tfaz='bitti';S.tanim='in-r'}top()}
+ else if(ds.geri!=null&&dkCalis()){const k=K();if(k){k.tek='';k.urun={};k.bitti=false;k.yrd=''}S.tfaz='yontem';S.tanim='in-l'}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
  else if('save' in ds){const L=deste();S.entries.push({id:'e'+Date.now(),tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis})=>({ders,konu,kazanim,unite:unite||'',hedef:hTam(hedef)?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun})=>({ders,ad:ad||adOner(text),text,tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
-  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
+  S.kayitok={n:L.length,tarih:d.tarih||TODAY};S.tgun=null;S.tses=[];S.tdk=0;S.tfaz='kart';S.dkyap='';S.tdiger={};S.hopen=null;S.draft={gun:gunIdx(),dersler:[]};S.cur=null;S.part=2;S.tab='yeni';S.rev=null;S.edit=null;{const pe=S.entries[S.entries.length-1].per;S.pf=perKey(pe)===perKey(aktif())?'aktif':perKey(pe)}top()}
  else if('reset' in ds){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null;top()}
  else if(ds.gunSec){S.calSel=ds.gunSec;if(S.tab==='gunluk'){S.gday=ds.gunSec;S.cal=ds.gunSec.slice(0,7)}}
  else if(ds.ay){const [y,m]=S.cal.split('-').map(Number);S.cal=ymd(new Date(y,m-1+(+ds.ay),1)).slice(0,7)}
