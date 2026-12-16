@@ -842,6 +842,14 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .rkl li{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}
 .rklh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:2px}
 @media (max-width:640px){.ronz .rtw{display:none}.rkl{display:block}.ronz .rtiles{grid-template-columns:repeat(3,1fr)}.ronz .rtiles b{font-size:19px}}
+.stabs .tlk{display:none}
+.pfkay{color:var(--ok);font-weight:600;font-size:15px;margin:12px 0 8px}
+.pfon{background:var(--sf);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.5}
+.pgh{all:unset;display:flex;align-items:baseline;gap:8px;width:100%;cursor:default}.pgh small{color:var(--mute);font-weight:500;font-size:13px}.pgh .pgok{display:none;margin-left:auto}
+@media (min-width:1000px){.week{grid-template-columns:repeat(5,1fr);gap:10px}.week .day{padding:12px}.week .hour{font-size:14px}.week .add{flex-wrap:wrap}.week .add input{flex:1 1 100%;min-width:0}.week .add .btn{width:100%}}
+@media (min-width:1000px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.pgh{cursor:pointer;min-height:44px;align-items:center}.pgh .pgok{display:inline}.day.kapali{padding-block:4px}.day.kapali .hour,.day.kapali .add{display:none}.day h3{margin-bottom:0}.day:not(.kapali) h3{margin-bottom:8px}.week{gap:8px}}
+@media (max-width:640px){.stabs .tlu{display:none}.stabs .tlk{display:inline}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
@@ -2485,9 +2493,9 @@ function gorHtml(){const g=S.gor||{},sec=(k,L,d)=>`<div class="chips" role="grou
  <label>Satır aralığı</label>${sec('sat',GSAT,'normal')}
  <div class="gonizle"><b>Önizleme:</b> Seri bağlı devrede ampul sayısı artarsa ampuller daha sönük yanar.</div>
  <div class="row"><button class="btn ghost sm" data-gor="sifirla">Varsayılana dön</button></div></div>`}
-const ATAB=[['uyg','Uygulama ayarları'],['bilgi','Bilgilerim'],['hakkinda','Uygulama hakkında']],ATESKI={genel:'bilgi',gizlilik:'hakkinda'};
+const ATAB=[['uyg','Uygulama ayarları','Uygulama'],['bilgi','Bilgilerim','Bilgilerim'],['hakkinda','Uygulama hakkında','Hakkında']],ATESKI={genel:'bilgi',gizlilik:'hakkinda'};
 function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0),bos=(S.profil.ad||S.profil.okul)?'':' · ad ve okul boş';
- const say=[['Öğrenci bilgilerin','sınıf, şube, dönem'+(S.profil.ad||S.profil.okul?', ad ve okul':'')+bos],['Haftalık ders programın',`${new Set(S.program.flat()).size} ders`],['Günlük kayıtların ve bilgi kartların',`${S.entries.length} kayıt · ${nK} kart`],['Öğrenme araçlarındaki çalışmaların',`${S.ar.works.length} çalışma`],['Pekiştirme sonuçların','her kartın içinde'],['Öz değerlendirmelerin',`${(S.degs||[]).length||0} değerlendirme`],['Haftalık planın ve görevlerin',`${S.gorev.length} görev`],['Görünüm ayarların','yazı boyutu, yazı tipi']];
+ const say=[['Öğrenci bilgilerin','sınıf, şube, dönem'+(S.profil.ad||S.profil.okul?', ad ve okul':'')+bos],['Haftalık ders programın',`${new Set(S.program.flat()).size} ders`],['Günlük kayıtların ve bilgi kartların',`${S.entries.length} kayıt · ${nK} kart`],['Öğrenme araçlarındaki çalışmaların',`${S.ar.works.length} çalışma`],['Pekiştirme sonuçların','her kartın içinde'],['Öz değerlendirmelerin',`${(S.degs||[]).length||0} değerlendirme`],['Haftalık planın ve görevlerin',`${S.gorev.length} görev`],['Görünüm ayarların','renk teması, yazı boyutu, yazı tipi, satır aralığı'+(S.basit?', basit mod':'')]];
  return `<div class="gz">
  <section class="card gzk"><div class="gzi">🔒</div><div><h2>Kişisel verilerin yalnızca bu cihazda</h2>
   <p>Bu uygulamanın kendi sunucusu ya da veri tabanı yok. Yazdığın her şey, şu an kullandığın tarayıcının belleğinde durur. Kayıtların internete yüklenmez; öğretmenin, okulun ya da başka biri onları göremez.</p>
@@ -2511,14 +2519,14 @@ function basitHtml(){return `<div class="card" id="basit"><h2>Basit mod</h2><p c
  <p class="note">Basit modda gizlenir: haftalık plan, odak zamanlayıcısı, öğrenme araçları, raporlar, öz değerlendirme, bugünkü hedefim, kartla yöntemli çalışma ve sık kullanılmayan beş tür. Kayıtların silinmez; basit modu kapatınca hepsi yerinde.</p>
  <div class="row"><button class="btn ${S.basit?'ghost':''}" data-basit aria-pressed="${!!S.basit}">${S.basit?'Basit modu kapat':'Basit modu aç'}</button>${S.bmsg==='on'?'<span class="okmsg">✓ Basit mod açık</span>':S.bmsg==='off'?'<span class="okmsg">✓ Bütün bölümler açık</span>':''}</div></div>`}
 function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'bilgi';
- const ust=`<h2 class="page-h">Ayarlar</h2><div class="stabs" role="tablist">${ATAB.map(([id,l])=>`<button role="tab" aria-selected="${at===id}" class="${at===id?'on':''}" data-atab="${id}">${l}</button>`).join('')}</div>`;
+ const ust=`<h2 class="page-h">Ayarlar</h2><div class="stabs" role="tablist">${ATAB.map(([id,l,k])=>`<button role="tab" aria-selected="${at===id}" class="${at===id?'on':''}" data-atab="${id}"><span class="tlu">${l}</span><span class="tlk" aria-hidden="true">${k}</span></button>`).join('')}</div>`;
  if(at==='hakkinda')return ust+gizlilik();
  if(at==='uyg')return ust+`<p class="note" style="margin:0 0 18px">Uygulamanın görünümü ve kayıtlarının yedeği. Bu ayarlar yalnızca bu cihazda geçerlidir.</p><div class="aset">${basitHtml()}${gorHtml()}${yedekHtml()}</div>`;
  return ust+`<p class="note" style="margin:0 0 18px">Öğrenci bilgilerin ve haftalık ders programın. Hepsi yalnızca bu cihazda saklanır, hiçbir yere gönderilmez. <button class="btn link" data-atab="hakkinda">Uygulama hakkında</button></p>
- <div class="two"><div class="card"><h2>Öğrenci bilgilerim</h2>${profilForm()}
-  <p class="note" style="margin-top:10px">Sınıf, dönem ve eğitim yılı <b>şu anki dönemindir</b>. Yeni kayıtlar bu döneme yazılır. Geçmiş bir dönemi yazmak için kayıt ekranında tarihi ya da dönemi değiştirebilirsin. İstatistikler, öz değerlendirmeler ve raporlar dönemlere göre ayrılır.</p>
-  <div class="row"><button class="btn" data-pfsave>Bilgilerimi kaydet</button>${S.pfok?'<span class="okmsg">✓ Kaydedildi</span>':''}</div></div>
- <aside><div class="card"><h3>Raporlarında böyle görünür</h3><p style="margin:6px 0"><b>${esc(P.ad||'Adın')}</b><br>${esc(P.okul||'Okulun')}<br>${P.sinif}. sınıf${P.sube?' / '+esc(P.sube)+' şubesi':''}<br>${P.donem}. dönem · ${P.yil}</p><p class="note">Ad ve okul isteğe bağlıdır. Boş bırakırsan raporda görünmez.</p></div></aside></div>
+ <div class="card"><h2>Öğrenci bilgilerim</h2>${profilForm()}
+  <p class="pfkay">✓ Yazdıkların ve seçtiklerin kendiliğinden kaydedilir.</p>
+  <div class="pfon"><span class="note">Raporlarında böyle görünür:</span> <b>${esc(P.ad||'Adın')}</b> · ${esc(P.okul||'Okulun')} · ${P.sinif}. sınıf${P.sube?' / '+esc(P.sube)+' şubesi':''} · ${P.donem}. dönem · ${P.yil}</div>
+  <p class="note" style="margin:10px 0 0">Ad ve okul isteğe bağlıdır; boş bırakırsan raporda görünmez. Sınıf, dönem ve eğitim yılı <b>şu anki dönemindir</b>; yeni kayıtlar bu döneme yazılır. Geçmiş bir dönemi yazmak için kayıt ekranında tarihi değiştirebilirsin.</p></div>
  <div class="card" style="margin-top:20px">${programBody()}</div>${okulTatilKart()}`}
 let YON=null;
 function tatilYeni(k){const y=+TODAY.slice(0,4),m=+TODAY.slice(5,7),ad={yaz:'Yaz tatili',yariyil:'Yarıyıl tatili',ara:'Ara tatil',diger:'Tatil'}[k]||'Tatil';let bas,bit;
@@ -2546,13 +2554,15 @@ function yedekHtml(){const nE=S.entries.filter(e=>!e.ornek).length,nO=S.entries.
   <label for="yin">Daha önce kaydettiğin yedek metnini buraya yapıştır</label><textarea id="yin" rows="3"></textarea><div class="row"><button class="btn ghost sm" data-yyap>Yapıştırdığım yedeği yükle</button></div></details>
  ${YON?`<div class="verdict" style="margin-top:12px"><h3>Yedek bulundu</h3><p>${esc(YON.ozet)}. Yüklersen <b>şu anki kayıtlarının yerine geçer.</b></p><div class="row"><button class="btn" data-yyukle>Evet, yedeği yükle</button><button class="btn ghost" data-yvaz>Vazgeç</button></div></div>`:''}
  ${S.ymsg?`<p class="${S.ymsg.startsWith('✓')?'okmsg':'badmsg'}">${esc(S.ymsg)}</p>`:''}
- <h3 style="margin-top:20px">Örnek kayıtlar</h3><p class="note" style="margin:0">Uygulamayı tanıman için eklenmiş ${nO} örnek kayıt ve çalışma var. Kendi kayıtların: ${nE}.</p>
+</div>
+ <div class="card" style="margin-top:20px"><h2>Örnek kayıtlar</h2><p class="note" style="margin:0">Uygulamayı tanıman için eklenmiş ${nO} örnek kayıt ve çalışma var. Kendi kayıtların: ${nE}.${nO?' Kendi kayıtlarını yazmaya başlayınca örnekleri silebilirsin.':''}</p>
  ${nO?`<div class="row"><button class="btn ghost sm" data-ornsil>${S.ornsil?'Emin misin? Örnekleri sil':'Örnek kayıtları sil'}</button>${S.ornsil?'<button class="btn link" data-ornvaz>Vazgeç</button>':''}</div>`:''}</div>`}
 function program(){return ayarlar()}
+const pgAc=()=>S.pgac!=null?S.pgac:Math.min(4,Math.max(0,(new Date(TODAY).getDay()+6)%7));
 function programBody(){
  return `<h2>Haftalık ders programım</h2><p class="note" style="margin:0 0 18px">Programını bir kez gir; listede olmayan bir dersi de adını yazarak ekleyebilirsin. Her gün o günün dersleri “Bugün ne öğrendim?” bölümünde hazır gelir. Aşağıdaki örnek bir programdır, kendi programına göre düzenle.</p>
- <datalist id="derslist">${dersListesi().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="week">${GUNLER.map((g,i)=>`<div class="day"><h3>${g}</h3>${(S.program[i]||[]).map((x,j)=>`<div class="hour"><span>${j+1}. ${esc(x)}</span><button data-sil="${i}:${j}" aria-label="${esc(x)} dersini sil">×</button></div>`).join('')}
-  <div class="add"><input type="text" id="ek${i}" list="derslist" aria-label="${g} için ders adı" placeholder="Ders adı yaz ya da seç"><button class="btn sm" data-pek="${i}">Ekle</button></div></div>`).join('')}</div>`;
+ <datalist id="derslist">${dersListesi().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="week">${GUNLER.map((g,i)=>{const ac=!mob0()||pgAc()===i;return `<div class="day ${ac?'':'kapali'}"><h3><button class="pgh" data-pgac="${i}" aria-expanded="${ac}"><span>${g}</span><small>${(S.program[i]||[]).length} ders</small><span class="pgok" aria-hidden="true">${ac?'▴':'▾'}</span></button></h3>${(S.program[i]||[]).map((x,j)=>`<div class="hour"><span>${j+1}. ${esc(x)}</span><button data-sil="${i}:${j}" aria-label="${esc(x)} dersini sil">×</button></div>`).join('')}
+  <div class="add"><input type="text" id="ek${i}" list="derslist" aria-label="${g} için ders adı" placeholder="Ders adı yaz ya da seç"><button class="btn sm" data-pek="${i}">Ekle</button></div></div>`}).join('')}</div>`;
 }
 
 /* ================= ÇALIŞMA ARAÇLARIM ================= */
@@ -2935,6 +2945,7 @@ document.addEventListener('click',e=>{
  else if('yyukle' in ds){const v=YON.v;YON=null;S=Object.assign(v,{tab:'ayarlar',busy:'',rev:null,edit:null,ymsg:'✓ Yedek yüklendi.',sonYedek:TODAY});save();try{location.reload()}catch(e){}render();return}
  else if('ornsil' in ds){if(!S.ornsil){S.ornsil=1}else{S.ornsil=0;S.entries=S.entries.filter(e=>!e.ornek);S.ar.works=S.ar.works.filter(w=>!w.ornek);if(ornekTaslak()){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null}S.ymsg='✓ Örnek kayıtlar silindi.'}}
  else if('ornvaz' in ds){S.ornsil=0}
+ else if(ds.pgac!=null){const i=+ds.pgac;S.pgac=pgAc()===i?-1:i}
  else if('pfsave' in ds){S.profil.ok=true;S.pfok=1;if(S.tab==='yeni'){const d2=D();d2.per=d2.tarih&&d2.tarih!==TODAY?perOf(d2.tarih):aktif()}}
  else if('pfil' in ds){S.pf=ds.pfil}
  else if('cders' in ds){S.cders=ds.cders}
