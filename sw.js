@@ -5,7 +5,7 @@
 const CACHE='ogrenme-gunlugu-v31';
 const DOSYALAR=['./','./index.html','./manifest.webmanifest','./simge/simge-192.png','./simge/simge-512.png','./simge/simge-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(DOSYALAR)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('ogrenme-gunlugu-v')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
   if(r.url.endsWith('/durum.json'))return; // kaldırılma denetimi her zaman internetten
